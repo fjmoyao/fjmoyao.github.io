@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { type Lang } from '../i18n';
+import { projects } from '../data/projects';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<Base lang={lang} page="projects"
+  title={es ? 'Proyectos · Francisco Moya' : 'Projects · Francisco Moya'}
+  description={es ? 'Proyectos de Francisco Moya: edición de video, plataformas de datos, lectura de documentos con agentes, transcripción y herramientas para aprender IA.' : 'Projects by Francisco Moya: video editing, data platforms, document reading with agents, transcription, and tools for learning AI.'}>
+  <section class="wrap page-hero">
+    <p class="kicker">{es ? 'Proyectos' : 'Projects'}</p>
+    <h1>{es ? <>Cosas que he <em>construido.</em></> : <>Things I have <em>built.</em></>}</h1>
+    <p class="lede">{es ? 'Productos, prototipos e investigación. Algunos son privados y otros tienen el código abierto. Las ilustraciones son conceptuales, no capturas del producto.' : 'Products, prototypes, and research. Some are private and others are open source. Illustrations are conceptual, not product screenshots.'}</p>
+  </section>
+  <section class="wrap grid">
+    {projects.map((p, i) => <ProjectCard project={p} lang={lang} index={i} wide={i === 0} />)}
+  </section>
+</Base>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-bottom: clamp(72px, 10vw, 136px); }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

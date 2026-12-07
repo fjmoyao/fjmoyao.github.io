@@ -24,8 +24,34 @@ Lead Analytics Consultant at Aimpoint Digital. Applied AI, data products, analyt
 
 ## Site
 
-Static HTML, CSS, and JavaScript. Hosted on GitHub Pages from the repository root. Spanish is the default language; an English version is available with the language control. No build step or runtime dependencies are required.
+Built with [Astro](https://astro.build) and deployed to GitHub Pages by `.github/workflows/deploy.yml` (Pages source must be set to "GitHub Actions"). Spanish lives at the root and English under `/en/`.
 
-For a local preview, run `python3 -m http.server` in the repository and open the printed local address. JavaScript can be checked with `node --check assets/site.js`.
+- `src/data/`: projects, services, courses, and profile, each in both languages.
+- `src/views/`: one view per page, shared by both languages; `src/pages/` only maps URLs to views.
+- `src/config.ts`: contact links and the Supabase connection used by the Classroom.
 
-The constellation artwork is original procedural SVG. Project illustrations are conceptual diagrams, not product screenshots. Manrope is self-hosted under the SIL Open Font License; see `assets/OFL-Manrope.txt`. Existing project media is retained in `images/`.
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+### Classroom (Aula)
+
+**Pending: the access gate is not connected yet.** The pages and the code form are built, but `SUPABASE_URL` and `SUPABASE_KEY` in `src/config.ts` are empty, so each course page shows an "access is being set up" notice instead of the form. To finish it later:
+
+1. Choose where the data lives. The Supabase organization is at its limit of two free projects, so either reuse an existing project, free a slot, or upgrade the plan.
+2. Run `supabase/schema.sql` there.
+3. Insert the course row with its code and content (see the comments at the end of that file).
+4. Put the project URL and publishable key in `src/config.ts`.
+5. Remove the direct tool links from the "Aprender IA, practicando" project card (`links` in `src/data/projects.ts`), so students enter through the Classroom.
+
+How it is meant to work: the course catalogue is public. The material of each course is stored in Supabase, not in this repository, and is returned by the `get_course_content` function only when the course code matches. `supabase/schema.sql` has the table, the function, and how to add a course. Never commit a course code.
+
+The hero star field is drawn on a canvas. Project illustrations are conceptual diagrams, not product screenshots. Manrope and Fraunces are self-hosted through Fontsource under the SIL Open Font License. Earlier project media is kept in `public/images/`.

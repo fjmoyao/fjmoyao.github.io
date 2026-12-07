@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { type Lang } from '../i18n';
+import { experience, teaching, education, capabilities, credentials } from '../data/profile';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<Base lang={lang} page="about"
+  title={es ? 'Sobre mí · Francisco Moya' : 'About · Francisco Moya'}
+  description={es ? 'Francisco Moya: consultor de analítica, desarrollador de productos de datos e instructor. Trayectoria, formación y certificaciones.' : 'Francisco Moya: analytics consultant, data product developer, and instructor. Experience, education, and certifications.'}>
+  <section class="wrap page-hero">
+    <p class="kicker">{es ? 'Sobre mí' : 'About'}</p>
+    <h1>{es ? <>De los datos a la <em>práctica.</em></> : <>From data to <em>practice.</em></>}</h1>
+  </section>
+
+  <section class="wrap intro">
+    <div class="copy">
+      <p class="lead" data-reveal>{es ? 'Soy Francisco Moya, consultor de analítica y desarrollador de productos de datos. Trabajo con modelos de lenguaje, procesos de datos e interfaces para consultar y usar esa información.' : 'I’m Francisco Moya, an analytics consultant and data product developer. I work with language models, data pipelines, and interfaces for accessing and using that information.'}</p>
+      <p data-reveal>{es ? 'Soy magíster en Ciencia de Datos y Analítica de EAFIT e ingeniero biomédico de la Universidad de los Andes. También enseño y desarrollo ejercicios para practicar el uso de la IA.' : 'I hold an MSc in Data Science and Analytics from EAFIT and a degree in Biomedical Engineering from Universidad de los Andes. I also teach and develop exercises for practicing with AI.'}</p>
+    </div>
+    <div class="caps">
+      {capabilities.map((c, i) => <div data-reveal style={`--d:${i * 0.06}s`}><h3>{c.title[lang]}</h3><p>{c.items}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="exp-title">
+    <p class="kicker" data-reveal>{es ? 'Trayectoria' : 'Experience'}</p>
+    <h2 id="exp-title" data-reveal>{es ? 'Consultoría, análisis de datos y enseñanza.' : 'Consulting, data analysis, and teaching.'}</h2>
+    <div class="rows">
+      {experience.map((x) => (
+        <div class="row" data-reveal>
+          <p class="date">{x.date[lang]}</p>
+          <div><h3>{x.company}</h3><p class="role">{x.role}</p></div>
+          <p class="detail">{x.detail[lang]}</p>
+        </div>
+      ))}
+    </div>
+    <div class="two">
+      <div data-reveal>
+        <h3>{es ? 'Enseñanza' : 'Teaching'}</h3>
+        <ul>{teaching.map((x) => <li><span>{x.place}</span><p>{x.detail[lang]}</p></li>)}</ul>
+      </div>
+      <div data-reveal style="--d:.08s">
+        <h3>{es ? 'Formación' : 'Education'}</h3>
+        <ul>{education.map((x) => <li><span>{x.title[lang]}</span><p>{x.detail}</p></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section rule creds" aria-labelledby="cred-title">
+    <h2 id="cred-title" data-reveal>{es ? 'Certificaciones' : 'Certifications'}</h2>
+    <ul>
+      {credentials.map((c) => <li data-reveal><a href={c.url}><span>{c.name}</span><Arrow dir="up-right" /></a><p>{c.date[lang]}</p></li>)}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 110px); padding-bottom: 20px; }
+  .lead { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.5; color: var(--text); margin-bottom: 24px; letter-spacing: -0.015em; }
+  .copy p:last-child { font-size: 17px; }
+  .caps > div { padding: 20px 0; border-top: 1px solid var(--line); }
+  .caps > div:last-child { border-bottom: 1px solid var(--line); }
+  .caps h3 { font-size: 15px; font-weight: 600; letter-spacing: 0; }
+  .caps p { font-size: 13px; margin-top: 6px; }
+  .section h2 { margin-top: 20px; max-width: 18ch; }
+  .rows { margin-top: clamp(40px, 6vw, 72px); }
+  .row { display: grid; grid-template-columns: 1fr 1.25fr 1.4fr; gap: 32px; padding: 30px 0; border-top: 1px solid var(--line); }
+  .date { font-size: 12px; padding-top: 6px; }
+  .row h3 { font-size: 24px; }
+  .role { color: var(--warm); font-size: 13px; margin-top: 8px; }
+  .detail { font-size: 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 75px); margin-top: clamp(48px, 7vw, 90px); }
+  .two h3 { margin-bottom: 26px; }
+  .two li { padding: 17px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .two li p { font-size: 12px; margin-top: 6px; }
+  .creds { display: grid; grid-template-columns: 1fr 1.55fr; gap: clamp(28px, 5vw, 70px); }
+  .creds h2 { font-size: clamp(26px, 2.6vw, 34px); margin: 0; }
+  .creds li { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
+  .creds a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-size: 15px; }
+  .creds a span { text-decoration: underline; text-decoration-color: #536778; text-underline-offset: 5px; }
+  .creds a:hover span { text-decoration-color: var(--warm); }
+  .creds a :global(svg) { width: 14px; height: 14px; }
+  .creds li p { font-size: 12px; }
+  @media (max-width: 860px) {
+    .intro, .two, .creds { grid-template-columns: 1fr; }
+    .row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { courseRoute, routes, type Lang } from '../i18n';
+import { courses } from '../data/courses';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<Base lang={lang} page="classroom"
+  title={es ? 'Aula · Francisco Moya' : 'Classroom · Francisco Moya'}
+  description={es ? 'El Aula de Francisco Moya: un espacio para cada curso, con contenido y ejercicios interactivos. Acceso con código de curso.' : 'Francisco Moya’s Classroom: a space for each course, with content and interactive exercises. Access with a course code.'}>
+  <section class="wrap page-hero">
+    <p class="kicker">{es ? 'Aula' : 'Classroom'}</p>
+    <h1>{es ? <>Un espacio para cada <em>curso.</em></> : <>A space for each <em>course.</em></>}</h1>
+    <p class="lede">{es ? 'Aquí están el contenido y los ejercicios interactivos de mis cursos. Cada curso se abre con el código que entrego al comenzar.' : 'Here you will find the content and interactive exercises for my courses. Each course opens with the code I hand out at the start.'}</p>
+  </section>
+
+  <section class="wrap list" aria-label={es ? 'Cursos' : 'Courses'}>
+    {courses.map((c, i) => {
+      const total = c.modules.reduce((n, m) => n + m.count, 0);
+      return (
+        <a class="course" href={courseRoute(lang, c.slug)} data-reveal>
+          <div class="cover" aria-hidden="true"><span>[</span><b>{String(i + 1).padStart(2, '0')}</b><span>]</span></div>
+          <div class="info">
+            <p class="meta">{c.modules.length} {es ? 'herramientas' : 'tools'} · {total} {es ? 'actividades' : 'activities'}</p>
+            <h2>{c.title[lang]}</h2>
+            <p class="sum">{c.summary[lang]}</p>
+            <ul>{c.modules.map((m) => <li>{m.name}</li>)}</ul>
+            <span class="btn primary">{es ? 'Entrar' : 'Enter'}<Arrow /></span>
+          </div>
+        </a>
+      );
+    })}
+  </section>
+
+  <section class="wrap section how rule">
+    <div><p class="kicker" data-reveal>{es ? 'Cómo funciona' : 'How it works'}</p></div>
+    <ol>
+      <li data-reveal><span>01</span><h3>{es ? 'Recibes un código' : 'You get a code'}</h3><p>{es ? 'Lo entrego en la primera sesión del curso.' : 'I hand it out in the first session of the course.'}</p></li>
+      <li data-reveal style="--d:.07s"><span>02</span><h3>{es ? 'Entras a tu curso' : 'You enter your course'}</h3><p>{es ? 'Sin crear cuenta. Este navegador recuerda el acceso por 30 días.' : 'No account needed. This browser remembers your access for 30 days.'}</p></li>
+      <li data-reveal style="--d:.14s"><span>03</span><h3>{es ? 'Practicas' : 'You practice'}</h3><p>{es ? 'Abres cada herramienta y marcas lo que vas completando.' : 'Open each tool and tick off what you complete.'}</p></li>
+    </ol>
+    <p class="org" data-reveal>{es ? '¿Quieres un curso o taller para tu equipo? ' : 'Want a course or workshop for your team? '}<a class="text-link" href={`${routes.services[lang]}#training`}><span>{es ? 'Ver formación y talleres' : 'See training & workshops'}</span><Arrow /></a></p>
+  </section>
+</Base>
+
+<style>
+  .list { display: grid; gap: 28px; padding-bottom: clamp(56px, 8vw, 100px); }
+  .course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: border-color 0.3s; }
+  .course:hover { border-color: #55687a; }
+  .cover { background: #d7c8ae; color: #7e8b70; display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 320px; font-size: clamp(110px, 14vw, 190px); font-weight: 200; line-height: 1; }
+  .cover b { font-family: var(--serif); font-style: italic; font-weight: 400; color: #32382d; font-size: 0.62em; }
+  .cover span { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .course:hover .cover span:first-child { transform: translateX(-12px); }
+  .course:hover .cover span:last-child { transform: translateX(12px); }
+  .info { padding: clamp(26px, 4vw, 52px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .meta { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); }
+  .info h2 { font-size: clamp(30px, 3.6vw, 48px); margin: 14px 0 16px; }
+  .sum { font-size: 16px; max-width: 52ch; }
+  .info ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 30px; }
+  .info li { padding: 7px 14px; border: 1px solid #36454f; border-radius: 999px; font-size: 13px; color: #cbd5db; }
+  .course:hover .btn { background: var(--warm); border-color: var(--warm); }
+  .how { display: grid; grid-template-columns: 1fr 3fr; gap: 32px; }
+  .how ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .how li span { font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--warm); }
+  .how h3 { font-size: 22px; margin: 10px 0 8px; }
+  .how li p { font-size: 15px; }
+  .org { grid-column: 2; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  @media (max-width: 860px) {
+    .course { grid-template-columns: 1fr; }
+    .cover { min-height: 200px; }
+    .how, .how ol { grid-template-columns: 1fr; }
+    .org { grid-column: 1; }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import Arrow from './Arrow.astro';
+import { ui, routes, type Lang, type PageKey } from '../i18n';
+import { EMAIL, GITHUB, LINKEDIN } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const links: PageKey[] = ['projects', 'services', 'classroom', 'about'];
+---
+<section id="contact" class="contact rule" aria-labelledby="contact-title">
+  <div class="wrap section">
+    <p class="kicker" data-reveal>{lang === 'es' ? 'Contacto' : 'Contact'}</p>
+    <h2 id="contact-title" data-reveal>{t.contactTitle}</h2>
+    <p class="intro" data-reveal>{t.contactIntro}</p>
+    <a class="email" href={`mailto:${EMAIL}`} data-reveal><span>{EMAIL}</span><Arrow dir="up-right" /></a>
+    <div class="social" data-reveal>
+      <a class="text-link" href={LINKEDIN}><span>LinkedIn</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href={GITHUB}><span>GitHub</span><Arrow dir="up-right" /></a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer rule">
+  <div class="wrap inner">
+    <div><a class="wordmark" href={routes.home[lang]}>fm<span>.</span></a><p>{t.footerTag}</p></div>
+    <ul>{links.map((k) => <li><a href={routes[k][lang]}>{t.nav[k as keyof typeof t.nav]}</a></li>)}</ul>
+    <div class="end"><span>© 2026 Francisco Moya</span><a href="#main">{t.top}<Arrow dir="up" /></a></div>
+  </div>
+</footer>
+
+<style>
+  .contact h2 { font-size: clamp(56px, 11vw, 160px); line-height: 1; margin-top: 24px; }
+  .intro { margin-top: 28px; max-width: 520px; font-size: 17px; }
+  .email { display: inline-flex; align-items: center; gap: 20px; margin-top: 32px; font-size: clamp(18px, 3.2vw, 44px); letter-spacing: -0.025em; border-bottom: 1px solid #536778; padding-bottom: 10px; transition: border-color 0.2s, color 0.2s; max-width: 100%; }
+  .email span { overflow-wrap: anywhere; }
+  .email:hover { border-color: var(--warm); color: var(--warm); }
+  .email :global(svg) { width: clamp(18px, 2.4vw, 28px); height: clamp(18px, 2.4vw, 28px); }
+  .social { display: flex; gap: 32px; margin-top: 26px; }
+  .inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-top: 44px; padding-bottom: 44px; font-size: 13px; color: var(--muted); }
+  .wordmark { font-size: 28px; font-weight: 600; letter-spacing: -0.06em; color: var(--text); }
+  .wordmark span { color: var(--warm); }
+  .inner p { font-size: 13px; margin-top: 8px; }
+  .inner li a, .end a { min-height: 34px; display: inline-flex; align-items: center; gap: 10px; }
+  .inner a:hover { color: var(--text); }
+  .end { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .end :global(svg) { width: 14px; height: 14px; }
+  @media (max-width: 760px) {
+    .inner { grid-template-columns: 1fr 1fr; }
+    .inner > div:first-child { grid-column: 1 / -1; }
+    .end { align-items: flex-start; }
+  }
+</style>
