@@ -6,21 +6,44 @@ import { projects } from '../data/projects';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
+const filters = [
+  { id: 'all', label: es ? 'Todos' : 'All' },
+  { id: 'product', label: es ? 'Productos' : 'Products' },
+  { id: 'training', label: es ? 'Formación' : 'Training' },
+  { id: 'consulting', label: es ? 'Investigación' : 'Research' },
+];
 ---
 <Base lang={lang} page="projects"
   title={es ? 'Proyectos · Francisco Moya' : 'Projects · Francisco Moya'}
   description={es ? 'Proyectos de Francisco Moya: edición de video, un directorio de comunidades, plataformas de datos, lectura de documentos con agentes, transcripción y herramientas para aprender IA.' : 'Projects by Francisco Moya: video editing, a community directory, data platforms, document reading with agents, transcription, and tools for learning AI.'}>
   <section class="wrap page-hero">
-    <p class="kicker">{es ? 'Proyectos' : 'Projects'}</p>
+    <p class="kicker">{es ? `Índice · ${projects.length} proyectos` : `Index · ${projects.length} projects`}</p>
     <h1>{es ? <>Cosas que he <em>construido.</em></> : <>Things I have <em>built.</em></>}</h1>
     <p class="lede">{es ? 'Productos, prototipos e investigación. Algunos son privados y otros tienen el código abierto. Las ilustraciones son conceptuales, no capturas del producto.' : 'Products, prototypes, and research. Some are private and others are open source. Illustrations are conceptual, not product screenshots.'}</p>
+    <div class="tabs" role="group" aria-label={es ? 'Filtrar proyectos' : 'Filter projects'}>
+      {filters.map((f, i) => <button type="button" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
+    </div>
   </section>
   <section class="wrap grid">
-    {projects.map((p, i) => <ProjectCard project={p} lang={lang} index={i} wide={i === 0} />)}
+    {projects.map((p, i) => <ProjectCard project={p} lang={lang} index={i} />)}
   </section>
 </Base>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding-bottom: clamp(72px, 10vw, 136px); }
-  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 32px; padding: 6px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  :global(.no-js) .tabs { display: none; }
+  .tabs button { min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: background 0.2s, color 0.2s; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+  .grid { display: flex; flex-wrap: wrap; gap: 48px 32px; padding-bottom: clamp(48px, 6vw, 72px); }
 </style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-group]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.group !== f; });
+  }));
+</script>

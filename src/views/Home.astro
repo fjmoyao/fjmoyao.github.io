@@ -1,169 +1,228 @@
 ---
 import Base from '../layouts/Base.astro';
-import Constellation from '../components/Constellation.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Arrow from '../components/Arrow.astro';
 import { routes, courseRoute, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 import { services } from '../data/services';
 import { courses } from '../data/courses';
-import { teaching } from '../data/profile';
+import { teaching, experience, education, credentials } from '../data/profile';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
 const featured = projects.slice(0, 5);
 const course = courses[0];
 const activities = course.modules.reduce((n, m) => n + m.count, 0);
+const years = new Date().getFullYear() - 2021;
+const roman = ['i.', 'ii.', 'iii.'];
+const yearOf = (s: string) => (s.match(/(\d{4})(?!.*\d{4})/) ?? ['', ''])[1];
+const consulting = services.find((s) => s.id === 'consulting')!;
+const quote = consulting.body[lang].split(':')[0];
+const quoteTail = consulting.body[lang].split(':').slice(1).join(':').trim();
+const stats = [
+  { n: years, unit: es ? 'años' : 'years', note: es ? 'trabajando con datos, desde 2021' : 'working with data, since 2021' },
+  { n: projects.length, unit: es ? 'proyectos' : 'projects', note: es ? 'de prototipos a plataformas' : 'from prototypes to platforms' },
+  { n: teaching.length, unit: es ? 'aulas' : 'classrooms', note: es ? 'instituciones donde he enseñado' : 'institutions where I have taught' },
+  { n: activities, unit: es ? 'actividades' : 'activities', note: es ? 'interactivas en mi curso de IA' : 'interactive, in my AI course' },
+];
 ---
 <Base lang={lang} page="home"
   title={es ? 'Francisco Moya · IA aplicada, productos de datos y formación' : 'Francisco Moya · Applied AI, data products, and training'}
   description={es ? 'Francisco Moya, Lead Analytics Consultant. Consultoría en datos e IA, desarrollo de productos y cursos con ejercicios interactivos.' : 'Francisco Moya, Lead Analytics Consultant. Data and AI consulting, product development, and courses with interactive exercises.'}>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-art"><Constellation /></div>
-    <div class="wrap hero-inner">
-      <p class="kicker rise" style="--d:.05s">Francisco Moya · Lead Analytics Consultant</p>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="copy">
+      <p class="kicker rise" style="--d:.05s"><span class="n">①</span>Lead Analytics Consultant</p>
       <h1 id="hero-title" class="rise" style="--d:.15s">
         {es ? <>Construyo productos de datos e IA, y enseño a <em>usarlos.</em></> : <>I build data and AI products, and teach people to <em>use them.</em></>}
       </h1>
       <p class="sub rise" style="--d:.3s">{es ? 'Consultoría, desarrollo y formación en IA aplicada: de los datos a algo que la gente puede usar.' : 'Consulting, development, and training in applied AI: from data to something people can use.'}</p>
       <div class="actions rise" style="--d:.42s">
-        <a class="btn primary" href={routes.projects[lang]}>{es ? 'Ver proyectos' : 'See projects'}<Arrow /></a>
-        <a class="btn" href={routes.services[lang]}>{es ? 'Trabajemos juntos' : 'Work with me'}</a>
+        <a class="btn primary" href={routes.projects[lang]}>{es ? 'Ver los proyectos' : 'See the projects'}<Arrow /></a>
+        <button class="btn mono creds-toggle" type="button" aria-expanded="false" aria-controls="creds" data-open={es ? 'Credenciales [−]' : 'Credentials [−]'} data-closed={es ? 'Credenciales [+]' : 'Credentials [+]'}>{es ? 'Credenciales [+]' : 'Credentials [+]'}</button>
       </div>
     </div>
-    <div class="wrap hero-foot rise" style="--d:.6s">
-      {services.map((s, i) => (
-        <a href={`${routes.services[lang]}#${s.id}`}><span>0{i + 1}</span>{s.title[lang]}<Arrow /></a>
-      ))}
+    <figure class="fig rise" style="--d:.35s">
+      <div class="fig-card">
+        <svg viewBox="0 0 420 300" role="img" aria-label={es ? 'Gráfica conceptual: puntos dispersos que se ordenan en una línea ascendente' : 'Conceptual chart: scattered points that settle into a rising line'}>
+          <g stroke="#23272e" stroke-width="1" fill="none"><path d="M40 20V260H410"></path><path d="M40 200H410M40 140H410M40 80H410" stroke-dasharray="2 4"></path></g>
+          <g fill="#3a4050">
+            {[[62,228],[78,205],[95,238],[110,190],[128,214],[146,176],[160,198],[178,160],[196,182],[214,150],[232,168],[250,128],[268,146],[286,108],[304,126],[322,92],[340,104],[358,72]].map(([x, y]) => <circle cx={x} cy={y} r="3.5"></circle>)}
+          </g>
+          <path class="draw" d="M55 232C120 210 160 186 214 150S320 86 386 52" fill="none" stroke="#8b9cff" stroke-width="2.5" stroke-linecap="round"></path>
+          <g class="pop"><circle cx="386" cy="52" r="7" fill="#5eead4"></circle><circle cx="386" cy="52" r="14" fill="none" stroke="#5eead4" stroke-opacity=".35"></circle></g>
+          <text x="40" y="284" font-size="11" fill="#7d8490">{es ? 'datos' : 'data'}</text>
+          <text x="410" y="284" text-anchor="end" font-size="11" fill="#7d8490">{es ? 'algo que la gente usa' : 'something people use'}</text>
+        </svg>
+      </div>
+      <figcaption>{es ? 'Fig. 1 · De los datos a una herramienta útil. Ilustración conceptual.' : 'Fig. 1 · From data to a useful tool. Conceptual illustration.'}</figcaption>
+    </figure>
+  </section>
+
+  <section id="creds" class="wrap creds" aria-label={es ? 'Credenciales' : 'Credentials'}>
+    <div>
+      <p class="label">{es ? 'Experiencia' : 'Experience'}</p>
+      {experience.map((x) => <p>{x.company} · {x.role} · {x.date[lang].replace(' / ', '–')}</p>)}
+    </div>
+    <div>
+      <p class="label">{es ? 'Formación' : 'Education'}</p>
+      {education.map((x) => <p>{x.title[lang]} · {x.detail}</p>)}
+    </div>
+    <div>
+      <p class="label">{es ? 'Certificaciones' : 'Certifications'}</p>
+      {credentials.map((c) => <p><a class="text-link" href={c.url}><span>{c.name}</span><Arrow dir="up-right" /></a></p>)}
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="services-title">
-    <div class="section-head">
-      <div><p class="kicker" data-reveal>{es ? 'Servicios' : 'Services'}</p><h2 id="services-title" data-reveal>{es ? <>Tres formas de <em>trabajar juntos.</em></> : <>Three ways to <em>work together.</em></>}</h2></div>
-      <p data-reveal>{es ? 'Puedo ayudar a decidir qué construir, construirlo, o enseñar a tu equipo a hacerlo.' : 'I can help decide what to build, build it, or teach your team to do it.'}</p>
+  <section class="wrap" aria-label={es ? 'En cifras' : 'In numbers'}>
+    <ul class="stats">
+      {stats.map((s) => <li data-reveal><p class="big">{s.n} <em>{s.unit}</em></p><p>{s.note}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap work" aria-labelledby="work-title">
+    <div class="head">
+      <h2 id="work-title" data-reveal><span class="sn">②</span>{es ? 'Trabajo seleccionado' : 'Selected work'}</h2>
+      <a class="text-link mono" href={routes.projects[lang]} data-reveal><span>{es ? `Índice completo, ${projects.length} proyectos` : `Full index, ${projects.length} projects`}</span><Arrow /></a>
     </div>
-    <ol class="service-list">
+    <div class="projects">
+      {featured.map((p, i) => <ProjectCard project={p} lang={lang} index={i} wide={i === 0} half={i > 0 && i < 3} />)}
+    </div>
+  </section>
+
+  <section class="wrap quote" aria-label={es ? 'Cómo trabajo' : 'How I work'}>
+    <blockquote data-reveal>“{quote}.”</blockquote>
+    <p class="mono" data-reveal>{quoteTail.charAt(0).toUpperCase() + quoteTail.slice(1)}</p>
+  </section>
+
+  <section class="wrap method" aria-labelledby="method-title">
+    <h2 id="method-title" data-reveal><span class="sn">③</span>{es ? 'Método' : 'Method'}</h2>
+    <ol>
       {services.map((s, i) => (
         <li data-reveal style={`--d:${i * 0.07}s`}>
           <a href={`${routes.services[lang]}#${s.id}`}>
-            <span class="num">0{i + 1}</span>
+            <span class="roman">{roman[i]}</span>
             <h3>{s.title[lang]}</h3>
             <p>{s.lead[lang]}</p>
-            <span class="go"><Arrow /></span>
+            <span class="go">{es ? 'Ver el servicio' : 'See the service'}<Arrow /></span>
           </a>
         </li>
       ))}
     </ol>
   </section>
 
-  <section class="wrap section rule" aria-labelledby="work-title">
-    <div class="section-head">
-      <div><p class="kicker" data-reveal>{es ? 'Proyectos' : 'Projects'}</p><h2 id="work-title" data-reveal>{es ? <>Cosas que he <em>construido.</em></> : <>Things I have <em>built.</em></>}</h2></div>
-      <p data-reveal>{es ? 'Edición de video, lectura de documentos, transcripción y herramientas para aprender IA.' : 'Video editing, document parsing, transcription, and tools for learning AI.'}</p>
+  <section class="wrap classroom" aria-labelledby="aula-title">
+    <div>
+      <h2 id="aula-title" data-reveal><span class="sn">④</span>{es ? 'En el aula' : 'In the classroom'}</h2>
+      <ul class="taught">
+        {teaching.map((x, i) => <li data-reveal style={`--d:${i * 0.07}s`}><span class="yr">{yearOf(x.detail.es)}</span><span class="place">{x.place}</span><span class="det">{x.detail[lang]}</span></li>)}
+      </ul>
+      <p class="more" data-reveal><a class="text-link" href={routes.about[lang]}><span>{es ? 'Ver mi trayectoria' : 'See my background'}</span><Arrow /></a></p>
     </div>
-    <div class="projects">
-      {featured.map((p, i) => <ProjectCard project={p} lang={lang} index={i} wide={i === 0} />)}
-    </div>
-    <p class="more" data-reveal><a class="btn" href={routes.projects[lang]}>{es ? 'Todos los proyectos' : 'All projects'}<Arrow /></a></p>
-  </section>
-
-  <section class="aula" aria-labelledby="aula-title">
-    <div class="wrap section aula-grid">
-      <div>
-        <p class="kicker" data-reveal>{es ? 'Aula' : 'Classroom'}</p>
-        <h2 id="aula-title" data-reveal>{es ? <>Mis cursos, con todo para <em>practicar.</em></> : <>My courses, with everything to <em>practice.</em></>}</h2>
-        <p class="aula-lede" data-reveal>{es ? 'Un espacio para cada curso: contenido y ejercicios interactivos en un solo lugar. Los estudiantes entran con el código que reciben en clase.' : 'A space for each course: content and interactive exercises in one place. Students enter with the code they receive in class.'}</p>
-        <p data-reveal><a class="btn dark" href={routes.classroom[lang]}>{es ? 'Entrar al Aula' : 'Enter the Classroom'}<Arrow /></a></p>
-      </div>
-      <a class="course-card" href={courseRoute(lang, course.slug)} data-reveal style="--d:.12s">
-        <p class="course-meta">{es ? 'Curso' : 'Course'} · {course.modules.length} {es ? 'herramientas' : 'tools'} · {activities} {es ? 'actividades' : 'activities'}</p>
-        <h3>{course.title[lang]}</h3>
-        <ul>
-          {course.modules.map((m) => <li><span>{m.name}</span><span>{m.count} {m.unit[lang]}</span></li>)}
-        </ul>
-        <span class="enter">{es ? 'Entrar con código' : 'Enter with code'}<Arrow /></span>
-      </a>
-    </div>
-  </section>
-
-  <section class="wrap section" aria-labelledby="taught-title">
-    <p class="kicker" data-reveal>{es ? 'Enseñanza' : 'Teaching'}</p>
-    <h2 id="taught-title" class="taught-title" data-reveal>{es ? 'He enseñado en' : 'I have taught at'}</h2>
-    <ul class="taught">
-      {teaching.map((x, i) => <li data-reveal style={`--d:${i * 0.07}s`}><span>{x.place}</span><p>{x.detail[lang]}</p></li>)}
-    </ul>
-    <p class="more" data-reveal><a class="text-link" href={routes.about[lang]}><span>{es ? 'Ver mi trayectoria' : 'See my background'}</span><Arrow /></a></p>
+    <a class="course-card" href={courseRoute(lang, course.slug)} data-reveal style="--d:.12s">
+      <p class="course-meta">{es ? 'Curso' : 'Course'} · {course.modules.length} {es ? 'herramientas' : 'tools'} · {activities} {es ? 'actividades' : 'activities'}</p>
+      <h3>{es ? <>Aprender IA, <em>practicando</em></> : <>Learning AI <em>by doing</em></>}</h3>
+      <ul>
+        {course.modules.map((m) => <li><span>{m.name}</span><span>{m.count} {m.unit[lang]}</span></li>)}
+      </ul>
+      <p class="note">{es ? 'Los estudiantes entran al Aula con el código que reciben en clase.' : 'Students enter the Classroom with the code they receive in class.'}</p>
+      <span class="enter">{es ? 'Entrar con código' : 'Enter with code'}<Arrow /></span>
+    </a>
   </section>
 </Base>
 
 <style>
-  .hero { position: relative; min-height: max(680px, 100svh); display: flex; flex-direction: column; justify-content: center; isolation: isolate; overflow: hidden; padding-top: 120px; }
-  .hero-art { position: absolute; inset: 0; z-index: -2; }
-  .hero::before { content: ''; position: absolute; inset: 0; z-index: -3; background: radial-gradient(60% 70% at 78% 42%, rgba(55, 99, 126, 0.3), transparent 70%), radial-gradient(40% 50% at 92% 88%, rgba(230, 189, 148, 0.1), transparent 70%); }
-  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--bg) 0%, rgba(7, 12, 18, 0.82) 30%, rgba(7, 12, 18, 0) 68%), linear-gradient(0deg, var(--bg) 0%, rgba(7, 12, 18, 0) 22%); }
-  .hero-inner { width: 100%; padding-bottom: 40px; }
-  h1 { font-size: clamp(42px, 7.4vw, 112px); line-height: 1.02; letter-spacing: -0.045em; max-width: 13.5ch; margin-top: 30px; }
-  .sub { font-size: clamp(17px, 1.7vw, 22px); line-height: 1.55; color: #c6d2da; max-width: 520px; margin-top: 30px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 38px; }
-  .hero-foot { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); margin-top: auto; }
-  .hero-foot a { display: flex; align-items: center; gap: 14px; min-height: 76px; font-size: 14px; color: #cbd5db; padding-right: 20px; transition: color 0.2s; }
-  .hero-foot a + a { border-left: 1px solid var(--line); padding-left: 24px; }
-  .hero-foot a span { color: var(--warm); font-size: 12px; }
-  .hero-foot a :global(svg) { margin-left: auto; width: 16px; opacity: 0.5; transition: transform 0.25s, opacity 0.25s; }
-  .hero-foot a:hover { color: #fff; }
-  .hero-foot a:hover :global(svg) { transform: translateX(4px); opacity: 1; }
+  .hero { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px; padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 6vw, 64px); }
+  .grid-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%); mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%); }
+  .glow { position: absolute; right: 4%; top: 10%; width: min(460px, 80vw); height: 360px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(139, 156, 255, 0.22), rgba(94, 234, 212, 0.06) 60%, transparent); filter: blur(20px); }
+  .copy { flex: 999 1 540px; min-width: 0; }
+  h1 { font-size: clamp(44px, 7.2vw, 100px); line-height: 0.96; letter-spacing: -0.05em; margin-top: 18px; max-width: 14ch; }
+  .sub { font-size: clamp(18px, 1.9vw, 23px); line-height: 1.5; max-width: 34ch; margin-top: 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  :global(.no-js) .creds-toggle { display: none; }
+  .fig { flex: 1 1 380px; min-width: 0; margin: 0; }
+  .fig-card { background: linear-gradient(180deg, #111419, #0c0e11); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 12px; box-shadow: 0 30px 80px -30px rgba(139, 156, 255, 0.35); }
+  .fig svg { width: 100%; height: auto; display: block; font-family: var(--mono); }
+  figcaption { margin-top: 10px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
   :global(.js) .rise { opacity: 0; animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards; }
-  @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  .draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .pop { opacity: 0; animation: rise 0.6s ease 2.8s forwards; }
 
-  .service-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .service-list a { display: grid; grid-template-columns: 90px minmax(0, 1.1fr) minmax(0, 1fr) 56px; gap: 24px; align-items: center; padding: clamp(26px, 3.4vw, 44px) 0; border-bottom: 1px solid var(--line); position: relative; transition: padding 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .service-list a::before { content: ''; position: absolute; inset: 0 calc(var(--gutter) * -0.5); background: var(--surface); opacity: 0; transition: opacity 0.3s; z-index: -1; }
-  .service-list a:hover::before { opacity: 1; }
-  .service-list a:hover { padding-left: 14px; }
-  .num { font-size: 13px; color: var(--warm); letter-spacing: 0.08em; }
-  .service-list h3 { font-size: clamp(26px, 3.6vw, 48px); letter-spacing: -0.04em; }
-  .service-list p { font-size: 16px; }
-  .go { width: 52px; height: 52px; border: 1px solid #44555f; border-radius: 50%; display: grid; place-items: center; justify-self: end; transition: background 0.25s, color 0.25s, border-color 0.25s; }
-  .service-list a:hover .go { background: var(--warm); border-color: var(--warm); color: var(--bg); }
+  .creds { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-top: 28px; padding-bottom: 36px; border-top: 1px solid var(--line-strong); font-size: 14px; }
+  :global(.js) .creds:not(.open) { display: none; }
+  .creds > div { flex: 1 1 240px; }
+  .creds p { color: var(--text); margin-top: 4px; }
+  .creds .label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); margin: 0 0 8px; }
+  .creds .text-link { min-height: 32px; font-size: 14px; }
 
-  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
-  .more { margin-top: 44px; }
+  .stats { display: flex; flex-wrap: wrap; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .stats li { flex: 1 1 200px; padding: 22px 20px; border-right: 1px solid var(--line); }
+  .stats li:first-child { padding-left: 0; }
+  .stats li:last-child { border-right: 0; }
+  .big { font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.035em; color: var(--text); }
+  .big em { font-size: 20px; color: var(--muted); }
+  .stats li p:last-child { margin-top: 8px; font-size: 13px; }
 
-  .aula { background: var(--paper); color: var(--ink); }
-  .aula-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .aula .kicker { color: #7a5a35; }
-  .aula h2 { margin-top: 20px; }
-  .aula :global(em) { color: #9a5f2a; }
-  .aula-lede { color: #45525b; font-size: 18px; max-width: 480px; margin: 26px 0 34px; }
-  .btn.dark { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .btn.dark:hover { background: #9a5f2a; border-color: #9a5f2a; color: #fff; }
-  .course-card { display: block; background: var(--ink); color: var(--text); border-radius: 10px; padding: clamp(26px, 3.4vw, 44px); box-shadow: 0 30px 60px -30px rgba(20, 32, 42, 0.6); }
-  :global(.js) .course-card.in { transform: rotate(1.4deg); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.8s; }
-  :global(.js) .course-card.in:hover { transform: rotate(0deg) translateY(-6px); }
-  .course-meta { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm); }
-  .course-card h3 { font-size: clamp(28px, 3vw, 40px); margin: 14px 0 24px; }
-  .course-card li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #2c3b47; font-size: 15px; }
-  .course-card li span:last-child { color: var(--muted); font-size: 13px; }
-  .enter { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--warm); }
+  .sn { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--warm); vertical-align: top; margin-right: 12px; }
+  .work { padding-top: clamp(64px, 8vw, 96px); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 28px; }
+  h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1; }
+  .text-link.mono { font-family: var(--mono); font-size: 13px; color: var(--warm); }
+  .projects { display: flex; flex-wrap: wrap; gap: 48px 32px; }
 
-  .taught-title { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.02em; color: var(--muted); margin-top: 18px; }
-  .taught { margin-top: 28px; border-top: 1px solid var(--line); }
-  .taught li { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: clamp(18px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--line); }
-  .taught span { font-size: clamp(28px, 5vw, 68px); letter-spacing: -0.045em; line-height: 1.05; font-weight: 500; }
-  .taught p { font-size: 14px; }
+  .quote { margin-top: clamp(64px, 8vw, 96px); padding-top: 72px; padding-bottom: 72px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); text-align: center; }
+  blockquote { margin: 0 auto; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(30px, 4vw, 52px); line-height: 1.2; letter-spacing: -0.02em; max-width: 26ch; color: var(--text); }
+  .quote p { margin-top: 22px; font-size: 12px; color: var(--dim); }
 
-  @media (max-width: 860px) {
-    .hero-foot { grid-template-columns: 1fr; }
-    .hero-foot a { min-height: 54px; }
-    .hero-foot a + a { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
-    .hero::after { background: linear-gradient(90deg, rgba(7, 12, 18, 0.85), rgba(7, 12, 18, 0.45)), linear-gradient(0deg, var(--bg) 0%, rgba(7, 12, 18, 0) 30%); }
-    .service-list a { grid-template-columns: 40px minmax(0, 1fr) 44px; row-gap: 8px; }
-    .service-list p { grid-column: 2 / 3; grid-row: 2; font-size: 15px; }
-    .go { width: 42px; height: 42px; grid-row: 1 / 3; grid-column: 3; }
-    .projects { grid-template-columns: minmax(0, 1fr); }
-    .aula-grid { grid-template-columns: 1fr; }
+  .method { padding-top: clamp(64px, 8vw, 96px); }
+  .method ol { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 40px; }
+  .method li { flex: 1 1 280px; }
+  .method a { display: block; }
+  .roman { display: block; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 80px; line-height: 0.8; color: var(--warm); }
+  .method h3 { font-size: 26px; margin-top: 18px; letter-spacing: -0.025em; }
+  .method p { margin-top: 10px; }
+  .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--dim); transition: color 0.2s; }
+  .go :global(svg) { width: 14px; height: 14px; transition: transform 0.2s; }
+  .method a:hover .go { color: var(--warm); }
+  .method a:hover .go :global(svg) { transform: translateX(3px); }
+
+  .classroom { padding-top: clamp(64px, 8vw, 96px); display: flex; flex-wrap: wrap; gap: 32px 56px; }
+  .classroom > div { flex: 1 1 380px; min-width: 0; }
+  .taught { margin-top: 32px; border-top: 1px solid var(--line-strong); }
+  .taught li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .yr { font-family: var(--mono); font-size: 12px; color: var(--dim); width: 44px; }
+  .place { flex: 1 1 220px; font-size: 22px; letter-spacing: -0.02em; }
+  .det { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .more { margin-top: 20px; }
+  .course-card { flex: 1 1 340px; min-width: 0; align-self: flex-start; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 32px; transition: border-color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .course-card:hover { border-color: #3d4560; transform: translateY(-4px); }
+  .course-meta { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .course-card h3 { font-size: 32px; margin: 12px 0 18px; letter-spacing: -0.035em; }
+  .course-card h3 em { color: var(--accent); }
+  .course-card li { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .course-card li span:last-child { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+  .note { margin-top: 18px; font-size: 13px; }
+  .enter { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; font-weight: 500; color: var(--warm); }
+
+  @media (max-width: 760px) {
+    .stats li { flex-basis: 45%; padding-left: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .big { font-size: 36px; }
+    .course-card { padding: 24px; }
   }
-  @media (prefers-reduced-motion: reduce) { :global(.js) .rise { opacity: 1; } :global(.js) .course-card.in { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .rise, .pop { opacity: 1; } .draw { stroke-dashoffset: 0; } }
 </style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.creds-toggle');
+  const panel = document.getElementById('creds');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? btn.dataset.open! : btn.dataset.closed!;
+    panel?.classList.toggle('open', open);
+  });
+</script>
