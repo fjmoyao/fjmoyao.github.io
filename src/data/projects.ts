@@ -2,12 +2,14 @@ import type { Lang } from '../i18n';
 
 type L = Record<Lang, string>;
 export interface Project {
-  id: 'frank' | 'naema' | 'kana' | 'escucha' | 'teaching' | 'research';
+  id: 'frank' | 'tnc' | 'naema' | 'kana' | 'escucha' | 'teaching' | 'research';
   title: L;
   kind: L;
   description: L;
   stack: string;
   code?: string;
+  /** Public URL of a live product. */
+  site?: string;
   private?: boolean;
   classroom?: boolean;
   /** Direct links, shown until the Classroom gate is connected. */
@@ -26,6 +28,18 @@ export const projects: Project[] = [
     },
     stack: 'Tauri · Rust · React · FFmpeg',
     private: true,
+    service: 'product',
+  },
+  {
+    id: 'tnc',
+    title: { es: 'The Network Community', en: 'The Network Community' },
+    kind: { es: 'Directorio de comunidades', en: 'Community directory' },
+    description: {
+      es: 'Directorio público, en inglés y español, para encontrar comunidades por ciudad e intereses. Cada comunidad tiene su página y su canal oficial; los organizadores envían la suya y el equipo la revisa antes de publicarla.',
+      en: 'A public directory, in English and Spanish, for finding communities by city and interests. Each community has its own page and official channel; organizers submit theirs and the team reviews it before it goes live.',
+    },
+    stack: 'React Router · TypeScript · Supabase · Cloudflare Workers',
+    site: 'https://thenetwork.community/',
     service: 'product',
   },
   {

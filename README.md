@@ -7,6 +7,7 @@ Lead Analytics Consultant at Aimpoint Digital. Applied AI, data products, analyt
 ## Selected work
 
 - Frank Studio: private multitrack desktop video editor.
+- [The Network Community](https://thenetwork.community/): a public, bilingual community directory with organizer submissions and staff review.
 - NAEMA: private solar-platform work with customer and administration interfaces.
 - [Kana](https://github.com/fjmoyao/Kana): a hackathon prototype for PDF utility-bill parsing and agent-generated views.
 - [Escucha](https://github.com/fjmoyao/escucha): local-first transcription and speaker diarization, with optional cloud-based Claude.

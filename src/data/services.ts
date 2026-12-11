@@ -66,7 +66,7 @@ export const services: Service[] = [
       ],
     },
     tools: 'React · TypeScript · Rust · Tauri · Python · FastAPI · Supabase · Cloudflare Workers',
-    related: ['frank', 'naema', 'kana', 'escucha'],
+    related: ['frank', 'tnc', 'naema', 'kana', 'escucha'],
   },
   {
     id: 'training',
