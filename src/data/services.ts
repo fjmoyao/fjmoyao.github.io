@@ -2,7 +2,7 @@ import type { Lang } from '../i18n';
 
 type L = Record<Lang, string>;
 export interface Service {
-  id: 'consulting' | 'product' | 'training';
+  id: 'talks' | 'training' | 'advisory';
   title: L;
   lead: L;
   body: L;
@@ -13,87 +13,87 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: 'consulting',
-    title: { es: 'Consultoría en datos e IA', en: 'Data & AI consulting' },
+    id: 'talks',
+    title: { es: 'Charlas y keynotes', en: 'Talks & keynotes' },
     lead: {
-      es: 'Decidir dónde la analítica y la IA sí aportan, y cómo llevarlas a la práctica.',
-      en: 'Deciding where analytics and AI actually help, and how to put them into practice.',
+      es: 'IA sin humo para audiencias técnicas y de negocio: fundamentos, agentes y casos reales.',
+      en: 'Hype-free AI for technical and business audiences: fundamentals, agents, and real-world lessons.',
     },
     body: {
-      es: 'Acompaño a equipos desde la pregunta de negocio hasta una solución que se puede usar: qué datos hay, qué vale la pena construir y con qué herramientas.',
-      en: 'I work with teams from the business question to a solution they can use: what data exists, what is worth building, and with which tools.',
+      es: 'Hablo desde la práctica —migraciones de plataformas de datos a escala, flujos agénticos y experimentación constante— para que tu audiencia salga con criterio propio, no solo con palabras de moda.',
+      en: 'I speak from hands-on work—large-scale data migrations, agentic workflows, and constant experimentation—so audiences leave with judgment, not just buzzwords.',
     },
     includes: {
       es: [
-        'Revisión de casos de uso y de los datos disponibles',
-        'Diseño de flujos y modelos de datos',
-        'Modelos de lenguaje aplicados a procesos concretos',
-        'Tableros y reportes para seguir los resultados',
+        'Keynotes sobre IA aplicada con los lentes oscuros puestos (criterio antes que hype)',
+        'Agentes y migraciones agénticas en sistemas reales de datos y analítica',
+        'Cómo usar IA en ambientes profesionales sin miedo y sin automatizar errores',
+        'Sesiones de preguntas en vivo y demostraciones con herramientas reales',
       ],
       en: [
-        'Review of use cases and available data',
-        'Design of data pipelines and data models',
-        'Language models applied to specific processes',
-        'Dashboards and reports to track results',
+        'Keynotes on applied AI with sunglasses on (judgment over hype)',
+        'Agents and agentic migrations in real data and analytics platforms',
+        'Using AI in professional environments without fear—or automating mistakes',
+        'Live Q&A and real tool demonstrations on stage',
       ],
     },
-    tools: 'Python · SQL · PySpark · Databricks · Power BI · Looker Studio · Azure · Google Cloud',
-    related: ['research'],
-  },
-  {
-    id: 'product',
-    title: { es: 'Desarrollo de productos', en: 'Product development' },
-    lead: {
-      es: 'Del prototipo al producto: aplicaciones con datos e IA dentro.',
-      en: 'From prototype to product: applications with data and AI inside.',
-    },
-    body: {
-      es: 'Construyo aplicaciones web y de escritorio, desde un prototipo para probar una idea hasta una plataforma con varios tipos de usuario.',
-      en: 'I build web and desktop applications, from a prototype to test an idea to a platform with several types of user.',
-    },
-    includes: {
-      es: [
-        'Prototipos funcionales para validar una idea',
-        'Aplicaciones web con interfaces para cada tipo de usuario',
-        'Herramientas de escritorio y procesamiento local',
-        'Integración de modelos: transcripción, lectura de documentos, agentes',
-      ],
-      en: [
-        'Working prototypes to validate an idea',
-        'Web applications with interfaces for each type of user',
-        'Desktop tools and local processing',
-        'Model integration: transcription, document reading, agents',
-      ],
-    },
-    tools: 'React · TypeScript · Rust · Tauri · Python · FastAPI · Supabase · Cloudflare Workers',
-    related: ['frank', 'tnc', 'naema', 'kana', 'escucha'],
+    tools: 'Keynotes · Conferencias · Paneles · Eventos corporativos · @frankai.lab',
+    related: ['museo-pacifico', 'frank', 'escucha'],
   },
   {
     id: 'training',
-    title: { es: 'Formación y talleres', en: 'Training & workshops' },
+    title: { es: 'Talleres prácticos de IA', en: 'Hands-on AI workshops' },
     lead: {
-      es: 'Cursos y talleres de IA en los que se aprende practicando.',
-      en: 'AI courses and workshops where people learn by doing.',
+      es: 'Cómo se usa la IA en ambientes profesionales y cómo es que eso se come, sin miedo.',
+      en: 'How AI actually works in professional environments—learned by doing, without the fear.',
     },
     body: {
-      es: 'Enseño a usar la IA con ejercicios interactivos que desarrollo yo mismo. Cada grupo tiene su espacio en el Aula, con el material y la práctica en un solo lugar.',
-      en: 'I teach people to use AI with interactive exercises I build myself. Each group gets its own space in the Classroom, with materials and practice in one place.',
+      es: 'Diseño cursos y talleres para universidades y equipos donde nadie se queda solo viendo diapositivas. Cada grupo practica en vivo con herramientas interactivas que desarrollo yo mismo.',
+      en: 'I design courses and workshops for universities and teams where nobody just watches slides. Every cohort practices live with interactive tools I build myself.',
     },
     includes: {
       es: [
-        'Talleres de prompts y de elección de modelos',
-        'Cursos para universidades y educación continua',
-        'Ejercicios interactivos para practicar en clase',
-        'Acceso al Aula con un código por curso',
+        'Talleres prácticos de prompting, evaluación y criterio para elegir modelos',
+        'Cursos para universidades, educación continua y equipos técnicos o de negocio',
+        'Ejercicios interactivos propios para practicar en tiempo real durante la sesión',
+        'Casos aterrizados al día a día de cada industria y rol',
       ],
       en: [
-        'Workshops on prompting and model selection',
-        'Courses for universities and continuing education',
-        'Interactive exercises to practice in class',
-        'Classroom access with a code per course',
+        'Hands-on workshops on prompting, evaluation, and model selection',
+        'Courses for universities, continuing education, and technical or business teams',
+        'Custom interactive web apps to practice live during the session',
+        'Use cases grounded in each industry and team workflow',
       ],
     },
-    tools: 'Prompt Lab · Prompt Studio · Model Match',
+    tools: 'Prompt Lab · Prompt Studio · Model Match · Universidad de los Andes · EAFIT',
     related: ['teaching'],
+  },
+  {
+    id: 'advisory',
+    title: { es: 'Asesoría en datos e IA', en: 'Data & AI advisory' },
+    lead: {
+      es: 'Separar el ruido del valor real antes de invertir tiempo o automatizar el error.',
+      en: 'Separating signal from noise before investing time—or automating the wrong thing.',
+    },
+    body: {
+      es: 'Como en el barequeo, el valor aparece cuando lavas el ruido y dejas los fundamentos limpios. Acompaño a líderes y equipos técnicos a evaluar qué datos tienen listos, qué casos de uso sí brillan con IA y qué evitar.',
+      en: 'Like river gold-panning, value shows up once you wash away the noise and get the fundamentals right. I advise leaders and technical teams on what data foundations are ready, which AI use cases truly shine, and what to skip.',
+    },
+    includes: {
+      es: [
+        'Revisión honesta de casos de uso: dónde la IA aporta y dónde sobra',
+        'Criterio sobre fundamentos de datos antes de saltar a LLMs o agentes',
+        'Feedback de arquitectura para productos con IA, prototipos y flujos agénticos',
+        'Sesiones de sparring técnico con fundadores y líderes de analítica',
+      ],
+      en: [
+        'Honest use-case reviews: where AI actually helps and where it gets in the way',
+        'Data fundamentals readiness before jumping into LLMs or agents',
+        'Architecture feedback for AI products, prototypes, and agentic workflows',
+        'Technical sparring sessions with founders and analytics leaders',
+      ],
+    },
+    tools: 'Databricks · Python · SQL · PySpark · LLMs · Arquitectura de datos',
+    related: ['tnc', 'kana', 'research'],
   },
 ];

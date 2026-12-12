@@ -9,83 +9,136 @@ const es = lang === 'es';
 ---
 <Base lang={lang} page="about"
   title={es ? 'Sobre mí · Francisco Moya' : 'About · Francisco Moya'}
-  description={es ? 'Francisco Moya: consultor de analítica, desarrollador de productos de datos e instructor. Trayectoria, formación y certificaciones.' : 'Francisco Moya: analytics consultant, data product developer, and instructor. Experience, education, and certifications.'}>
+  description={es ? 'Francisco Moya: Lead Analytics Consultant en Aimpoint Digital, docente de IA en Uniandes y EAFIT, co-founder & CTO de TNC y creador de @frankai.lab.' : 'Francisco Moya: Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer at Uniandes & EAFIT, Co-founder & CTO of TNC, and creator of @frankai.lab.'}>
   <section class="wrap page-hero">
-    <p class="kicker">{es ? 'Sobre mí' : 'About'}</p>
-    <h1>{es ? <>De los datos a la <em>práctica.</em></> : <>From data to <em>practice.</em></>}</h1>
+    <p class="kicker">{es ? 'Sobre mí · Quibdó, Chocó' : 'About · Quibdó, Colombia'}</p>
+    <h1>{es ? <>Barequeo de datos e <em>IA aplicada.</em></> : <>Panning for gold in <em>data & AI.</em></>}</h1>
   </section>
 
   <section class="wrap intro">
     <div class="copy">
-      <p class="lead" data-reveal>{es ? 'Soy Francisco Moya, consultor de analítica y desarrollador de productos de datos. Trabajo con modelos de lenguaje, procesos de datos e interfaces para consultar y usar esa información.' : 'I’m Francisco Moya, an analytics consultant and data product developer. I work with language models, data pipelines, and interfaces for accessing and using that information.'}</p>
-      <p data-reveal>{es ? 'Soy magíster en Ciencia de Datos y Analítica de EAFIT e ingeniero biomédico de la Universidad de los Andes. También enseño y desarrollo ejercicios para practicar el uso de la IA.' : 'I hold an MSc in Data Science and Analytics from EAFIT and a degree in Biomedical Engineering from Universidad de los Andes. I also teach and develop exercises for practicing with AI.'}</p>
+      <p class="lead" data-reveal>{es ? 'Soy Francisco Moya, barequero de datos desde Quibdó, Chocó. Lead Analytics Consultant en Aimpoint Digital, docente de IA aplicada, co-founder & CTO de The Network Community y creador de @frankai.lab.' : 'I’m Francisco Moya, originally from Quibdó, Colombia. Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer, Co-founder & CTO of The Network Community, and creator of @frankai.lab.'}</p>
+      <p data-reveal>{es ? 'Fui becario Bachilleres Ecopetrol en Ingeniería Biomédica (Universidad de los Andes) y magíster en Ciencia de Datos y Analítica (EAFIT). Hoy lidero migraciones complejas de plataformas de datos y analítica —incluyendo flujos agénticos con IA—, construyo software propio para resolver problemas reales y enseño a profesionales a usar la IA sin miedo y con criterio.' : 'I was a Bachilleres Ecopetrol scholar in Biomedical Engineering (Universidad de los Andes) and hold an MSc in Data Science and Analytics (EAFIT). Today I lead complex BI and data platform migrations—including agentic AI workflows—ship my own software products, and teach professionals how to use AI with judgment and without fear.'}</p>
+      <div class="caps">
+        {capabilities.map((c, i) => <div data-reveal style={`--d:${i * 0.04}s`}><h3>{c.title[lang]}</h3><p>{c.items}</p></div>)}
+      </div>
     </div>
-    <div class="caps">
-      {capabilities.map((c, i) => <div data-reveal style={`--d:${i * 0.06}s`}><h3>{c.title[lang]}</h3><p>{c.items}</p></div>)}
-    </div>
+    <figure class="about-photo" data-reveal>
+      <img
+        src="/images/francisco-editorial.jpg"
+        alt={es ? 'Retrato editorial de Francisco Moya' : 'Editorial portrait of Francisco Moya'}
+        width="682"
+        height="1024"
+        loading="lazy"
+      />
+    </figure>
   </section>
 
   <section class="wrap section" aria-labelledby="exp-title">
     <p class="kicker" data-reveal>{es ? 'Trayectoria' : 'Experience'}</p>
-    <h2 id="exp-title" data-reveal>{es ? 'Consultoría, análisis de datos y enseñanza.' : 'Consulting, data analysis, and teaching.'}</h2>
+    <h2 id="exp-title" data-reveal>{es ? 'Consultoría, analítica a escala y docencia.' : 'Consulting, analytics at scale, and teaching.'}</h2>
     <div class="rows">
       {experience.map((x) => (
         <div class="row" data-reveal>
-          <p class="date">{x.date[lang]}</p>
-          <div><h3>{x.company}</h3><p class="role">{x.role}</p></div>
-          <p class="detail">{x.detail[lang]}</p>
+          <p class="date mono">{x.date[lang]}</p>
+          <div>
+            <h3>{x.company}</h3>
+            <p class="role">{x.role[lang]}</p>
+          </div>
+          <div class="detail-col">
+            <p class="detail">{x.detail[lang]}</p>
+            <ul class="exp-bullets">
+              {x.bullets[lang].map((b) => <li>{b}</li>)}
+            </ul>
+          </div>
         </div>
       ))}
     </div>
     <div class="two">
       <div data-reveal>
-        <h3>{es ? 'Enseñanza' : 'Teaching'}</h3>
-        <ul>{teaching.map((x) => <li><span>{x.place}</span><p>{x.detail[lang]}</p></li>)}</ul>
+        <h3>{es ? 'Docencia y escenarios' : 'Teaching & stages'}</h3>
+        <ul>
+          {teaching.map((x) => (
+            <li>
+              <span>{x.place}</span>
+              <p class="sub-meta mono">{x.detail[lang]}</p>
+              <p class="sub-note">{x.note[lang]}</p>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div data-reveal style="--d:.08s">
-        <h3>{es ? 'Formación' : 'Education'}</h3>
-        <ul>{education.map((x) => <li><span>{x.title[lang]}</span><p>{x.detail}</p></li>)}</ul>
+      <div data-reveal style="--d:.06s">
+        <h3>{es ? 'Formación académica' : 'Education'}</h3>
+        <ul>
+          {education.map((x) => (
+            <li>
+              <span>{x.title[lang]}</span>
+              <p class="sub-meta mono">{x.detail}</p>
+              <p class="sub-note">{x.note[lang]}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 
   <section class="wrap section rule creds" aria-labelledby="cred-title">
-    <h2 id="cred-title" data-reveal>{es ? 'Certificaciones' : 'Certifications'}</h2>
+    <h2 id="cred-title" data-reveal>{es ? 'Certificaciones y distinciones' : 'Certifications & honors'}</h2>
     <ul>
-      {credentials.map((c) => <li data-reveal><a href={c.url}><span>{c.name}</span><Arrow dir="up-right" /></a><p>{c.date[lang]}</p></li>)}
+      {credentials.map((c) => (
+        <li data-reveal>
+          {c.url ? (
+            <a href={c.url} target="_blank" rel="noopener">
+              <span>{c.name}</span><Arrow dir="up-right" />
+            </a>
+          ) : (
+            <span class="cred-plain">{c.name}</span>
+          )}
+          <p class="mono">{c.issuer} · {c.date[lang]}</p>
+        </li>
+      ))}
     </ul>
   </section>
 </Base>
 
 <style>
-  .intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 110px); padding-bottom: 20px; }
-  .lead { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.5; color: var(--text); margin-bottom: 24px; letter-spacing: -0.015em; }
-  .copy p:last-child { font-size: 17px; }
-  .caps > div { padding: 20px 0; border-top: 1px solid var(--line); }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr); gap: clamp(32px, 6vw, 88px); align-items: start; padding-bottom: 20px; }
+  .lead { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.5; color: var(--text); margin-bottom: 22px; letter-spacing: -0.015em; }
+  .copy > p:not(.lead) { font-size: 17px; }
+  .caps { margin-top: 32px; }
+  .caps > div { padding: 18px 0; border-top: 1px solid var(--line); }
   .caps > div:last-child { border-bottom: 1px solid var(--line); }
   .caps h3 { font-size: 15px; font-weight: 600; letter-spacing: 0; }
-  .caps p { font-size: 13px; margin-top: 6px; }
+  .caps p { font-size: 13px; margin-top: 6px; font-family: var(--mono); color: var(--muted); }
+  .about-photo { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(226, 184, 102, 0.25); background: var(--surface); aspect-ratio: 4 / 5; }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; display: block; }
   .section h2 { margin-top: 20px; max-width: 18ch; }
   .rows { margin-top: clamp(40px, 6vw, 72px); }
-  .row { display: grid; grid-template-columns: 1fr 1.25fr 1.4fr; gap: 32px; padding: 30px 0; border-top: 1px solid var(--line); }
-  .date { font-size: 12px; padding-top: 6px; }
+  .row { display: grid; grid-template-columns: 0.75fr 1.05fr 1.65fr; gap: 32px; padding: 34px 0; border-top: 1px solid var(--line); }
+  .date { font-size: 12px; padding-top: 6px; color: var(--dim); }
   .row h3 { font-size: 24px; }
-  .role { color: var(--warm); font-size: 13px; margin-top: 8px; }
-  .detail { font-size: 14px; }
+  .role { color: var(--warm); font-size: 13px; margin-top: 8px; line-height: 1.5; }
+  .detail { font-size: 15px; color: var(--text); line-height: 1.6; }
+  .exp-bullets { margin-top: 14px; display: grid; gap: 10px; }
+  .exp-bullets li { position: relative; padding-left: 18px; font-size: 14px; line-height: 1.62; color: var(--muted); }
+  .exp-bullets li::before { content: ''; position: absolute; left: 0; top: 10px; width: 8px; height: 1px; background: var(--warm); }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 75px); margin-top: clamp(48px, 7vw, 90px); }
-  .two h3 { margin-bottom: 26px; }
-  .two li { padding: 17px 0; border-top: 1px solid var(--line); font-size: 15px; }
-  .two li p { font-size: 12px; margin-top: 6px; }
+  .two h3 { margin-bottom: 24px; }
+  .two li { padding: 20px 0; border-top: 1px solid var(--line); font-size: 17px; color: var(--text); }
+  .two li > span { font-weight: 500; }
+  .sub-meta { font-size: 12px; margin-top: 6px; color: var(--warm); }
+  .sub-note { font-size: 14px; margin-top: 8px; line-height: 1.6; color: var(--muted); }
   .creds { display: grid; grid-template-columns: 1fr 1.55fr; gap: clamp(28px, 5vw, 70px); }
   .creds h2 { font-size: clamp(26px, 2.6vw, 34px); margin: 0; }
-  .creds li { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid var(--line); }
-  .creds a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; font-size: 15px; }
-  .creds a span { text-decoration: underline; text-decoration-color: #3d4560; text-underline-offset: 5px; }
-  .creds a:hover span { text-decoration-color: var(--warm); }
-  .creds a :global(svg) { width: 14px; height: 14px; }
-  .creds li p { font-size: 12px; }
+  .creds li { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--line); }
+  .creds a { display: inline-flex; align-items: center; gap: 12px; min-height: 36px; font-size: 15px; }
+  .creds a span { text-decoration: underline; text-decoration-color: rgba(226, 184, 102, 0.45); text-underline-offset: 5px; }
+  .creds a:hover span { text-decoration-color: var(--warm); color: var(--warm); }
+  .creds a :global(svg) { width: 14px; height: 14px; color: var(--warm); }
+  .cred-plain { font-size: 15px; color: var(--text); }
+  .creds li p { font-size: 12px; color: var(--dim); }
   @media (max-width: 860px) {
     .intro, .two, .creds { grid-template-columns: 1fr; }
-    .row { grid-template-columns: 1fr; gap: 10px; padding: 24px 0; }
+    .row { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
   }
 </style>

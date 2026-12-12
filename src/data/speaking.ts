@@ -1,0 +1,140 @@
+import type { Lang } from '../i18n';
+
+type L = Record<Lang, string>;
+
+export interface VideoHighlight {
+  id: string;
+  platform: 'instagram' | 'youtube';
+  url: string;
+  embedUrl: string;
+  tag: L;
+  title: L;
+  featured?: boolean;
+}
+
+export interface TalkTopic {
+  num: string;
+  title: L;
+  subtitle: L;
+  audience: L;
+  takeaway: L;
+}
+
+export interface StageAppearance {
+  year: string;
+  event: string;
+  kind: L;
+  location: L;
+  links?: { label: L; url: string }[];
+}
+
+export const featuredVideos: VideoHighlight[] = [
+  {
+    id: 'DaBV9a4OVo4',
+    platform: 'instagram',
+    url: 'https://www.instagram.com/reel/DaBV9a4OVo4/',
+    embedUrl: 'https://www.instagram.com/reel/DaBV9a4OVo4/embed/',
+    tag: { es: 'Video destacado · Instagram Reel', en: 'Featured video · Instagram Reel' },
+    title: { es: 'IA aplicada sin humo en @frankai.lab', en: 'Hype-free applied AI on @frankai.lab' },
+    featured: true,
+  },
+  {
+    id: 'DdE4luaOh_O',
+    platform: 'instagram',
+    url: 'https://www.instagram.com/reel/DdE4luaOh_O/',
+    embedUrl: 'https://www.instagram.com/reel/DdE4luaOh_O/embed/',
+    tag: { es: 'Instagram Reel · @frankai.lab', en: 'Instagram Reel · @frankai.lab' },
+    title: { es: 'Criterio y práctica con IA', en: 'Judgment & practice with AI' },
+  },
+];
+
+export const talkTopics: TalkTopic[] = [
+  {
+    num: '01',
+    title: { es: 'Con los lentes oscuros puestos', en: 'With sunglasses on' },
+    subtitle: {
+      es: 'Cómo separar el ruido del valor real en IA: fundamentos antes que hype.',
+      en: 'Separating signal from hype in AI: fundamentals before automation.',
+    },
+    audience: { es: 'Líderes, equipos de negocio y tecnología', en: 'Leaders, business & tech teams' },
+    takeaway: {
+      es: 'Por qué «basura entra, basura sale» sigue vigente en la era de los LLMs y los agentes —y qué preparar antes de automatizar para no llegar al error más rápido.',
+      en: 'Why garbage in, garbage out still rules in the era of LLMs and agents—and what to get right before automating so you do not reach mistakes faster.',
+    },
+  },
+  {
+    num: '02',
+    title: { es: 'Migraciones agénticas', en: 'Agentic migrations' },
+    subtitle: {
+      es: 'Usar agentes de IA para apalancar migraciones reales de datos y analítica a escala.',
+      en: 'Using AI agents to accelerate real-world data and analytics migrations at scale.',
+    },
+    audience: { es: 'Equipos de datos, analítica e ingeniería', en: 'Data, analytics & engineering teams' },
+    takeaway: {
+      es: 'Lecciones prácticas migrando miles de activos entre plataformas de datos —dónde los agentes multiplican la velocidad y dónde el criterio humano no es negociable.',
+      en: 'Practical lessons migrating thousands of assets across data platforms—where AI agents multiply speed and where human judgment remains non-negotiable.',
+    },
+  },
+  {
+    num: '03',
+    title: { es: 'IA en el trabajo, sin miedo', en: 'AI at work, without fear' },
+    subtitle: {
+      es: 'Cómo es que la IA se come en ambientes profesionales: demos en vivo y práctica real.',
+      en: 'How AI actually fits into professional workflows: live demos and hands-on practice.',
+    },
+    audience: { es: 'Empresas, universidades y equipos multidisciplinarios', en: 'Companies, universities & cross-functional teams' },
+    takeaway: {
+      es: 'Pasar del asombro pasivo a usar modelos y prompts con método, criterio y herramientas interactivas que la audiencia puede probar en tiempo real.',
+      en: 'Moving from passive amazement to using models and prompts with method, judgment, and interactive tools the audience tries live.',
+    },
+  },
+  {
+    num: '04',
+    title: { es: 'Construyendo con IA en público', en: 'Building with AI in public' },
+    subtitle: {
+      es: 'Qué aprendí creando mi propio editor de video en Rust y un museo 3D del Pacífico.',
+      en: 'What I learned building my own Rust video editor and a 3D museum of the Colombian Pacific.',
+    },
+    audience: { es: 'Comunidades tech, builders y hackathons', en: 'Tech communities, builders & hackathons' },
+    takeaway: {
+      es: 'Cómo combinar ingeniería, skills de IA y creatividad personal para construir software real —desde pipelines locales de video hasta experiencias culturales en Three.js.',
+      en: 'How to blend engineering, AI skills, and personal heritage to ship real software—from local video pipelines to 3D cultural experiences in Three.js.',
+    },
+  },
+];
+
+export const stageAppearances: StageAppearance[] = [
+  {
+    year: '2026',
+    event: 'PyCon Colombia 2026',
+    kind: { es: 'Workshop · Conferencia nacional de Python', en: 'Workshop · National Python Conference' },
+    location: { es: 'Universidad EAFIT, Medellín', en: 'Universidad EAFIT, Medellín' },
+    links: [
+      { label: { es: 'Ver workshop', en: 'View workshop' }, url: 'https://2026.pycon.co/talks/55/' },
+      { label: { es: 'Perfil de speaker', en: 'Speaker profile' }, url: 'https://2026.pycon.co/speakers/francisco-javier-moya-ortiz/' },
+    ],
+  },
+  {
+    year: '2026',
+    event: 'Universidad de los Andes',
+    kind: { es: 'Instructor · Educación Continua (IA aplicada)', en: 'Instructor · Continuing Education (Applied AI)' },
+    location: { es: 'Colombia', en: 'Colombia' },
+  },
+  {
+    year: '2025',
+    event: 'EAFIT nodo',
+    kind: { es: 'Instructor · Datos e IA aplicada', en: 'Instructor · Data & Applied AI' },
+    location: { es: 'Medellín, Colombia', en: 'Medellín, Colombia' },
+  },
+  {
+    year: '2022',
+    event: 'Correlation One',
+    kind: { es: 'Teaching Assistant · Ciencia de Datos', en: 'Teaching Assistant · Data Science' },
+    location: { es: 'LATAM', en: 'LATAM' },
+  },
+];
+
+export const speakerBio: L = {
+  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, instructor de IA aplicada en Universidad de los Andes y EAFIT, co-founder & CTO de The Network Community y creador de @frankai.lab. Originario de Quibdó, Chocó, es ingeniero biomédico de la Universidad de los Andes y magíster en Ciencia de Datos de EAFIT. Ha liderado migraciones de plataformas de datos a escala —incluyendo migraciones agénticas— y ha sido speaker de workshop en PyCon Colombia 2026.',
+  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, applied AI instructor at Universidad de los Andes and EAFIT, Co-founder & CTO of The Network Community, and creator of @frankai.lab. Originally from Quibdó, Colombia, he holds a Biomedical Engineering degree from Universidad de los Andes and an MSc in Data Science from EAFIT. He has led large-scale data platform migrations—including agentic migrations—and taught a workshop at PyCon Colombia 2026.',
+};

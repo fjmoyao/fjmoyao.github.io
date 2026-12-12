@@ -15,11 +15,11 @@ const filters = [
 ---
 <Base lang={lang} page="projects"
   title={es ? 'Proyectos · Francisco Moya' : 'Projects · Francisco Moya'}
-  description={es ? 'Proyectos de Francisco Moya: edición de video, un directorio de comunidades, plataformas de datos, lectura de documentos con agentes, transcripción y herramientas para aprender IA.' : 'Projects by Francisco Moya: video editing, a community directory, data platforms, document reading with agents, transcription, and tools for learning AI.'}>
+  description={es ? 'Proyectos de Francisco Moya: Museo Vivo del Pacífico, The Network Community, Frank Studio, Escucha, Laboratorio de IA, Kana y Lenguaje y estrés.' : 'Projects by Francisco Moya: Living Museum of the Pacific, The Network Community, Frank Studio, Escucha, AI Practice Lab, Kana, and Language & Stress.'}>
   <section class="wrap page-hero">
     <p class="kicker">{es ? `Índice · ${projects.length} proyectos` : `Index · ${projects.length} projects`}</p>
     <h1>{es ? <>Cosas que he <em>construido.</em></> : <>Things I have <em>built.</em></>}</h1>
-    <p class="lede">{es ? 'Productos, prototipos e investigación. Algunos son privados y otros tienen el código abierto. Las ilustraciones son conceptuales, no capturas del producto.' : 'Products, prototypes, and research. Some are private and others are open source. Illustrations are conceptual, not product screenshots.'}</p>
+    <p class="lede">{es ? 'Productos reales, herramientas para mi flujo de video con IA, hackathons y aplicaciones para mis clases. Entra a cada proyecto para ver el porqué y lo que hay bajo el capó.' : 'Real products, tools built for my AI video workflow, hackathon experiments, and interactive classroom apps. Open any project to see why I built it and what is under the hood.'}</p>
     <div class="tabs" role="group" aria-label={es ? 'Filtrar proyectos' : 'Filter projects'}>
       {filters.map((f, i) => <button type="button" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
     </div>
@@ -35,7 +35,8 @@ const filters = [
   .tabs button { min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: background 0.2s, color 0.2s; }
   .tabs button:hover { color: var(--text); }
   .tabs button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
-  .grid { display: flex; flex-wrap: wrap; gap: 48px 32px; padding-bottom: clamp(48px, 6vw, 72px); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 32px; padding-bottom: clamp(48px, 6vw, 72px); }
+  @media (max-width: 820px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>

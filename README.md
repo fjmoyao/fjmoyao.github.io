@@ -1,58 +1,41 @@
 # Francisco Moya
 
-Lead Analytics Consultant at Aimpoint Digital. Applied AI, data products, analytics consulting, and teaching.
+Barequero de datos e IA · Quibdó, Chocó. Lead Analytics Consultant at Aimpoint Digital, Applied AI Lecturer (Universidad de los Andes & EAFIT), Co-founder & CTO of The Network Community, PyCon Colombia 2026 workshop speaker, and creator of `@frankai.lab`.
 
-[View portfolio](https://fjmoyao.github.io/) · [LinkedIn](https://www.linkedin.com/in/francisco-javier-mortiz/) · [GitHub](https://github.com/fjmoyao)
+[Portfolio](https://fjmoyao.github.io/) · [Instagram (@frankai.lab)](https://www.instagram.com/frankai.lab/) · [YouTube Shorts](https://www.youtube.com/@FrankAILab/shorts) · [LinkedIn](https://www.linkedin.com/in/francisco-javier-mortiz/) · [Medium](https://medium.com/@frankj.mortiz) · [GitHub](https://github.com/fjmoyao)
 
-## Selected work
+## Featured work
 
-- Frank Studio: private multitrack desktop video editor.
-- [The Network Community](https://thenetwork.community/): a public, bilingual community directory with organizer submissions and staff review.
-- NAEMA: private solar-platform work with customer and administration interfaces.
-- [Kana](https://github.com/fjmoyao/Kana): a hackathon prototype for PDF utility-bill parsing and agent-generated views.
-- [Escucha](https://github.com/fjmoyao/escucha): local-first transcription and speaker diarization, with optional cloud-based Claude.
-- Teaching tools: [Prompt Lab](https://fjmoyao.github.io/prompt-lab/estudiante.html), [Prompt Studio](https://fjmoyao.github.io/prompt-studio/estudiante.html), and [Model Match](https://fjmoyao.github.io/model-match/estudiante.html).
-- [Language and stress research demo](https://github.com/fjmoyao/stress-detection-streamlit): RoBERTa text classification, not a diagnostic tool.
+- **[Museo Vivo del Pacífico](https://fjmoyao.github.io/build-day-museo-pacifico/)**: interactive 3D pocket museum of Afro-Colombian and Indigenous Pacific heritage in Three.js with synthesized Web Audio and phone sensors (mic, touch, accelerometer).
+- **[The Network Community](https://thenetwork.community/)**: Co-founder & CTO — bilingual public directory for discovering real communities by city and interests (React Router, TypeScript, Supabase, Cloudflare Workers).
+- **Frank Studio**: private multitrack desktop video editor built in Tauri, Rust, React, and FFmpeg to visually control AI editing skills for `@frankai.lab` videos (works in tandem with Escucha).
+- **[Escucha](https://github.com/fjmoyao/escucha)**: local-first Whisper transcription and pyannote speaker diarization exporting TXT/SRT subtitles in tandem with Frank Studio.
+- **Laboratorio de IA / AI Practice Lab**: open interactive classroom tools — [Prompt Lab](https://fjmoyao.github.io/prompt-lab/estudiante.html), [Prompt Studio](https://fjmoyao.github.io/prompt-studio/estudiante.html), and [Model Match](https://fjmoyao.github.io/model-match/estudiante.html).
+- **[Kana](https://github.com/fjmoyao/Kana)**: hackathon prototype for PDF utility-bill parsing and agent-generated interactive UI (Next.js, CopilotKit, A2UI).
+- **[Lenguaje y estrés](https://github.com/fjmoyao/stress-detection-streamlit)**: applied NLP research demo with RoBERTa and Streamlit (not a diagnostic tool).
 
-## Background
+## Speaking, Teaching & Writing
 
-- Aimpoint Digital since July 2024; current role: Lead Analytics Consultant.
-- IFCO Systems, Data Analyst, June 2023 to July 2024.
-- Koggi Technologies, Data Analyst, October 2021 to June 2023.
-- Teaching: Universidad de los Andes Continuing Education (2026), EAFIT nodo (2025), and Correlation One (Teaching Assistant, March to June 2022).
-- MSc in Data Science and Analytics, EAFIT, 2021 to 2024.
-- Biomedical Engineering, Universidad de los Andes, 2016 to 2021.
+- **PyCon Colombia 2026** — [Workshop](https://2026.pycon.co/talks/55/) · [Speaker profile](https://2026.pycon.co/speakers/francisco-javier-moya-ortiz/)
+- **Universidad de los Andes** — Adjunct Lecturer, Continuing Education (*Mastering Artificial Intelligence: Beyond ChatGPT*, 2026)
+- **Universidad EAFIT · nodo** — Adjunct Lecturer, Python & Data Analysis with AI (2025)
+- **Medium** — [Soaring in Data](https://medium.com/@frankj.mortiz/soaring-in-data-exploring-the-airline-market-in-colombia-7068fd0f255f) · [YOLO-NAS](https://medium.com/@frankj.mortiz/yolo-nas-el-nuevo-estado-del-arte-en-detecci%C3%B3n-de-objetos-4f50f4a4e922) · [Más allá de la linealidad](https://medium.com/@frankj.mortiz/m%C3%A1s-all%C3%A1-de-la-linealidad-943f324bd787)
 
-## Site
+## Site Architecture
 
-Built with [Astro](https://astro.build) and deployed to GitHub Pages by `.github/workflows/deploy.yml` (Pages source must be set to "GitHub Actions"). Spanish lives at the root and English under `/en/`.
+Built with [Astro](https://astro.build) and deployed to GitHub Pages via `.github/workflows/deploy.yml`. Spanish lives at the root (`/`) and English under `/en/`.
 
-- `src/data/`: projects, services, courses, and profile, each in both languages.
-- `src/views/`: one view per page, shared by both languages; `src/pages/` only maps URLs to views.
-- `src/config.ts`: contact links and the Supabase connection used by the Classroom.
+- `src/data/`: structured bilingual content (`projects.ts`, `speaking.ts`, `writing.ts`, `courses.ts`, `services.ts`, `profile.ts`).
+- `src/views/`: shared views for both languages (`Home`, `Projects`, `ProjectDetail`, `Services` [Videos & Talks], `Writing`, `Classroom`, `Course`, `About`).
+- `src/config.ts`: social profiles and contact configuration.
+- `public/images/` & `public/media/`: web-optimized portraits, project screenshots, and H.264 walkthrough videos.
+
+### Classroom (`Aula`) Roadmap
+
+All three interactive learning apps (`Prompt Lab`, `Prompt Studio`, `Model Match`) are currently open for anyone to launch directly in the browser with local progress tracking. Future cohort-code gating for private university/corporate groups is planned on **Firebase**.
 
 ```bash
 npm install
-```
-
-```bash
 npm run dev
-```
-
-```bash
 npm run build
 ```
-
-### Classroom (Aula)
-
-**Pending: the access gate is not connected yet.** The pages and the code form are built, but `SUPABASE_URL` and `SUPABASE_KEY` in `src/config.ts` are empty, so each course page shows an "access is being set up" notice instead of the form. To finish it later:
-
-1. Choose where the data lives. The Supabase organization is at its limit of two free projects, so either reuse an existing project, free a slot, or upgrade the plan.
-2. Run `supabase/schema.sql` there.
-3. Insert the course row with its code and content (see the comments at the end of that file).
-4. Put the project URL and publishable key in `src/config.ts`.
-5. Remove the direct tool links from the "Aprender IA, practicando" project card (`links` in `src/data/projects.ts`), so students enter through the Classroom.
-
-How it is meant to work: the course catalogue is public. The material of each course is stored in Supabase, not in this repository, and is returned by the `get_course_content` function only when the course code matches. `supabase/schema.sql` has the table, the function, and how to add a course. Never commit a course code.
-
-The hero star field is drawn on a canvas. Project illustrations are conceptual diagrams, not product screenshots. Manrope and Fraunces are self-hosted through Fontsource under the SIL Open Font License. Earlier project media is kept in `public/images/`.

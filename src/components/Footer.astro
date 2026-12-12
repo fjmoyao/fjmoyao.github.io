@@ -1,11 +1,11 @@
 ---
 import Arrow from './Arrow.astro';
 import { ui, routes, type Lang, type PageKey } from '../i18n';
-import { EMAIL, GITHUB, LINKEDIN } from '../config';
+import { EMAIL, GITHUB, INSTAGRAM, LINKEDIN, MEDIUM, YOUTUBE } from '../config';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
-const links: PageKey[] = ['projects', 'services', 'classroom', 'about'];
+const links: PageKey[] = ['projects', 'services', 'writing', 'classroom', 'about'];
 const title = t.contactTitle.replace(/\.$/, '');
 ---
 <section id="contact" class="wrap contact" aria-labelledby="contact-title">
@@ -16,8 +16,11 @@ const title = t.contactTitle.replace(/\.$/, '');
       <a class="email" href={`mailto:${EMAIL}`} data-reveal><span>{EMAIL}</span><Arrow dir="up-right" /></a>
     </div>
     <div class="social" data-reveal>
-      <a class="text-link" href={LINKEDIN}><span>LinkedIn</span><Arrow dir="up-right" /></a>
-      <a class="text-link" href={GITHUB}><span>GitHub</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href={INSTAGRAM} target="_blank" rel="noopener"><span>Instagram</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href={YOUTUBE} target="_blank" rel="noopener"><span>YouTube</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href={MEDIUM} target="_blank" rel="noopener"><span>Medium</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href={LINKEDIN} target="_blank" rel="noopener"><span>LinkedIn</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href={GITHUB} target="_blank" rel="noopener"><span>GitHub</span><Arrow dir="up-right" /></a>
     </div>
   </div>
 </section>
@@ -35,11 +38,11 @@ const title = t.contactTitle.replace(/\.$/, '');
   .dot { color: var(--warm); }
   .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 32px; }
   .intro { max-width: 460px; font-size: 17px; }
-  .email { display: inline-flex; align-items: center; gap: 16px; margin-top: 18px; font-size: clamp(20px, 3vw, 32px); letter-spacing: -0.025em; border-bottom: 1px solid #3d4560; padding-bottom: 8px; transition: border-color 0.2s, color 0.2s; max-width: 100%; }
+  .email { display: inline-flex; align-items: center; gap: 16px; margin-top: 18px; font-size: clamp(20px, 3vw, 32px); letter-spacing: -0.025em; border-bottom: 1px solid rgba(226, 184, 102, 0.42); padding-bottom: 8px; transition: border-color 0.2s, color 0.2s; max-width: 100%; }
   .email span { overflow-wrap: anywhere; }
   .email:hover { border-color: var(--warm); color: var(--warm); }
   .email :global(svg) { width: clamp(18px, 2vw, 24px); height: clamp(18px, 2vw, 24px); }
-  .social { display: flex; gap: 28px; font-family: var(--mono); }
+  .social { display: flex; flex-wrap: wrap; gap: 8px 26px; font-family: var(--mono); }
   .inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding: 20px 0 40px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--dim); }
   .wordmark { font-family: var(--font); font-size: 18px; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
   .inner p { font-size: 12px; margin-top: 6px; color: var(--dim); }

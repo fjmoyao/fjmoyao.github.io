@@ -3,12 +3,12 @@ import { ui, routes, type Lang, type PageKey } from '../i18n';
 interface Props { lang: Lang; page: PageKey; alt: string }
 const { lang, page, alt } = Astro.props;
 const t = ui[lang];
-const links: PageKey[] = ['projects', 'services', 'classroom', 'about'];
+const links: PageKey[] = ['projects', 'services', 'writing', 'classroom', 'about'];
 ---
 <header class="site-header wrap" data-header>
   <div class="dateline">
-    <span>{lang === 'es' ? 'Edición 2026' : '2026 edition'}</span>
-    <span class="topics">{lang === 'es' ? 'Datos · IA aplicada · Enseñanza' : 'Data · Applied AI · Teaching'}</span>
+    <span>{lang === 'es' ? 'Quibdó → Colombia · 2026' : 'Quibdó → Colombia · 2026'}</span>
+    <span class="topics">{lang === 'es' ? 'Barequeo de datos · IA aplicada · @frankai.lab' : 'Data & Applied AI · Teaching · @frankai.lab'}</span>
     <a class="language-toggle" href={alt} hreflang={lang === 'es' ? 'en' : 'es'} aria-label={t.switchLang}>
       <span aria-current={lang === 'es' ? 'true' : undefined}>ES</span> / <span aria-current={lang === 'en' ? 'true' : undefined}>EN</span>
     </a>

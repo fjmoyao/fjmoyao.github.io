@@ -3,221 +3,177 @@ import Base from '../layouts/Base.astro';
 import Arrow from '../components/Arrow.astro';
 import { courseRoute, routes, type Lang } from '../i18n';
 import type { Course } from '../data/courses';
-import { SUPABASE_URL, SUPABASE_KEY, EMAIL } from '../config';
+import { EMAIL } from '../config';
+
 interface Props { lang: Lang; course: Course }
 const { lang, course } = Astro.props;
 const es = lang === 'es';
 const other: Lang = es ? 'en' : 'es';
-const ready = Boolean(SUPABASE_URL && SUPABASE_KEY);
+const total = course.modules.reduce((n, m) => n + m.count, 0);
 const strings = es
-  ? { wrong: 'Ese código no corresponde a este curso. Revísalo e inténtalo de nuevo.', network: 'No se pudo comprobar el código. Revisa tu conexión e inténtalo de nuevo.', checking: 'Comprobando…', enter: 'Entrar al curso', open: 'Abrir', done: 'Hecho', mark: 'Marcar como hecho', progress: 'completado' }
-  : { wrong: 'That code does not match this course. Check it and try again.', network: 'The code could not be checked. Check your connection and try again.', checking: 'Checking…', enter: 'Enter the course', open: 'Open', done: 'Done', mark: 'Mark as done', progress: 'completed' };
+  ? { done: 'Hecho', mark: 'Marcar como hecho', progress: 'completadas' }
+  : { done: 'Done', mark: 'Mark as done', progress: 'completed' };
 ---
 <Base lang={lang} page="classroom" altPath={courseRoute(other, course.slug)}
   title={`${course.title[lang]} · ${es ? 'Aula' : 'Classroom'} · Francisco Moya`}
   description={course.summary[lang]}>
   <section class="wrap page-hero">
-    <a class="back" href={routes.classroom[lang]}><Arrow dir="up" />{es ? 'Aula' : 'Classroom'}</a>
+    <a class="back mono" href={routes.classroom[lang]}><Arrow dir="up" />{es ? 'Aula' : 'Classroom'}</a>
+    <p class="kicker">
+      <span>{es ? 'Acceso abierto' : 'Open access'} · {course.modules.length} {es ? 'herramientas' : 'tools'} · {total} {es ? 'actividades' : 'activities'}</span>
+    </p>
     <h1>{course.title[lang]}</h1>
     <p class="lede">{course.summary[lang]}</p>
   </section>
 
-  <section class="wrap room" data-course={course.slug} data-lang={lang} data-url={SUPABASE_URL} data-key={SUPABASE_KEY} data-strings={JSON.stringify(strings)}>
-    <!-- Locked: public outline + code form -->
-    <div class="locked" data-locked>
-      <div class="outline">
-        <h2>{es ? 'Qué vas a encontrar' : 'What you will find'}</h2>
-        <ol>
-          {course.modules.map((m, i) => (
-            <li><span class="n">0{i + 1}</span><div><h3>{m.name}</h3><p>{m.detail[lang]}</p></div><span class="c">{m.count} {m.unit[lang]}</span></li>
-          ))}
-        </ol>
+  {course.video && (
+    <section class="wrap demo-wrap" aria-label={es ? 'Recorrido del laboratorio' : 'Lab walkthrough'}>
+      <figure class="demo-frame" data-reveal>
+        <video
+          src={course.video}
+          poster={course.poster}
+          autoplay
+          loop
+          muted
+          playsinline
+          controls
+          preload="metadata"
+        />
+        <figcaption class="mono">
+          {es ? 'Recorrido por las herramientas interactivas · Haz clic en cualquiera abajo para probarla en vivo' : 'Walkthrough of the interactive tools · Launch any tool below to try it live'}
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  <section class="wrap room" data-course={course.slug} data-strings={JSON.stringify(strings)}>
+    <div class="bar">
+      <div class="progress">
+        <div class="track"><i data-fill></i></div>
+        <p class="mono" data-count>0 / {course.modules.length} {strings.progress}</p>
       </div>
-      <form class="gate" data-gate novalidate>
-        <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
-        <h2>{es ? 'Acceso con código' : 'Access with a code'}</h2>
-        {ready ? (
-          <>
-            <p>{es ? 'Escribe el código que recibiste en clase.' : 'Type the code you received in class.'}</p>
-            <label for="code">{es ? 'Código del curso' : 'Course code'}</label>
-            <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="gate-msg" />
-            <button class="btn primary" type="submit">{strings.enter}<Arrow /></button>
-            <p class="msg" id="gate-msg" role="alert" data-msg></p>
-          </>
-        ) : (
-          <p class="soon">{es ? 'El acceso a este curso se está configurando. Vuelve pronto.' : 'Access to this course is being set up. Check back soon.'}</p>
-        )}
-        <p class="help">{es ? '¿No tienes el código? ' : 'No code? '}<a href={`mailto:${EMAIL}`}>{es ? 'Escríbeme' : 'Write to me'}</a></p>
-      </form>
+      <span class="cohort-note mono">
+        {es ? 'Cohortes privadas con código (Firebase): próximamente' : 'Private cohort codes (Firebase): coming soon'}
+      </span>
     </div>
 
-    <!-- Unlocked: filled in by the script once the code is accepted -->
-    <div class="open" data-open hidden>
-      <div class="bar">
-        <div class="progress"><div class="track"><i data-fill></i></div><p data-count></p></div>
-        <button type="button" class="leave" data-leave>{es ? 'Salir del curso' : 'Leave course'}</button>
+    <ol class="modules">
+      {course.modules.map((m, i) => (
+        <li data-mod={m.id} data-reveal style={`--d:${i * 0.05}s`}>
+          <span class="num">0{i + 1}</span>
+          <div>
+            <p class="meta mono">{m.tag[lang]} · {m.count} {m.unit[lang]}</p>
+            <h3>{m.name}</h3>
+            <p class="summary">{m.detail[lang]}</p>
+          </div>
+          <div class="acts">
+            <a class="btn primary" href={m.url} target="_blank" rel="noopener">
+              {es ? 'Abrir herramienta' : 'Launch tool'}<Arrow dir="up-right" />
+            </a>
+            <button type="button" class="check" data-check={m.id} aria-pressed="false">
+              {strings.mark}
+            </button>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="cohort-box" data-reveal>
+      <div>
+        <p class="kicker">{es ? 'Para universidades y equipos' : 'For universities & teams'}</p>
+        <h2>{es ? <>¿Quieres llevar este laboratorio a tu <em>equipo?</em></> : <>Want to run this lab with your <em>team?</em></>}</h2>
+        <p>{es ? 'Adapto los ejercicios, casos y criterios de evaluación al día a día de tu industria.' : 'I tailor the exercises, scenarios, and evaluation criteria to your team’s real workflows.'}</p>
       </div>
-      <ol class="modules" data-modules></ol>
-    </div>
-    <noscript><p class="soon">{es ? 'El Aula necesita JavaScript para comprobar el código.' : 'The Classroom needs JavaScript to check the code.'}</p></noscript>
+      <div class="cohort-acts">
+        <a class="btn primary" href={`mailto:${EMAIL}`}>{es ? 'Escríbeme' : 'Write to me'}<Arrow dir="up-right" /></a>
+        <a class="btn" href={`${routes.services[lang]}#training`}>{es ? 'Ver talleres' : 'See workshops'}<Arrow /></a>
+      </div>
+    </aside>
   </section>
 </Base>
 
 <style>
-  .back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; color: var(--muted); }
+  .back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
   .back :global(svg) { transform: rotate(-90deg); width: 14px; height: 14px; }
-  .back:hover { color: var(--text); }
+  .back:hover { color: var(--warm); }
   .page-hero h1 { max-width: 16ch; font-size: clamp(42px, 6.6vw, 92px); margin-top: 16px; }
-  .room { padding-bottom: clamp(72px, 10vw, 136px); }
-  .locked { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
-  .outline h2, .gate h2 { font-size: 24px; letter-spacing: -0.02em; }
-  .outline ol { list-style: none; padding: 0; margin: 24px 0 0; }
-  .outline li { display: grid; grid-template-columns: 44px 1fr auto; gap: 16px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
-  .outline li:last-child { border-bottom: 1px solid var(--line); }
-  .n { color: var(--warm); font-size: 13px; }
-  .outline h3 { font-size: 22px; }
-  .outline li p { font-size: 14px; margin-top: 4px; }
-  .c { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .gate { background: var(--paper); color: var(--ink); border-radius: 10px; padding: clamp(26px, 3.4vw, 40px); display: flex; flex-direction: column; align-items: flex-start; }
-  .gate p { color: #4a4f57; font-size: 15px; }
-  .lock { width: 30px; height: 30px; fill: none; stroke: #4b57c9; stroke-width: 1.5; margin-bottom: 16px; }
-  .gate h2 { margin-bottom: 8px; }
-  .gate label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; margin: 24px 0 8px; color: #4a4f57; font-weight: 600; }
-  .gate input { width: 100%; min-height: 56px; padding: 0 18px; font: inherit; font-size: 20px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); background: #f6f0e3; border: 1px solid #b9ab92; border-radius: 6px; }
-  .gate input:focus-visible { outline-color: #4b57c9; }
-  .gate .btn { margin-top: 16px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .gate .btn:hover { background: #4b57c9; border-color: #4b57c9; color: #fff; }
-  .gate .btn[disabled] { opacity: 0.6; cursor: wait; }
-  .msg { min-height: 24px; margin-top: 14px; color: #a23a23 !important; font-weight: 600; }
-  .help { margin-top: 14px; font-size: 13px !important; }
-  .help a { text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
-  .soon { margin-top: 10px; }
-  .gate.shake { animation: shake 0.4s; }
-  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
-  .progress { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 240px; max-width: 520px; }
-  .track { flex: 1; height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
-  .track i { display: block; height: 100%; width: 0; background: var(--warm); transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .progress p { font-size: 13px; white-space: nowrap; }
-  .leave { min-height: 44px; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
-  .leave:hover { color: var(--text); }
-  .modules { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .modules :global(li) { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 36px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; transition: border-color 0.3s; }
-  .modules :global(li.done) { border-color: #3d4560; }
-  .modules :global(.num) { font-family: var(--serif); font-style: italic; font-size: 44px; color: var(--warm); line-height: 1; }
-  .modules :global(h3) { font-size: clamp(24px, 2.6vw, 34px); }
-  .modules :global(.meta) { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-  .modules :global(.summary) { font-size: 15px; margin-top: 8px; max-width: 60ch; }
-  .modules :global(.acts) { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
-  .modules :global(.check) { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-  .modules :global(.check[aria-pressed='true']) { background: rgba(139, 156, 255, 0.14); border-color: var(--warm); color: var(--warm); }
+  .demo-wrap { padding-bottom: clamp(40px, 5vw, 64px); }
+  .demo-frame { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface); }
+  .demo-frame video { width: 100%; height: auto; max-height: 620px; display: block; background: #090b0f; }
+  .demo-frame figcaption { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+
+  .room { padding-bottom: clamp(72px, 10vw, 120px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .progress { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 240px; max-width: 480px; }
+  .track { flex: 1; height: 4px; background: var(--line-strong); border-radius: 4px; overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; background: var(--warm); transition: width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .progress p { font-size: 12px; white-space: nowrap; color: var(--muted); }
+  .cohort-note { font-size: 12px; color: var(--dim); }
+
+  .modules { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .modules li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: clamp(22px, 3vw, 34px); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; transition: border-color 0.25s; }
+  .modules li.done { border-color: rgba(226, 184, 102, 0.55); }
+  .num { font-family: var(--serif); font-style: italic; font-size: 44px; color: var(--warm); line-height: 1; }
+  .meta { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--warm); margin-bottom: 8px; }
+  .modules h3 { font-size: clamp(24px, 2.6vw, 34px); }
+  .summary { font-size: 15px; margin-top: 8px; max-width: 60ch; }
+  .acts { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .acts .btn { justify-content: center; }
+  .check { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-strong); font-family: var(--mono); font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: border-color 0.2s, color 0.2s, background 0.2s; }
+  .check:hover { border-color: var(--warm); color: var(--text); }
+  .check[aria-pressed='true'] { background: rgba(226, 184, 102, 0.14); border-color: var(--warm); color: var(--warm); }
+
+  .cohort-box { margin-top: clamp(44px, 6vw, 68px); padding: clamp(26px, 3.5vw, 40px); border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; }
+  .cohort-box h2 { font-size: clamp(26px, 3vw, 36px); margin-top: 12px; }
+  .cohort-box p:last-child { margin-top: 10px; max-width: 54ch; font-size: 15px; }
+  .cohort-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+
   @media (max-width: 860px) {
-    .locked { grid-template-columns: 1fr; }
-    .gate { order: -1; }
-    .modules :global(li) { grid-template-columns: 1fr; gap: 14px; }
-    .modules :global(.acts) { flex-direction: row; flex-wrap: wrap; }
+    .modules li { grid-template-columns: 1fr; gap: 16px; }
+    .acts { flex-direction: row; flex-wrap: wrap; }
   }
 </style>
 
 <script>
-  type L = { es: string; en: string };
-  type Module = { id: string; title: L; summary: L; meta?: L; url: string };
-  const room = document.querySelector<HTMLElement>('[data-course]')!;
-  const { course: slug, lang, url, key } = room.dataset as { course: string; lang: 'es' | 'en'; url: string; key: string };
-  const s = JSON.parse(room.dataset.strings!);
-  const locked = room.querySelector<HTMLElement>('[data-locked]')!;
-  const open = room.querySelector<HTMLElement>('[data-open]')!;
-  const form = room.querySelector<HTMLFormElement>('[data-gate]')!;
-  const input = form.querySelector<HTMLInputElement>('input');
-  const submit = form.querySelector<HTMLButtonElement>('button[type=submit]');
-  const msg = form.querySelector<HTMLElement>('[data-msg]');
-  const list = room.querySelector<HTMLElement>('[data-modules]')!;
-  const accessKey = `aula:${slug}`;
-  const doneKey = `aula:${slug}:done`;
-  const DAYS_30 = 30 * 24 * 60 * 60 * 1000;
-
-  const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch { return null; } };
-  const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage is optional */ } };
-  const el = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-
-  async function fetchCourse(code: string): Promise<{ modules: Module[] } | null> {
-    const res = await fetch(`${url}/rest/v1/rpc/get_course_content`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ p_slug: slug, p_code: code }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  }
-
-  function render(modules: Module[]) {
-    const done = new Set<string>(read(doneKey) || []);
+  // Local browser progress tracking for the open AI Practice Lab.
+  // Firebase cohort-code gating will plug in here in a future milestone.
+  const room = document.querySelector<HTMLElement>('[data-course]');
+  if (room) {
+    const slug = room.dataset.course!;
+    const s = JSON.parse(room.dataset.strings!);
+    const doneKey = `aula:${slug}:done`;
     const fill = room.querySelector<HTMLElement>('[data-fill]')!;
     const count = room.querySelector<HTMLElement>('[data-count]')!;
-    const update = () => {
-      const n = modules.filter((m) => done.has(m.id)).length;
-      fill.style.width = `${modules.length ? (n / modules.length) * 100 : 0}%`;
-      count.textContent = `${n} / ${modules.length} ${s.progress}`;
+    const buttons = [...room.querySelectorAll<HTMLButtonElement>('[data-check]')];
+
+    const read = () => { try { return JSON.parse(localStorage.getItem(doneKey) || '[]'); } catch { return []; } };
+    const write = (v: string[]) => { try { localStorage.setItem(doneKey, JSON.stringify(v)); } catch { /* ignore */ } };
+
+    const done = new Set<string>(read());
+    const syncAll = () => {
+      let n = 0;
+      buttons.forEach((btn) => {
+        const id = btn.dataset.check!;
+        const on = done.has(id);
+        if (on) n += 1;
+        btn.setAttribute('aria-pressed', String(on));
+        btn.textContent = on ? `✓ ${s.done}` : s.mark;
+        btn.closest('li')?.classList.toggle('done', on);
+      });
+      fill.style.width = `${buttons.length ? (n / buttons.length) * 100 : 0}%`;
+      count.textContent = `${n} / ${buttons.length} ${s.progress}`;
     };
-    list.replaceChildren();
-    modules.forEach((m, i) => {
-      const li = el('li');
-      li.append(el('span', 'num', String(i + 1).padStart(2, '0')));
-      const body = el('div');
-      if (m.meta?.[lang]) body.append(el('p', 'meta', m.meta[lang]));
-      body.append(el('h3', '', m.title[lang]), el('p', 'summary', m.summary[lang]));
-      const acts = el('div', 'acts');
-      if (/^https:\/\//.test(m.url)) {
-        const a = el('a', 'btn primary', s.open) as HTMLAnchorElement;
-        a.href = m.url; a.target = '_blank'; a.rel = 'noopener';
-        acts.append(a);
-      }
-      const check = el('button', 'check') as HTMLButtonElement;
-      check.type = 'button';
-      const sync = () => { const on = done.has(m.id); check.setAttribute('aria-pressed', String(on)); check.textContent = on ? `✓ ${s.done}` : s.mark; li.classList.toggle('done', on); };
-      check.addEventListener('click', () => { done.has(m.id) ? done.delete(m.id) : done.add(m.id); write(doneKey, [...done]); sync(); update(); });
-      sync();
-      acts.append(check);
-      li.append(body, acts);
-      list.append(li);
-    });
-    update();
-    locked.hidden = true;
-    open.hidden = false;
-  }
 
-  async function tryCode(code: string, silent = false) {
-    if (submit) { submit.disabled = true; }
-    if (msg && !silent) msg.textContent = s.checking;
-    try {
-      const data = await fetchCourse(code);
-      if (data && Array.isArray(data.modules)) {
-        write(accessKey, { code, exp: Date.now() + DAYS_30 });
-        if (msg) msg.textContent = '';
-        render(data.modules);
-      } else {
-        try { localStorage.removeItem(accessKey); } catch { /* ignore */ }
-        if (!silent && msg) { msg.textContent = s.wrong; form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); input?.select(); }
-      }
-    } catch {
-      if (!silent && msg) msg.textContent = s.network;
-    } finally {
-      if (submit) submit.disabled = false;
-    }
-  }
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.check!;
+        done.has(id) ? done.delete(id) : done.add(id);
+        write([...done]);
+        syncAll();
+      });
+    });
 
-  if (url && key) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const code = (input?.value || '').trim().toUpperCase();
-      if (code) tryCode(code);
-    });
-    room.querySelector('[data-leave]')!.addEventListener('click', () => {
-      try { localStorage.removeItem(accessKey); } catch { /* ignore */ }
-      open.hidden = true; locked.hidden = false; if (input) { input.value = ''; input.focus(); }
-    });
-    const saved = read(accessKey);
-    if (saved?.code && saved.exp > Date.now()) tryCode(saved.code, true);
+    syncAll();
   }
 </script>

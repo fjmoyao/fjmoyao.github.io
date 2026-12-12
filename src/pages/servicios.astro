@@ -1,4 +1,15 @@
 ---
-import V from '../views/Services.astro';
+// Keeps legacy /servicios/ URLs working cleanly.
 ---
-<V lang="es" />
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/charlas/" />
+    <link rel="canonical" href="https://fjmoyao.github.io/charlas/" />
+    <title>Redirigiendo a Videos y charlas…</title>
+  </head>
+  <body>
+    <p>Redirigiendo a <a href="/charlas/">Videos y charlas</a>…</p>
+  </body>
+</html>

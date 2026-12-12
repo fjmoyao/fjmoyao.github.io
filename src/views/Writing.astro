@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { routes, type Lang } from '../i18n';
+import { articles } from '../data/writing';
+import { INSTAGRAM, MEDIUM } from '../config';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<Base
+  lang={lang}
+  page="writing"
+  title={es ? 'Escritos · Francisco Moya' : 'Writing · Francisco Moya'}
+  description={es ? 'Artículos y notas de Francisco Moya sobre ciencia de datos, analítica, visión por computador y fundamentos de modelado.' : 'Articles and notes by Francisco Moya on data science, analytics, computer vision, and modeling fundamentals.'}
+>
+  <section class="wrap page-hero">
+    <p class="kicker">{es ? `Escritos · ${articles.length} artículos publicados` : `Writing · ${articles.length} published articles`}</p>
+    <h1>{es ? <>Ideas que pongo por <em>escrito.</em></> : <>Ideas put into <em>writing.</em></>}</h1>
+    <p class="lede">
+      {es
+        ? 'Artículos sobre fundamentos de analítica, modelos de visión por computador y exploración de datos reales. Publicados originalmente en Medium.'
+        : 'Articles on analytics fundamentals, computer vision models, and real-world data exploration. Originally published on Medium.'}
+    </p>
+  </section>
+
+  <section class="wrap articles-wrap" aria-label={es ? 'Artículos' : 'Articles'}>
+    <ol class="article-list">
+      {articles.map((a, i) => (
+        <li data-reveal style={`--d:${i * 0.04}s`}>
+          <a href={a.url} target="_blank" rel="noopener">
+            <div class="meta-col mono">
+              <span class="num">0{i + 1}</span>
+              <span class="date">{a.date[lang]}</span>
+              <span class="lang-pill">{a.originalLang.toUpperCase()}</span>
+            </div>
+            <div class="body-col">
+              <p class="topic mono">{a.topic[lang]}</p>
+              <h2>{a.title}</h2>
+              <p class="sum">{a.summary[lang]}</p>
+            </div>
+            <span class="read mono">
+              {es ? `Leer en ${a.platform}` : `Read on ${a.platform}`}<Arrow dir="up-right" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <aside class="follow-strip" data-reveal>
+      <div>
+        <p class="kicker">{es ? 'Más contenido' : 'More thinking in public'}</p>
+        <h3>{es ? <>También comparto ideas cortas en <em>video.</em></> : <>I also share weekly ideas on <em>video.</em></>}</h3>
+        <p>
+          {es
+            ? 'Mis reflexiones más recientes sobre IA aplicada, agentes y herramientas salen primero en formato corto en @frankai.lab.'
+            : 'My newest takes on applied AI, agents, and real tools go out first as short-form videos on @frankai.lab.'}
+        </p>
+      </div>
+      <div class="follow-actions">
+        <a class="btn primary" href={MEDIUM} target="_blank" rel="noopener">
+          {es ? 'Perfil en Medium' : 'Medium profile'}<Arrow dir="up-right" />
+        </a>
+        <a class="btn" href={routes.services[lang]}>
+          {es ? 'Videos y charlas' : 'Videos & talks'}<Arrow />
+        </a>
+        <a class="text-link mono" href={INSTAGRAM} target="_blank" rel="noopener">
+          <span>@frankai.lab</span><Arrow dir="up-right" />
+        </a>
+      </div>
+    </aside>
+  </section>
+</Base>
+
+<style>
+  .articles-wrap { padding-bottom: clamp(56px, 8vw, 96px); }
+  .article-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+  .article-list a { display: grid; grid-template-columns: 160px minmax(0, 1fr) auto; align-items: start; gap: 16px 36px; padding: clamp(28px, 3.5vw, 42px) 0; border-bottom: 1px solid var(--line); transition: border-color 0.25s; }
+  .article-list a:hover { border-color: rgba(226, 184, 102, 0.45); }
+  .meta-col { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-top: 4px; }
+  .num { font-size: 12px; color: var(--warm); }
+  .date { font-size: 12px; color: var(--dim); }
+  .lang-pill { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 10px; letter-spacing: 0.08em; color: var(--muted); }
+  .topic { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warm); }
+  .body-col h2 { font-size: clamp(24px, 3vw, 36px); line-height: 1.12; margin-top: 10px; transition: color 0.2s; }
+  .article-list a:hover .body-col h2 { color: var(--warm); }
+  .sum { margin-top: 12px; font-size: 16px; line-height: 1.65; max-width: 62ch; color: var(--muted); }
+  .read { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 12px; color: var(--dim); white-space: nowrap; transition: color 0.2s; }
+  .read :global(svg) { width: 14px; height: 14px; transition: transform 0.2s; }
+  .article-list a:hover .read { color: var(--warm); }
+  .article-list a:hover .read :global(svg) { transform: translate(2px, -2px); }
+
+  .follow-strip { margin-top: clamp(48px, 6vw, 72px); padding: clamp(26px, 3.5vw, 40px); border-radius: 16px; background: var(--surface); border: 1px solid var(--line-strong); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 40px; }
+  .follow-strip h3 { font-size: clamp(24px, 2.8vw, 34px); margin-top: 12px; }
+  .follow-strip p:last-child { margin-top: 10px; max-width: 54ch; font-size: 15px; }
+  .follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+
+  @media (max-width: 860px) {
+    .article-list a { grid-template-columns: 1fr; gap: 12px; }
+    .meta-col { flex-direction: row; align-items: center; gap: 12px; }
+  }
+</style>

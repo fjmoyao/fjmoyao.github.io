@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectArt from '../components/ProjectArt.astro';
+import Arrow from '../components/Arrow.astro';
+import { projectRoute, routes, ui, type Lang } from '../i18n';
+import { projects, type Project } from '../data/projects';
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const es = lang === 'es';
+const other: Lang = es ? 'en' : 'es';
+const t = ui[lang];
+const idx = projects.findIndex((x) => x.slug === p.slug);
+const next = projects[(idx + 1) % projects.length];
+const tandemProject = p.tandem ? projects.find((x) => x.slug === p.tandem!.slug) : undefined;
+---
+<Base
+  lang={lang}
+  page="projects"
+  altPath={projectRoute(other, p.slug)}
+  title={`${p.title[lang]} · ${es ? 'Proyectos' : 'Projects'} · Francisco Moya`}
+  description={p.description[lang]}
+>
+  <section class="wrap page-hero">
+    <a class="back" href={routes.projects[lang]}><Arrow dir="up" />{es ? 'Todos los proyectos' : 'All projects'}</a>
+    <p class="kicker">
+      <span class="n">Nº {String(idx + 1).padStart(2, '0')}</span>
+      <span>{p.kind[lang]} · {p.year}</span>
+    </p>
+    <h1>{p.title[lang]}</h1>
+    <p class="lede">{p.description[lang]}</p>
+
+    <div class="meta-bar">
+      <div>
+        <span class="meta-label">{es ? 'Rol' : 'Role'}</span>
+        <p>{p.role[lang]}</p>
+      </div>
+      <div>
+        <span class="meta-label">Stack</span>
+        <p class="mono">{p.stack}</p>
+      </div>
+      <div>
+        <span class="meta-label">{es ? 'Acceso' : 'Access'}</span>
+        <div class="cta-row">
+          {p.site && (
+            <a class="btn primary" href={p.site} target="_blank" rel="noopener">
+              {t.viewSite}<Arrow dir="up-right" />
+            </a>
+          )}
+          {p.code && (
+            <a class={p.site ? 'btn' : 'btn primary'} href={p.code} target="_blank" rel="noopener">
+              {t.viewCode}<Arrow dir="up-right" />
+            </a>
+          )}
+          {p.links && p.links.map((l) => (
+            <a class="btn" href={l.url} target="_blank" rel="noopener">
+              {l.label}<Arrow dir="up-right" />
+            </a>
+          ))}
+          {p.private && <span class="badge mono">[{t.private.toLowerCase()}]</span>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap showcase" aria-label={es ? 'Vista del proyecto' : 'Project visual'}>
+    {p.video ? (
+      <figure class="media-frame video-frame" data-reveal>
+        <video
+          src={p.video}
+          poster={p.image}
+          autoplay
+          loop
+          muted
+          playsinline
+          controls
+          preload="metadata"
+        />
+        <figcaption class="mono">
+          {es ? 'Recorrido real en producción · Reproducción automática en silencio (usa los controles para pausar o ampliar)' : 'Real production walkthrough · Muted autoplay (use controls to pause or fullscreen)'}
+        </figcaption>
+      </figure>
+    ) : p.image ? (
+      <figure class="media-frame" data-reveal>
+        <img src={p.image} alt={p.imageAlt?.[lang] ?? p.title[lang]} />
+      </figure>
+    ) : (
+      <figure class="media-frame fallback" data-reveal>
+        <div class="art-wrap"><ProjectArt id={p.id} /></div>
+        <figcaption class="mono">
+          {es ? 'Captura / demo en video en preparación · Vista conceptual temporal' : 'Real screenshot / demo clip coming soon · Temporary conceptual preview'}
+        </figcaption>
+      </figure>
+    )}
+  </section>
+
+  <section class="wrap story">
+    <div class="story-grid">
+      <div class="story-block" data-reveal>
+        <p class="kicker"><span class="n">01</span>{es ? 'El porqué' : 'Why I built it'}</p>
+        <p class="story-copy">{p.story.why[lang]}</p>
+      </div>
+      <div class="story-block" data-reveal style="--d:.05s">
+        <p class="kicker"><span class="n">02</span>{es ? 'Bajo el capó' : 'Under the hood'}</p>
+        <p class="story-copy">{p.story.how[lang]}</p>
+      </div>
+    </div>
+
+    <div class="highlights rule" data-reveal>
+      <p class="kicker"><span class="n">03</span>{es ? 'Lo clave' : 'Key highlights'}</p>
+      <ul>
+        {p.story.highlights[lang].map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+
+    {p.gallery && p.gallery.length > 0 && (
+      <div class="gallery rule" data-reveal>
+        <p class="kicker"><span class="n">04</span>{es ? 'Capturas en producción' : 'Production screenshots'}</p>
+        <div class="gallery-grid">
+          {p.gallery.map((g) => (
+            <figure>
+              <img src={g.src} alt={g.caption[lang]} loading="lazy" />
+              <figcaption class="mono">{g.caption[lang]}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {tandemProject && p.tandem && (
+      <a class="tandem" href={projectRoute(lang, tandemProject.slug)} data-reveal>
+        <div>
+          <p class="kicker">{es ? 'Sistema en tándem' : 'Tandem workflow'}</p>
+          <h3>{tandemProject.title[lang]}</h3>
+          <p>{p.tandem.note[lang]}</p>
+        </div>
+        <span class="go mono">{es ? 'Ver proyecto conectado' : 'See companion project'}<Arrow /></span>
+      </a>
+    )}
+  </section>
+
+  <section class="wrap next-wrap rule">
+    <a class="next" href={projectRoute(lang, next.slug)}>
+      <span class="mono">{es ? 'Siguiente proyecto' : 'Next project'}</span>
+      <h2>{next.title[lang]}<Arrow /></h2>
+    </a>
+  </section>
+</Base>
+
+<style>
+  .back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--mono); font-size: 13px; color: var(--muted); margin-bottom: 18px; transition: color 0.2s; }
+  .back :global(svg) { transform: rotate(-90deg); width: 14px; height: 14px; }
+  .back:hover { color: var(--warm); }
+  .page-hero h1 { max-width: 16ch; }
+
+  .meta-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+  .meta-label { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warm); margin-bottom: 8px; }
+  .meta-bar p { color: var(--text); font-size: 15px; }
+  .meta-bar p.mono { font-size: 13px; color: var(--muted); }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .cta-row .btn { min-height: 42px; padding: 0 18px; font-size: 14px; }
+  .badge { font-size: 12px; color: var(--dim); }
+
+  .showcase { padding-bottom: clamp(48px, 6vw, 76px); }
+  .media-frame { margin: 0; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface); }
+  .media-frame img, .media-frame video { width: 100%; height: auto; max-height: 680px; object-fit: cover; display: block; background: #090b0f; }
+  .media-frame.fallback .art-wrap { height: clamp(280px, 38vw, 440px); }
+  .media-frame figcaption { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); background: var(--surface); }
+
+  .gallery { margin-top: clamp(48px, 6vw, 76px); padding-top: clamp(36px, 5vw, 56px); }
+  .gallery-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .gallery-grid figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface); }
+  .gallery-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; display: block; }
+  .gallery-grid figcaption { padding: 12px 14px; font-size: 11px; color: var(--dim); border-top: 1px solid var(--line); }
+
+  .story { padding-bottom: clamp(64px, 8vw, 108px); }
+  .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); }
+  .story-copy { margin-top: 18px; font-size: 18px; line-height: 1.72; color: var(--text); }
+
+  .highlights { margin-top: clamp(48px, 6vw, 76px); padding-top: clamp(36px, 5vw, 56px); }
+  .highlights ul { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; }
+  .highlights li { padding: 16px 0 16px 28px; border-top: 1px solid var(--line); position: relative; font-size: 16px; color: var(--muted); }
+  .highlights li::before { content: ''; position: absolute; left: 0; top: 27px; width: 14px; height: 1px; background: var(--warm); }
+
+  .tandem { margin-top: clamp(48px, 6vw, 72px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding: clamp(24px, 3vw, 36px); border-radius: 16px; background: var(--surface); border: 1px solid rgba(226, 184, 102, 0.3); transition: border-color 0.25s, transform 0.3s; }
+  .tandem:hover { border-color: var(--warm); transform: translateY(-2px); }
+  .tandem h3 { font-size: clamp(24px, 2.8vw, 34px); margin-top: 10px; }
+  .tandem p:last-child { margin-top: 8px; max-width: 56ch; font-size: 15px; }
+  .tandem .go { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--warm); }
+
+  .next-wrap { padding-top: clamp(44px, 6vw, 72px); padding-bottom: clamp(20px, 3vw, 36px); }
+  .next { display: block; }
+  .next span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+  .next h2 { display: inline-flex; align-items: center; gap: 16px; margin-top: 12px; font-size: clamp(28px, 4vw, 52px); transition: color 0.2s; }
+  .next:hover h2 { color: var(--warm); }
+
+  @media (max-width: 860px) {
+    .meta-bar, .story-grid, .highlights ul, .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>

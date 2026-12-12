@@ -1,54 +1,160 @@
 import type { Lang } from '../i18n';
 type L = Record<Lang, string>;
 
-export const experience: { date: L; company: string; role: string; detail: L }[] = [
+export interface ExperienceItem {
+  date: L;
+  company: string;
+  role: L;
+  detail: L;
+  bullets: Record<Lang, string[]>;
+}
+
+export const experience: ExperienceItem[] = [
   {
     date: { es: 'Jul 2024 / actualidad', en: 'Jul 2024 / present' },
     company: 'Aimpoint Digital',
-    role: 'Lead Analytics Consultant',
+    role: {
+      es: 'Lead Analytics Consultant (ascendido desde Senior en Jul 2025)',
+      en: 'Lead Analytics Consultant (promoted from Senior in Jul 2025)',
+    },
     detail: {
-      es: 'Me incorporé a Aimpoint Digital en julio de 2024. Mi cargo actual es Lead Analytics Consultant, con foco en consultoría de analítica y productos de datos.',
-      en: 'I joined Aimpoint Digital in July 2024. My current role is Lead Analytics Consultant, focusing on analytics consulting and data products.',
+      es: 'Consultoría de analítica, migraciones de plataformas de datos a escala y migraciones agénticas con IA en Databricks y Sigma.',
+      en: 'Analytics consulting, large-scale BI and data platform migrations, and AI-powered agentic migrations on Databricks and Sigma.',
+    },
+    bullets: {
+      es: [
+        'Racionalicé junto al equipo un inventario de 30,000+ reportes y tableros de un cliente de logística en un alcance aprobado de menos de 1,000 activos (MicroStrategy → Sigma + Databricks).',
+        'Lideré de punta a punta como único consultor de entrega una migración Power BI → Sigma de 25+ reportes en producción, dentro de presupuesto y capacitando al equipo interno para operar de forma autónoma.',
+        'Apalanqué flujos agénticos con IA para analizar SQL heredado, detectar duplicados, evaluar complejidad y priorizar migraciones.',
+      ],
+      en: [
+        'Helped rationalize a logistics client’s inventory of 30,000+ reports and dashboards into an approved MicroStrategy-to-Sigma scope of fewer than 1,000 assets on Databricks.',
+        'Led an end-to-end Power BI-to-Sigma migration as sole delivery consultant—25+ production reports delivered on budget, plus hands-on enablement so the client’s BI team owns it independently.',
+        'Applied agentic AI workflows to audit legacy SQL, flag duplicates, assess complexity, and accelerate large-scale migrations.',
+      ],
     },
   },
   {
     date: { es: 'Jun 2023 / Jul 2024', en: 'Jun 2023 / Jul 2024' },
     company: 'IFCO Systems',
-    role: 'Data Analyst',
+    role: { es: 'Data Analyst', en: 'Data Analyst' },
     detail: {
-      es: 'Analítica de cadenas de suministro, integración de datos y trabajo con información de dispositivos IoT.',
-      en: 'Supply-chain analytics, data integration, and work with IoT device data.',
+      es: 'Simulación de cadenas de suministro e integración de datos de dispositivos IoT para operación diaria.',
+      en: 'Supply-chain simulation modeling and IoT device data integration for daily operations.',
+    },
+    bullets: {
+      es: [
+        'Desarrollé y refiné un modelo de simulación para predecir movimientos en cadena de suministro y optimizar planeación de recursos.',
+        'Lideré la integración y gestión de datos de dispositivos IoT en la plataforma corporativa para analítica operativa diaria.',
+      ],
+      en: [
+        'Developed and refined a simulation model to predict supply-chain movements and improve resource planning.',
+        'Led the integration and management of IoT device telemetry in the company platform for daily operational analytics.',
+      ],
     },
   },
   {
     date: { es: 'Oct 2021 / Jun 2023', en: 'Oct 2021 / Jun 2023' },
     company: 'Koggi Technologies',
-    role: 'Data Analyst',
+    role: { es: 'Data Analyst', en: 'Data Analyst' },
     detail: {
-      es: 'Procesos ETL, calidad de datos y sistemas de reportes.',
-      en: 'ETL pipelines, data quality, and reporting systems.',
+      es: 'Automatización de reportes, procesos ETL en la nube, calidad de datos y formación en linaje.',
+      en: 'Reporting automation, cloud ETL pipelines, data quality controls, and data lineage onboarding.',
+    },
+    bullets: {
+      es: [
+        'Diseñé y automaticé reportes y tableros que redujeron en un 80% el tiempo dedicado a tareas operativas de gestión.',
+        'Implementé controles de calidad de datos, procesos ETL en la nube y sesiones de onboarding sobre estructura y linaje de datos.',
+      ],
+      en: [
+        'Designed and automated reports and dashboards, reducing time spent on management tasks by 80%.',
+        'Implemented cloud ETL pipelines, data quality controls, and team training on data structure and lineage.',
+      ],
     },
   },
 ];
 
-export const teaching: { place: string; detail: L }[] = [
-  { place: 'Universidad de los Andes', detail: { es: 'Educación Continua · Instructor · 2026', en: 'Continuing Education · Instructor · 2026' } },
-  { place: 'EAFIT nodo', detail: { es: 'Instructor · 2025', en: 'Instructor · 2025' } },
-  { place: 'Correlation One', detail: { es: 'Teaching Assistant · Mar–Jun 2022', en: 'Teaching Assistant · Mar–Jun 2022' } },
+export const teaching: { place: string; detail: L; note: L }[] = [
+  {
+    place: 'PyCon Colombia 2026',
+    detail: { es: 'Workshop Speaker · Jul 2026', en: 'Workshop Speaker · Jul 2026' },
+    note: {
+      es: 'Taller práctico en la conferencia nacional de Python en Universidad EAFIT, Medellín.',
+      en: 'Hands-on workshop at Colombia’s national Python conference at Universidad EAFIT, Medellín.',
+    },
+  },
+  {
+    place: 'Universidad de los Andes',
+    detail: { es: 'Docente Educación Continua · 2026', en: 'Adjunct Lecturer · Continuing Education · 2026' },
+    note: {
+      es: 'Curso «Mastering Artificial Intelligence: Beyond ChatGPT» (~40 profesionales por cohorte): prompting, GenAI empresarial y regulación.',
+      en: 'Taught “Mastering Artificial Intelligence: Beyond ChatGPT” (~40 professionals per cohort): prompting, enterprise GenAI, and AI regulation.',
+    },
+  },
+  {
+    place: 'Universidad EAFIT · nodo',
+    detail: { es: 'Docente · 2025', en: 'Adjunct Lecturer · 2025' },
+    note: {
+      es: 'Cursos prácticos de Python, procesamiento y análisis de datos con IA (~30 estudiantes por cohorte).',
+      en: 'Practical Python, data processing, and data analysis courses with applied AI (~30 learners per cohort).',
+    },
+  },
+  {
+    place: 'Correlation One',
+    detail: { es: 'Teaching Assistant · Mar–Jun 2022', en: 'Teaching Assistant · Mar–Jun 2022' },
+    note: {
+      es: 'Mentoría a más de 50 fellows en proyectos reales de ciencia de datos, estadística y machine learning.',
+      en: 'Mentored 50+ fellows on real-world data science projects; taught interactive statistics and machine learning sessions.',
+    },
+  },
 ];
 
-export const education: { title: L; detail: string }[] = [
-  { title: { es: 'Maestría en Ciencia de Datos y Analítica', en: 'MSc in Data Science and Analytics' }, detail: 'EAFIT · 2021–2024' },
-  { title: { es: 'Ingeniería Biomédica', en: 'Biomedical Engineering' }, detail: 'Universidad de los Andes · 2016–2021' },
+export const education: { title: L; detail: string; note: L }[] = [
+  {
+    title: { es: 'Maestría en Ciencia de Datos y Analítica', en: 'MSc in Data Science and Analytics' },
+    detail: 'Universidad EAFIT · 2021–2024',
+    note: {
+      es: 'Tesis en NLP y modelos de atención (RoBERTa) para identificar señales lingüísticas de estrés en texto.',
+      en: 'Thesis on applied NLP and attention models (RoBERTa) to identify linguistic stress signals in text.',
+    },
+  },
+  {
+    title: { es: 'Ingeniería Biomédica', en: 'Biomedical Engineering' },
+    detail: 'Universidad de los Andes · 2016–2021',
+    note: {
+      es: 'Beca Bachilleres Ecopetrol · Proyecto de grado: segmentación de tractos de materia blanca en resonancias magnéticas con deep learning y visión por computador.',
+      en: 'Bachilleres Ecopetrol Scholar · Thesis: white matter tract segmentation on brain MRI scans using deep learning and computer vision.',
+    },
+  },
 ];
 
 export const capabilities: { title: L; items: string }[] = [
-  { title: { es: 'Datos e IA', en: 'Data & AI' }, items: 'Python, SQL, PySpark, Databricks, NLP' },
-  { title: { es: 'Desarrollo de producto', en: 'Product development' }, items: 'React, TypeScript, Rust, APIs' },
-  { title: { es: 'Analítica y nube', en: 'Analytics & cloud' }, items: 'Power BI, Looker Studio, Azure, Google Cloud' },
+  { title: { es: 'Analítica, BI e Ingeniería de Datos', en: 'Analytics, BI & Data Engineering' }, items: 'Python · SQL · PySpark · dbt · Databricks · Sigma · Power BI · Looker Studio · Azure · GCP' },
+  { title: { es: 'IA Aplicada y Agentes', en: 'Applied AI & Agents' }, items: 'LLMs · AI Agents · Claude · Codex · NLP · Prompt Design · Evaluaciones' },
+  { title: { es: 'Desarrollo de Producto', en: 'Product Development' }, items: 'React · TypeScript · Rust · Tauri · Three.js · FastAPI · Firebase · Supabase · Cloudflare Workers' },
 ];
 
-export const credentials = [
-  { name: 'Databricks Generative AI Engineer Associate', date: { es: '12 feb 2026', en: 'Feb 12, 2026' }, url: 'https://credentials.databricks.com/8eb2ab5f-1e05-4532-ac4b-eb02eb530cb6' },
-  { name: 'Databricks Data Analyst Associate', date: { es: '8 feb 2026', en: 'Feb 8, 2026' }, url: 'https://credentials.databricks.com/86cc0355-186e-4d00-920b-50d51dc89fd6' },
+export const credentials: { name: string; issuer: string; date: L; url?: string }[] = [
+  {
+    name: 'Claude Certified Architect – Foundations',
+    issuer: 'Anthropic',
+    date: { es: 'May 2026', en: 'May 2026' },
+  },
+  {
+    name: 'Databricks Certified Generative AI Engineer Associate',
+    issuer: 'Databricks',
+    date: { es: '12 feb 2026', en: 'Feb 12, 2026' },
+    url: 'https://credentials.databricks.com/8eb2ab5f-1e05-4532-ac4b-eb02eb530cb6',
+  },
+  {
+    name: 'Databricks Data Analyst Associate',
+    issuer: 'Databricks',
+    date: { es: '8 feb 2026', en: 'Feb 8, 2026' },
+    url: 'https://credentials.databricks.com/86cc0355-186e-4d00-920b-50d51dc89fd6',
+  },
+  {
+    name: 'Data Science for All (DS4A) — with honors',
+    issuer: 'Correlation One',
+    date: { es: 'Sep 2021', en: 'Sep 2021' },
+  },
 ];
