@@ -235,7 +235,7 @@ export const projects: Project[] = [
     id: 'teaching',
     slug: 'laboratorio-de-ia',
     year: '2025–2026',
-    role: { es: 'Instructor y creador · Uniandes & EAFIT', en: 'Instructor & Builder · Uniandes & EAFIT' },
+    role: { es: 'Docente y creador · IA aplicada', en: 'Lecturer & Builder · Applied AI' },
     title: { es: 'Laboratorio de IA', en: 'AI Practice Lab' },
     kind: { es: 'Herramientas interactivas de clase', en: 'Interactive classroom tools' },
     description: {
@@ -257,8 +257,8 @@ export const projects: Project[] = [
     ],
     story: {
       why: {
-        es: 'Enseñar IA solo con diapositivas no funciona: la gente se deslumbra 20 minutos y al día siguiente sigue sin saber cómo usarla en su trabajo. Construí el Laboratorio de IA para que mis estudiantes en Universidad de los Andes y EAFIT practiquen en vivo, cometan errores seguros y desarrollen criterio real.',
-        en: 'Teaching AI with slides alone does not stick: people feel amazed for 20 minutes and still do not know how to apply it at work the next day. I built AI Practice Lab so my students at Universidad de los Andes and EAFIT practice live, make safe mistakes, and build real intuition.',
+        es: 'Enseñar IA solo con diapositivas no funciona: la gente se deslumbra 20 minutos y al día siguiente sigue sin saber cómo usarla en su trabajo. Construí el Laboratorio de IA para que mis estudiantes practiquen en vivo, cometan errores seguros y desarrollen criterio real.',
+        en: 'Teaching AI with slides alone does not stick: people feel amazed for 20 minutes and still do not know how to apply it at work the next day. I built AI Practice Lab so my students practice live, make safe mistakes, and build real intuition.',
       },
       how: {
         es: 'Tres micro-aplicaciones web ligeras diseñadas para abrirse directo en clase sin instalaciones ni fricción: Prompt Lab entrena estructura y claridad en prompts; Prompt Studio propone misiones guiadas sobre cinco habilidades clave; Model Match enfrenta a los estudiantes a escenarios reales para elegir qué modelo usar y por qué.',
@@ -268,13 +268,13 @@ export const projects: Project[] = [
         es: [
           '21 actividades interactivas en total repartidas en 3 herramientas web en vivo',
           'Prompt Lab (5 ejercicios), Prompt Studio (8 misiones) y Model Match (8 escenarios)',
-          'Usadas en vivo en cursos de IA aplicada en Universidad de los Andes y EAFIT',
+          'Usadas en vivo en cursos universitarios de IA aplicada',
           'Cero fricción para el estudiante: funcionan directo en el navegador',
         ],
         en: [
           '21 interactive activities across 3 live browser-based teaching tools',
           'Prompt Lab (5 exercises), Prompt Studio (8 missions), and Model Match (8 scenarios)',
-          'Used live in applied AI courses at Universidad de los Andes and EAFIT',
+          'Used live in university applied AI courses',
           'Zero student friction—runs straight in the browser with no setup',
         ],
       },

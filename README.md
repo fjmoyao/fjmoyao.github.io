@@ -1,6 +1,6 @@
 # Francisco Moya
 
-Barequero de datos e IA · Quibdó, Chocó. Lead Analytics Consultant at Aimpoint Digital, Applied AI Lecturer (Universidad de los Andes & EAFIT), Co-founder & CTO of The Network Community, PyCon Colombia 2026 workshop speaker, and creator of `@frankai.lab`.
+Barequero de datos e IA · Quibdó, Chocó. Lead Analytics Consultant at Aimpoint Digital, Applied AI Lecturer at Universidad de los Andes (former lecturer at EAFIT nodo), Co-founder & CTO of The Network Community, PyCon Colombia 2026 workshop speaker, and creator of `@frankai.lab`.
 
 [Portfolio](https://fjmoyao.github.io/) · [Instagram (@frankai.lab)](https://www.instagram.com/frankai.lab/) · [YouTube Shorts](https://www.youtube.com/@FrankAILab/shorts) · [LinkedIn](https://www.linkedin.com/in/francisco-javier-mortiz/) · [Medium](https://medium.com/@frankj.mortiz) · [GitHub](https://github.com/fjmoyao)
 

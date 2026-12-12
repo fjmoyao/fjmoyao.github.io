@@ -123,7 +123,7 @@ export const stageAppearances: StageAppearance[] = [
   {
     year: '2025',
     event: 'EAFIT nodo',
-    kind: { es: 'Instructor · Datos e IA aplicada', en: 'Instructor · Data & Applied AI' },
+    kind: { es: 'Ex-docente · Datos e IA aplicada', en: 'Former Lecturer · Data & Applied AI' },
     location: { es: 'Medellín, Colombia', en: 'Medellín, Colombia' },
   },
   {
@@ -135,6 +135,6 @@ export const stageAppearances: StageAppearance[] = [
 ];
 
 export const speakerBio: L = {
-  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, instructor de IA aplicada en Universidad de los Andes y EAFIT, co-founder & CTO de The Network Community y creador de @frankai.lab. Originario de Quibdó, Chocó, es ingeniero biomédico de la Universidad de los Andes y magíster en Ciencia de Datos de EAFIT. Ha liderado migraciones de plataformas de datos a escala —incluyendo migraciones agénticas— y ha sido speaker de workshop en PyCon Colombia 2026.',
-  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, applied AI instructor at Universidad de los Andes and EAFIT, Co-founder & CTO of The Network Community, and creator of @frankai.lab. Originally from Quibdó, Colombia, he holds a Biomedical Engineering degree from Universidad de los Andes and an MSc in Data Science from EAFIT. He has led large-scale data platform migrations—including agentic migrations—and taught a workshop at PyCon Colombia 2026.',
+  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, docente de IA aplicada en Educación Continua de la Universidad de los Andes (con experiencia previa como docente en EAFIT nodo), co-founder & CTO de The Network Community y creador de @frankai.lab. Originario de Quibdó, Chocó, es ingeniero biomédico de la Universidad de los Andes y magíster en Ciencia de Datos de EAFIT. Ha liderado migraciones de plataformas de datos a escala —incluyendo migraciones agénticas— y dictó un workshop en PyCon Colombia 2026.',
+  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer in Continuing Education at Universidad de los Andes (and former lecturer at EAFIT nodo), Co-founder & CTO of The Network Community, and creator of @frankai.lab. Originally from Quibdó, Colombia, he holds a Biomedical Engineering degree from Universidad de los Andes and an MSc in Data Science from EAFIT. He has led large-scale data platform migrations—including agentic migrations—and taught a workshop at PyCon Colombia 2026.',
 };

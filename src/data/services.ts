@@ -65,7 +65,7 @@ export const services: Service[] = [
         'Use cases grounded in each industry and team workflow',
       ],
     },
-    tools: 'Prompt Lab · Prompt Studio · Model Match · Universidad de los Andes · EAFIT',
+    tools: 'Prompt Lab · Prompt Studio · Model Match · Talleres y cursos en vivo',
     related: ['teaching'],
   },
   {

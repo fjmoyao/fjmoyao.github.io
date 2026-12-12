@@ -26,8 +26,8 @@ export const courses: Course[] = [
     slug: 'aprender-ia-practicando',
     title: { es: 'Laboratorio de IA', en: 'AI Practice Lab' },
     summary: {
-      es: 'Tres aplicaciones interactivas construidas para mis clases en Universidad de los Andes y EAFIT: practica cómo escribir prompts claros y cómo elegir el modelo correcto para cada tarea.',
-      en: 'Three interactive web apps built for my applied AI classes at Universidad de los Andes and EAFIT: practice writing clear prompts and choosing the right model for every task.',
+      es: 'Tres aplicaciones interactivas construidas para mis clases de IA aplicada: practica cómo escribir prompts claros y cómo elegir el modelo correcto para cada tarea.',
+      en: 'Three interactive web apps built for my applied AI classes: practice writing clear prompts and choosing the right model for every task.',
     },
     video: '/media/ai-lab-demo.mp4',
     poster: '/images/project-ai-lab.jpg',

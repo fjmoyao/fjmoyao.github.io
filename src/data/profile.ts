@@ -93,10 +93,10 @@ export const teaching: { place: string; detail: L; note: L }[] = [
   },
   {
     place: 'Universidad EAFIT · nodo',
-    detail: { es: 'Docente · 2025', en: 'Adjunct Lecturer · 2025' },
+    detail: { es: 'Ex-docente · 2025', en: 'Former Adjunct Lecturer · 2025' },
     note: {
-      es: 'Cursos prácticos de Python, procesamiento y análisis de datos con IA (~30 estudiantes por cohorte).',
-      en: 'Practical Python, data processing, and data analysis courses with applied AI (~30 learners per cohort).',
+      es: 'Impartí cursos prácticos de Python, procesamiento y análisis de datos con IA (~30 estudiantes por cohorte).',
+      en: 'Taught practical Python, data processing, and data analysis courses with applied AI (~30 learners per cohort).',
     },
   },
   {
