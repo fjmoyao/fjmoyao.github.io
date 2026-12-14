@@ -2,7 +2,7 @@ import type { Lang } from '../i18n';
 
 type L = Record<Lang, string>;
 export interface Service {
-  id: 'talks' | 'training' | 'advisory';
+  id: 'talks' | 'training' | 'community';
   title: L;
   lead: L;
   body: L;
@@ -16,84 +16,84 @@ export const services: Service[] = [
     id: 'talks',
     title: { es: 'Charlas y keynotes', en: 'Talks & keynotes' },
     lead: {
-      es: 'IA sin humo para audiencias técnicas y de negocio: fundamentos, agentes y casos reales.',
-      en: 'Hype-free AI for technical and business audiences: fundamentals, agents, and real-world lessons.',
+      es: 'IA sin humo para conferencias, universidades y comunidades: fundamentos, agentes y criterio real.',
+      en: 'Hype-free AI for conferences, universities, and communities: fundamentals, agents, and real judgment.',
     },
     body: {
-      es: 'Hablo desde la práctica —migraciones de plataformas de datos a escala, flujos agénticos y experimentación constante— para que tu audiencia salga con criterio propio, no solo con palabras de moda.',
-      en: 'I speak from hands-on work—large-scale data migrations, agentic workflows, and constant experimentation—so audiences leave with judgment, not just buzzwords.',
+      es: 'Hablo desde la experiencia construyendo herramientas propias, enseñando IA aplicada y trabajando con datos a diario, para que la audiencia salga con criterio propio y no solo con palabras de moda.',
+      en: 'I speak from hands-on experience building tools, teaching applied AI, and working with data every day—so audiences leave with real judgment, not just buzzwords.',
     },
     includes: {
       es: [
         'Keynotes sobre IA aplicada con los lentes oscuros puestos (criterio antes que hype)',
-        'Agentes y migraciones agénticas en sistemas reales de datos y analítica',
+        'Cómo los flujos agénticos están transformando el trabajo con datos y software',
         'Cómo usar IA en ambientes profesionales sin miedo y sin automatizar errores',
-        'Sesiones de preguntas en vivo y demostraciones con herramientas reales',
+        'Paneles, podcasts, preguntas en vivo y demos con proyectos propios',
       ],
       en: [
         'Keynotes on applied AI with sunglasses on (judgment over hype)',
-        'Agents and agentic migrations in real data and analytics platforms',
+        'How agentic workflows are changing the way we build with data and software',
         'Using AI in professional environments without fear—or automating mistakes',
-        'Live Q&A and real tool demonstrations on stage',
+        'Panels, podcasts, live Q&A, and demos of personal builds',
       ],
     },
-    tools: 'Keynotes · Conferencias · Paneles · Eventos corporativos · @frankai.lab',
+    tools: 'Keynotes · Conferencias · Paneles · Podcasts · @frankai.lab',
     related: ['museo-pacifico', 'frank', 'escucha'],
   },
   {
     id: 'training',
-    title: { es: 'Talleres prácticos de IA', en: 'Hands-on AI workshops' },
+    title: { es: 'Talleres y docencia en IA', en: 'AI workshops & teaching' },
     lead: {
       es: 'Cómo se usa la IA en ambientes profesionales y cómo es que eso se come, sin miedo.',
       en: 'How AI actually works in professional environments—learned by doing, without the fear.',
     },
     body: {
-      es: 'Diseño cursos y talleres para universidades y equipos donde nadie se queda solo viendo diapositivas. Cada grupo practica en vivo con herramientas interactivas que desarrollo yo mismo.',
-      en: 'I design courses and workshops for universities and teams where nobody just watches slides. Every cohort practices live with interactive tools I build myself.',
+      es: 'Diseño cursos y talleres educativos para universidades, comunidades y espacios de formación donde nadie se queda solo viendo diapositivas: se practica en vivo con herramientas interactivas que construyo yo mismo.',
+      en: 'I design courses and hands-on workshops for universities, communities, and learning programs where nobody just watches slides—everyone practices live with interactive tools I build myself.',
     },
     includes: {
       es: [
         'Talleres prácticos de prompting, evaluación y criterio para elegir modelos',
-        'Cursos para universidades, educación continua y equipos técnicos o de negocio',
+        'Cursos para universidades, educación continua y comunidades tech',
         'Ejercicios interactivos propios para practicar en tiempo real durante la sesión',
-        'Casos aterrizados al día a día de cada industria y rol',
+        'Casos aterrizados para perderle el miedo a la IA y usarla con criterio',
       ],
       en: [
         'Hands-on workshops on prompting, evaluation, and model selection',
-        'Courses for universities, continuing education, and technical or business teams',
+        'Courses for universities, continuing education, and tech communities',
         'Custom interactive web apps to practice live during the session',
-        'Use cases grounded in each industry and team workflow',
+        'Grounded exercises to remove fear and build practical AI intuition',
       ],
     },
     tools: 'Prompt Lab · Prompt Studio · Model Match · Talleres y cursos en vivo',
     related: ['teaching'],
   },
   {
-    id: 'advisory',
-    title: { es: 'Asesoría en datos e IA', en: 'Data & AI advisory' },
+    id: 'community',
+    title: { es: 'Mentoría y colaboraciones', en: 'Mentoring & collaborations' },
     lead: {
-      es: 'Separar el ruido del valor real antes de invertir tiempo o automatizar el error.',
-      en: 'Separating signal from noise before investing time—or automating the wrong thing.',
+      es: 'Hackathons, mentoría de talento tech y proyectos abiertos con impacto cultural o comunitario.',
+      en: 'Hackathons, mentoring emerging tech talent, and open or community-driven builds.',
     },
     body: {
-      es: 'Como en el barequeo, el valor aparece cuando lavas el ruido y dejas los fundamentos limpios. Acompaño a líderes y equipos técnicos a evaluar qué datos tienen listos, qué casos de uso sí brillan con IA y qué evitar.',
-      en: 'Like river gold-panning, value shows up once you wash away the noise and get the fundamentals right. I advise leaders and technical teams on what data foundations are ready, which AI use cases truly shine, and what to skip.',
+      es: 'Disfruto participar como mentor o jurado en hackathons, conversar con builders que están creando productos desde cero y colaborar en iniciativas de comunidad, cultura y educación tecnológica.',
+      en: 'I enjoy mentoring and judging at hackathons, jamming with builders shipping products from scratch, and collaborating on community, cultural, and tech-education initiatives.',
     },
     includes: {
       es: [
-        'Revisión honesta de casos de uso: dónde la IA aporta y dónde sobra',
-        'Criterio sobre fundamentos de datos antes de saltar a LLMs o agentes',
-        'Feedback de arquitectura para productos con IA, prototipos y flujos agénticos',
-        'Sesiones de sparring técnico con fundadores y líderes de analítica',
+        'Mentoría y jurado en hackathons, bootcamps y programas de formación',
+        'Conversaciones abiertas sobre carrera en datos, IA y construcción de portafolio',
+        'Colaboraciones creativas y proyectos abiertos de comunidad o impacto cultural',
+        'Espacios de divulgación y contenido conjunto con creadores y comunidades',
       ],
       en: [
-        'Honest use-case reviews: where AI actually helps and where it gets in the way',
-        'Data fundamentals readiness before jumping into LLMs or agents',
-        'Architecture feedback for AI products, prototypes, and agentic workflows',
-        'Technical sparring sessions with founders and analytics leaders',
+        'Mentoring and judging at hackathons, bootcamps, and learning programs',
+        'Open conversations on data careers, applied AI, and portfolio building',
+        'Creative collaborations and open community or cultural projects',
+        'Joint educational content with creators and tech communities',
       ],
     },
-    tools: 'Databricks · Python · SQL · PySpark · LLMs · Arquitectura de datos',
+    tools: 'Hackathons · Mentoría · Comunidades · Divulgación · Open Source',
     related: ['tnc', 'kana', 'research'],
   },
 ];

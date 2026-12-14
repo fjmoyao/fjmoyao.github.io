@@ -64,15 +64,15 @@ export const talkTopics: TalkTopic[] = [
   },
   {
     num: '02',
-    title: { es: 'Migraciones agénticas', en: 'Agentic migrations' },
+    title: { es: 'Flujos agénticos en datos', en: 'Agentic workflows in data' },
     subtitle: {
-      es: 'Usar agentes de IA para apalancar migraciones reales de datos y analítica a escala.',
-      en: 'Using AI agents to accelerate real-world data and analytics migrations at scale.',
+      es: 'Cómo la IA y los agentes aceleran la modernización de sistemas de datos y analítica.',
+      en: 'How AI and agentic workflows accelerate modernizing data and analytics ecosystems.',
     },
-    audience: { es: 'Equipos de datos, analítica e ingeniería', en: 'Data, analytics & engineering teams' },
+    audience: { es: 'Comunidades de datos, analítica e ingeniería', en: 'Data, analytics & engineering communities' },
     takeaway: {
-      es: 'Lecciones prácticas migrando miles de activos entre plataformas de datos —dónde los agentes multiplican la velocidad y dónde el criterio humano no es negociable.',
-      en: 'Practical lessons migrating thousands of assets across data platforms—where AI agents multiply speed and where human judgment remains non-negotiable.',
+      es: 'Patrones y criterios prácticos sobre dónde los agentes multiplican la productividad al auditar código y sistemas heredados —y dónde el criterio humano sigue siendo irremplazable.',
+      en: 'Practical patterns on where AI agents multiply productivity when auditing legacy code and systems—and where human engineering judgment remains irreplaceable.',
     },
   },
   {
@@ -135,6 +135,6 @@ export const stageAppearances: StageAppearance[] = [
 ];
 
 export const speakerBio: L = {
-  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, docente de IA aplicada en Educación Continua de la Universidad de los Andes (con experiencia previa como docente en EAFIT nodo), co-founder & CTO de The Network Community y creador de @frankai.lab. Originario de Quibdó, Chocó, es ingeniero biomédico de la Universidad de los Andes y magíster en Ciencia de Datos de EAFIT. Ha liderado migraciones de plataformas de datos a escala —incluyendo migraciones agénticas— y dictó un workshop en PyCon Colombia 2026.',
-  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer in Continuing Education at Universidad de los Andes (and former lecturer at EAFIT nodo), Co-founder & CTO of The Network Community, and creator of @frankai.lab. Originally from Quibdó, Colombia, he holds a Biomedical Engineering degree from Universidad de los Andes and an MSc in Data Science from EAFIT. He has led large-scale data platform migrations—including agentic migrations—and taught a workshop at PyCon Colombia 2026.',
+  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, docente de IA aplicada en Educación Continua de la Universidad de los Andes (con experiencia previa como docente en EAFIT nodo), co-founder & CTO de The Network Community y creador de @frankai.lab. Originario de Quibdó, Chocó, es ingeniero biomédico de la Universidad de los Andes y magíster en Ciencia de Datos de EAFIT. Se especializa en analítica, modernización de ecosistemas de datos e IA aplicada, y dictó un workshop en PyCon Colombia 2026.',
+  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer in Continuing Education at Universidad de los Andes (and former lecturer at EAFIT nodo), Co-founder & CTO of The Network Community, and creator of @frankai.lab. Originally from Quibdó, Colombia, he holds a Biomedical Engineering degree from Universidad de los Andes and an MSc in Data Science from EAFIT. He focuses on analytics, modern data ecosystems, and applied AI, and taught a workshop at PyCon Colombia 2026.',
 };

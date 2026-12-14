@@ -18,19 +18,19 @@ export const experience: ExperienceItem[] = [
       en: 'Lead Analytics Consultant (promoted from Senior in Jul 2025)',
     },
     detail: {
-      es: 'Consultoría de analítica, migraciones de plataformas de datos a escala y migraciones agénticas con IA en Databricks y Sigma.',
-      en: 'Analytics consulting, large-scale BI and data platform migrations, and AI-powered agentic migrations on Databricks and Sigma.',
+      es: 'Consultoría de analítica y modernización de plataformas de datos y BI para organizaciones de distintas industrias.',
+      en: 'Analytics consulting and cloud data & BI platform modernization for enterprise organizations across industries.',
     },
     bullets: {
       es: [
-        'Racionalicé junto al equipo un inventario de 30,000+ reportes y tableros de un cliente de logística en un alcance aprobado de menos de 1,000 activos (MicroStrategy → Sigma + Databricks).',
-        'Lideré de punta a punta como único consultor de entrega una migración Power BI → Sigma de 25+ reportes en producción, dentro de presupuesto y capacitando al equipo interno para operar de forma autónoma.',
-        'Apalanqué flujos agénticos con IA para analizar SQL heredado, detectar duplicados, evaluar complejidad y priorizar migraciones.',
+        'Liderazgo de punta a punta en iniciativas de modernización y migración de ecosistemas de BI y analítica en la nube, desde el levantamiento técnico hasta la entrega y habilitación de los equipos internos.',
+        'Racionalización de catálogos heredados de alto volumen —evaluando complejidad, duplicados y prioridades de negocio— para concentrar los esfuerzos en los activos que realmente generan valor.',
+        'Uso de herramientas de IA y flujos agénticos para acelerar la auditoría de lógica heredada, la documentación y las transiciones entre plataformas.',
       ],
       en: [
-        'Helped rationalize a logistics client’s inventory of 30,000+ reports and dashboards into an approved MicroStrategy-to-Sigma scope of fewer than 1,000 assets on Databricks.',
-        'Led an end-to-end Power BI-to-Sigma migration as sole delivery consultant—25+ production reports delivered on budget, plus hands-on enablement so the client’s BI team owns it independently.',
-        'Applied agentic AI workflows to audit legacy SQL, flag duplicates, assess complexity, and accelerate large-scale migrations.',
+        'End-to-end delivery leadership on cloud BI and analytics modernization engagements—from technical discovery through production launch and internal team enablement.',
+        'Rationalization of high-volume legacy reporting catalogs—assessing complexity, duplicates, and business priority—to focus transitions on the assets that truly matter.',
+        'Application of AI tools and agentic workflows to accelerate legacy code review, documentation, and platform transitions.',
       ],
     },
   },
