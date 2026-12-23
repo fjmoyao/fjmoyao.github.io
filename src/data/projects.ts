@@ -3,7 +3,7 @@ import type { Lang } from '../i18n';
 type L = Record<Lang, string>;
 
 export interface Project {
-  id: 'museo-pacifico' | 'tnc' | 'frank' | 'escucha' | 'teaching' | 'kana' | 'research';
+  id: 'museo-pacifico' | 'air-traffic' | 'tnc' | 'frank' | 'escucha' | 'teaching' | 'kana' | 'research';
   slug: string;
   year: string;
   role: L;
@@ -32,7 +32,10 @@ export interface Project {
     how: L;
     highlights: Record<Lang, string[]>;
   };
-  service: 'product' | 'training' | 'consulting';
+  /** Group used by the filters on the projects page. */
+  area: 'data' | 'ai' | 'product';
+  /** Shows the false-alarm chart on the case study and as the card cover. */
+  evaluation?: boolean;
 }
 
 export const projects: Project[] = [
@@ -44,11 +47,11 @@ export const projects: Project[] = [
     title: { es: 'Museo Vivo del Pacífico', en: 'Living Museum of the Pacific' },
     kind: { es: 'Museo 3D interactivo', en: 'Interactive 3D museum' },
     description: {
-      es: 'Un museo virtual en 3D, de bolsillo, sobre pilotes en un río del Pacífico colombiano: recorres una casa de madera entre selva y río, y vives las piezas con los sensores del celular —soplas la cerbatana, tocas la marimba de chonta y agitas el guasá.',
-      en: 'A pocket-sized 3D virtual museum on stilts over a Colombian Pacific river: walk through a wooden stilt house surrounded by rainforest, and experience Afro-Colombian and Indigenous heritage with phone sensors—blow a dart gun, play the marimba de chonta, and shake a guasá.',
+      es: 'Un museo virtual en 3D, de bolsillo, sobre pilotes en un río del Pacífico colombiano: recorres una casa de madera entre selva y río, y vives las piezas con los sensores del celular: soplas la cerbatana, tocas la marimba de chonta y agitas el guasá.',
+      en: 'A pocket-sized 3D virtual museum on stilts over a Colombian Pacific river: walk through a wooden stilt house surrounded by rainforest, and experience Afro-Colombian and Indigenous heritage with phone sensors: blow a dart gun, play the marimba de chonta, and shake a guasá.',
     },
     stack: 'Three.js · Web Audio API · Phone Sensors · Vanilla JS',
-    image: '/images/project-museo-pacifico.jpg',
+    image: '/images/project-museo-pacifico.webp',
     imageAlt: {
       es: 'Vista interior en 3D del Museo Vivo del Pacífico sobre el río y la selva',
       en: '3D interior view of the Living Museum of the Pacific overlooking the river and rainforest',
@@ -57,7 +60,7 @@ export const projects: Project[] = [
     story: {
       why: {
         es: 'Nació en un hackathon (Build Day) desde mis raíces en Quibdó, Chocó. Quería demostrar que la cultura afro e indígena del Pacífico colombiano no tiene por qué quedarse en texto plano o fotos estáticas: merece un espacio vivo donde no solo se mire, sino que se sienta y se juegue con el cuerpo.',
-        en: 'Born during a Build Day hackathon out of my roots in Quibdó, Chocó. I wanted Afro-Colombian and Indigenous Pacific culture to live beyond static text and photos—inside an interactive space you walk through and physically play with.',
+        en: 'Born during a Build Day hackathon out of my roots in Quibdó, Chocó. I wanted Afro-Colombian and Indigenous Pacific culture to live beyond static text and photos, inside an interactive space you walk through and physically play with.',
       },
       how: {
         es: 'Construido con Three.js puro y desarrollo guiado por especificaciones (SDD), optimizado para móvil vertical. Todo el sonido está sintetizado en el navegador con Web Audio API y las experiencias usan sensores reales del teléfono: micrófono para soplar la cerbatana Emberá/Wounaan, pantalla táctil para la marimba de chonta y acelerómetro para agitar el guasá.',
@@ -78,7 +81,95 @@ export const projects: Project[] = [
         ],
       },
     },
-    service: 'product',
+    area: 'product',
+  },
+  {
+    id: 'air-traffic',
+    slug: 'trafico-aereo-colombia',
+    year: '2024',
+    role: { es: 'Creador · Datos abiertos', en: 'Creator · Open data' },
+    title: { es: 'Tráfico aéreo en Colombia', en: 'Air traffic in Colombia' },
+    kind: { es: 'Analítica de punta a punta', en: 'End-to-end analytics' },
+    description: {
+      es: 'Una década de vuelos publicada en Excels que casi nunca coinciden entre sí. Construí el pipeline que los junta en una sola tabla y el dashboard que muestra quién vuela, por dónde y con qué aerolínea.',
+      en: 'A decade of flights published in spreadsheets that rarely agree with each other. I built the pipeline that turns them into one table, and the dashboard that shows who flies, where, and with which airline.',
+    },
+    stack: 'Python · Polars · PostgreSQL · Sigma',
+    image: '/images/project-air-traffic.webp',
+    imageAlt: {
+      es: 'Dashboard en Sigma con participación por aerolínea, tipo de tráfico y flujo de pasajeros entre ciudades en 2023',
+      en: 'Sigma dashboard with airline share, traffic type, and passenger flow between cities in 2023',
+    },
+    code: 'https://github.com/fjmoyao/air.traffic.trends-CO',
+    links: [
+      { label: 'Medium', url: 'https://medium.com/@frankj.mortiz/soaring-in-data-exploring-the-airline-market-in-colombia-7068fd0f255f' },
+    ],
+    story: {
+      why: {
+        es: 'La Aerocivil publica los datos del mercado aéreo, pero publicar no es lo mismo que poder responder. Cada archivo trae sus propias columnas, sus propias fechas y sus propios nombres. Quería ver el mercado completo, y para eso primero había que lavar mucha arena.',
+        en: 'Colombia’s aviation authority publishes the market data, but published does not mean answerable. Every file has its own columns, date formats, and names. I wanted to see the whole market, and that meant washing a lot of sand first.',
+      },
+      how: {
+        es: 'Un scraper encuentra y descarga en paralelo los archivos desde 2014. El pipeline detecta qué esquema usa cada uno, lo lleva a un formato común, normaliza fechas y nombres con Polars, y carga el resultado en PostgreSQL. Encima va un dashboard en Sigma con participación por aerolínea, tráfico nacional e internacional y flujo de pasajeros entre ciudades.',
+        en: 'A scraper finds and downloads every file since 2014 in parallel. The pipeline detects which schema each one uses, maps it to a common format, normalizes dates and names with Polars, and loads the result into PostgreSQL. On top sits a Sigma dashboard with airline share, domestic versus international traffic, and passenger flow between cities.',
+      },
+      highlights: {
+        es: [
+          '15 esquemas distintos de Excel unificados en una sola tabla',
+          'Descarga automática de los archivos públicos de la Aerocivil desde 2014',
+          'Fechas en varios formatos e idiomas llevadas a un estándar',
+          'Del dato crudo al dashboard y al artículo, con el código abierto',
+        ],
+        en: [
+          '15 different spreadsheet schemas unified into a single table',
+          'Automated download of the public Aerocivil files since 2014',
+          'Dates in mixed formats and languages brought to one standard',
+          'From raw data to dashboard to article, with the code in the open',
+        ],
+      },
+    },
+    area: 'data',
+  },
+  {
+    id: 'research',
+    slug: 'lenguaje-y-estres',
+    year: '2024',
+    role: { es: 'Investigación · Maestría EAFIT', en: 'Research · MSc, EAFIT' },
+    title: { es: 'Lenguaje y estrés', en: 'Language & stress' },
+    kind: { es: 'NLP y evaluación de modelos', en: 'NLP & model evaluation' },
+    description: {
+      es: '¿Puede un modelo reconocer estrés en lo que alguien escribe? En mi tesis comparé 28 combinaciones de modelos clásicos, RoBERTa y Llama 3 sobre los mismos textos. Llama 3, con solo un prompt, vio estrés en 123 de 175 publicaciones que no lo tenían.',
+      en: 'Can a model recognize stress in what someone writes? For my thesis I compared 28 classic model setups, RoBERTa, and Llama 3 on the same texts. Llama 3, given only a prompt, saw stress in 123 of 175 posts that had none.',
+    },
+    stack: 'Python · PyTorch · Transformers · scikit-learn · Streamlit',
+    video: '/media/stress-demo.mp4',
+    evaluation: true,
+    code: 'https://github.com/fjmoyao/depression_detection',
+    story: {
+      why: {
+        es: 'Esta tesis junta mis dos carreras: ingeniería biomédica y ciencia de datos. Quería saber hasta dónde llega un modelo leyendo señales de estrés en texto abierto, y también dónde conviene no creerle. En salud, una falsa alarma le cuesta algo a una persona.',
+        en: 'This thesis joins my two degrees: biomedical engineering and data science. I wanted to know how far a model can go reading signs of stress in open text, and where you should stop believing it. In health, a false alarm costs a person something.',
+      },
+      how: {
+        es: 'Primero probé con estadística si el lenguaje cambia con el estrés: pronombres en singular, longitud de palabras, diversidad léxica. Después ajusté RoBERTa en PyTorch y lo comparé con siete algoritmos clásicos, cada uno con cuatro formas de representar el texto, y con Llama 3, siempre sobre las mismas 355 publicaciones de Reddit, reservadas para la prueba. La demo en Streamlit deja probar textos en vivo.',
+        en: 'I first tested statistically whether language shifts with stress: singular pronouns, word length, lexical diversity. Then I fine-tuned RoBERTa in PyTorch and compared it with seven classic algorithms, each with four ways of representing the text, and with Llama 3, always on the same 355 Reddit posts, set aside for testing. A Streamlit demo lets you try texts live.',
+      },
+      highlights: {
+        es: [
+          'RoBERTa ajustado llegó a un F1 de 0,82, contra 0,74 de Llama 3 con un prompt',
+          'Un SVM lineal sobre embeddings de DistilRoBERTa quedó empatado con RoBERTa y es mucho más liviano de entrenar',
+          'Darle ejemplos a Llama 3 apenas bajó las falsas alarmas de 123 a 119',
+          'Es investigación sobre lenguaje, no una herramienta de diagnóstico',
+        ],
+        en: [
+          'Fine-tuned RoBERTa reached an F1 of 0.82, versus 0.74 for Llama 3 with a prompt',
+          'A linear SVM on DistilRoBERTa embeddings tied with RoBERTa and is far lighter to train',
+          'Giving Llama 3 examples only cut false alarms from 123 to 119',
+          'This is research on language, not a diagnostic tool',
+        ],
+      },
+    },
+    area: 'data',
   },
   {
     id: 'tnc',
@@ -92,31 +183,31 @@ export const projects: Project[] = [
       en: 'A public, bilingual directory for discovering real communities by city and interests. I’m Co-founder & CTO: alongside Elky, we turned her community-building vision into a platform that makes finding your people effortless.',
     },
     stack: 'React Router · TypeScript · Supabase · Cloudflare Workers',
-    image: '/images/project-tnc.jpg',
+    image: '/images/project-tnc.webp',
     imageAlt: {
-      es: 'Portada de The Network Community — Find your people. Anywhere.',
-      en: 'The Network Community homepage — Find your people. Anywhere.',
+      es: 'Portada de The Network Community: Find your people. Anywhere.',
+      en: 'The Network Community homepage: Find your people. Anywhere.',
     },
     video: '/media/tnc-demo.mp4',
     gallery: [
       {
-        src: '/images/tnc-search.jpg',
+        src: '/images/tnc-search.webp',
         caption: { es: 'Búsqueda en vivo por ciudad e intereses', en: 'Live search by city and interests' },
       },
       {
-        src: '/images/tnc-ecosystem.jpg',
+        src: '/images/tnc-ecosystem.webp',
         caption: { es: 'Ecosistema oficial de ciudades TNC', en: 'Official TNC city ecosystem' },
       },
       {
-        src: '/images/tnc-story.jpg',
-        caption: { es: 'Nuestra historia — Elky y Francisco', en: 'Our story — Elky & Francisco' },
+        src: '/images/tnc-story.webp',
+        caption: { es: 'Nuestra historia: Elky y Francisco', en: 'Our story: Elky & Francisco' },
       },
     ],
     site: 'https://thenetwork.community/',
     story: {
       why: {
-        es: 'Todo empezó con personas —y la primera conexión ocurrió entre nosotros. Antes de existir el sitio, Elky ya creaba y lideraba comunidades, y así fue como nos conocimos: a través de una de sus comunidades. Ella tenía la visión y el pulso de la gente; necesitaba a alguien capaz de convertir esa visión en producto real. Unimos su entendimiento de las comunidades con mi experiencia técnica para ayudar a más personas a encontrar su tribu en cualquier ciudad.',
-        en: 'It started with people—and the first connection happened to us. Before the website existed, Elky was already bringing people together, and we met through one of the communities she built. She had the vision and human craft; she needed a technical partner to turn it into a real platform. We combined her community instincts with my engineering background so more people can find belonging wherever they live.',
+        es: 'Todo empezó con personas, y la primera conexión ocurrió entre nosotros. Antes de existir el sitio, Elky ya creaba y lideraba comunidades, y así fue como nos conocimos: a través de una de sus comunidades. Ella tenía la visión y el pulso de la gente; necesitaba a alguien capaz de convertir esa visión en producto real. Unimos su entendimiento de las comunidades con mi experiencia técnica para ayudar a más personas a encontrar su tribu en cualquier ciudad.',
+        en: 'It started with people, and the first connection happened to us. Before the website existed, Elky was already bringing people together, and we met through one of the communities she built. She had the vision and human craft; she needed a technical partner to turn it into a real platform. We combined her community instincts with my engineering background so more people can find belonging wherever they live.',
       },
       how: {
         es: 'Me encargo de toda la arquitectura y el desarrollo técnico de punta a punta: aplicación web bilingüe (ES/EN) con React Router y TypeScript desplegada en Cloudflare Workers, respaldada por Supabase. Cada comunidad tiene su propia página pública y canal oficial, con un flujo de envío y moderación para que el equipo revise cada comunidad antes de publicarla.',
@@ -137,7 +228,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    service: 'product',
+    area: 'product',
   },
   {
     id: 'frank',
@@ -147,8 +238,8 @@ export const projects: Project[] = [
     title: { es: 'Frank Studio', en: 'Frank Studio' },
     kind: { es: 'Editor de video con IA', en: 'AI-assisted video editor' },
     description: {
-      es: 'Editor de video de escritorio con varias pistas que construí para editar mis videos de @frankai.lab con IA —sin trabajar a ciegas en la terminal. Me permite ver visualmente qué hace cada skill de edición (cortar silencios, B-roll, subtítulos) en tiempo real.',
-      en: 'A multitrack desktop video editor I built to edit my @frankai.lab videos with AI—without flying blind in a terminal. It lets me visually inspect what my custom editing skills (silence trimming, B-roll, transcript cuts) actually do on the timeline.',
+      es: 'Editor de video de escritorio con varias pistas que construí para editar mis videos de @frankai.lab con IA sin trabajar a ciegas en la terminal. Me permite ver visualmente qué hace cada skill de edición (cortar silencios, B-roll, subtítulos) en tiempo real.',
+      en: 'A multitrack desktop video editor I built to edit my @frankai.lab videos with AI without flying blind in a terminal. It lets me visually inspect what my custom editing skills (silence trimming, B-roll, transcript cuts) actually do on the timeline.',
     },
     stack: 'Tauri · Rust · React · FFmpeg',
     private: true,
@@ -161,8 +252,8 @@ export const projects: Project[] = [
     },
     story: {
       why: {
-        es: 'Edito mis videos de @frankai.lab apoyándome en IA, pero empezar cada video desde cero era lento y repetitivo. Creé mis propios frameworks y skills —por ejemplo, una skill para recortar silencios automáticamente—, pero ejecutar eso desde la terminal o en un chat de IA sin ver el resultado era incómodo. Construí Frank Studio para tener una interfaz local donde ver y controlar visualmente lo que hace la IA sobre mis clips.',
-        en: 'I edit my @frankai.lab videos with AI, but starting from scratch every time was slow and tedious. I built reusable editing skills—like automatically trimming silences—but running them blindly in a terminal or chat app broke my creative flow. I built Frank Studio so I could visually inspect and control what my AI editing skills are doing locally.',
+        es: 'Edito mis videos de @frankai.lab apoyándome en IA, pero empezar cada video desde cero era lento y repetitivo. Creé mis propios frameworks y skills, como una que recorta silencios automáticamente, pero ejecutar eso desde la terminal o en un chat de IA sin ver el resultado era incómodo. Construí Frank Studio para tener una interfaz local donde ver y controlar visualmente lo que hace la IA sobre mis clips.',
+        en: 'I edit my @frankai.lab videos with AI, but starting from scratch every time was slow and tedious. I built reusable editing skills, like automatically trimming silences, but running them blindly in a terminal or chat app broke my creative flow. I built Frank Studio so I could visually inspect and control what my AI editing skills are doing locally.',
       },
       how: {
         es: 'Aplicación de escritorio nativa sobre Tauri y Rust para el procesamiento pesado con FFmpeg, con una interfaz multipista en React. Combina clips principales, B-roll y subtítulos, soporta cortes directos desde la transcripción generada por Escucha e incluye historial completo para deshacer cambios.',
@@ -183,7 +274,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    service: 'product',
+    area: 'ai',
   },
   {
     id: 'escucha',
@@ -229,7 +320,7 @@ export const projects: Project[] = [
         ],
       },
     },
-    service: 'product',
+    area: 'ai',
   },
   {
     id: 'teaching',
@@ -243,7 +334,7 @@ export const projects: Project[] = [
       en: 'Three interactive web apps I built for my applied AI classes: Prompt Lab (5 exercises), Prompt Studio (8 missions), and Model Match (8 model-selection scenarios). Learning AI by doing, without the fear.',
     },
     stack: 'HTML · CSS · JavaScript · Firebase',
-    image: '/images/project-ai-lab.jpg',
+    image: '/images/project-ai-lab.webp',
     imageAlt: {
       es: 'Demo de Laboratorio de IA: Model Match, Prompt Studio y Prompt Lab',
       en: 'AI Practice Lab demo: Model Match, Prompt Studio, and Prompt Lab',
@@ -275,11 +366,11 @@ export const projects: Project[] = [
           '21 interactive activities across 3 live browser-based teaching tools',
           'Prompt Lab (5 exercises), Prompt Studio (8 missions), and Model Match (8 scenarios)',
           'Used live in university applied AI courses',
-          'Zero student friction—runs straight in the browser with no setup',
+          'Zero student friction: runs straight in the browser with no setup',
         ],
       },
     },
-    service: 'training',
+    area: 'ai',
   },
   {
     id: 'kana',
@@ -290,7 +381,7 @@ export const projects: Project[] = [
     kind: { es: 'Prototipo agéntico de hackathon', en: 'Agentic hackathon prototype' },
     description: {
       es: 'Prototipo de hackathon que lee facturas de servicios públicos en PDF y genera interfaces interactivas con agentes usando A2UI y CopilotKit: pasar de un documento estático a información consultable al instante.',
-      en: 'A hackathon prototype that reads PDF utility bills and generates interactive UI views on the fly with agents via A2UI and CopilotKit—turning static documents into queryable insight.',
+      en: 'A hackathon prototype that reads PDF utility bills and generates interactive UI views on the fly with agents via A2UI and CopilotKit, turning static documents into queryable insight.',
     },
     stack: 'Next.js · TypeScript · CopilotKit · A2UI',
     code: 'https://github.com/fjmoyao/Kana',
@@ -316,48 +407,6 @@ export const projects: Project[] = [
         ],
       },
     },
-    service: 'product',
-  },
-  {
-    id: 'research',
-    slug: 'lenguaje-y-estres',
-    year: '2024',
-    role: { es: 'Investigación · Maestría EAFIT', en: 'Research · MSc EAFIT' },
-    title: { es: 'Lenguaje y estrés', en: 'Language & stress' },
-    kind: { es: 'Investigación aplicada en NLP', en: 'Applied NLP research' },
-    description: {
-      es: 'Demo de clasificación de texto con RoBERTa sobre publicaciones anotadas de Reddit. Explora señales lingüísticas asociadas al estrés en un contexto académico —con la rigurosidad clara de que no es una herramienta clínica.',
-      en: 'Text-classification demo using RoBERTa on annotated Reddit posts. Explores linguistic signals of stress in an academic research setting—with clear boundaries that it is not a diagnostic tool.',
-    },
-    stack: 'Python · PyTorch · Transformers · Streamlit',
-    image: '/images/stress_inference.gif',
-    imageAlt: {
-      es: 'Demo en vivo del clasificador RoBERTa de señales lingüísticas de estrés en Streamlit',
-      en: 'Live demo of the RoBERTa linguistic stress signals classifier running in Streamlit',
-    },
-    code: 'https://github.com/fjmoyao/stress-detection-streamlit',
-    story: {
-      why: {
-        es: 'Una intersección directa entre mis dos mundos académicos: Ingeniería Biomédica y Ciencia de Datos. Quería explorar hasta dónde un modelo Transformer puede detectar señales lingüísticas de estrés en texto abierto —y también dónde están los límites éticos y técnicos de este tipo de modelos.',
-        en: 'A direct bridge between my two academic worlds: Biomedical Engineering and Data Science. I wanted to test how well a Transformer model picks up linguistic signals of stress in open text—and be explicit about where its technical and ethical boundaries lie.',
-      },
-      how: {
-        es: 'Fine-tuning de RoBERTa en PyTorch y Hugging Face Transformers sobre corpus anotado de Reddit, empaquetado en una interfaz interactiva en Streamlit para probar textos en tiempo real e inspeccionar la inferencia del modelo.',
-        en: 'Fine-tuned RoBERTa using PyTorch and Hugging Face Transformers on an annotated Reddit dataset, wrapped in an interactive Streamlit app to test text inputs live and inspect model predictions.',
-      },
-      highlights: {
-        es: [
-          'Modelo RoBERTa entrenado en PyTorch y Transformers sobre texto anotado',
-          'Interfaz interactiva en Streamlit para demostrar inferencia en tiempo real',
-          'Enfoque responsable: delimitado explícitamente como investigación lingüística, no diagnóstico médico',
-        ],
-        en: [
-          'Fine-tuned RoBERTa model in PyTorch and Transformers on annotated text',
-          'Interactive Streamlit app demonstrating live text inference',
-          'Responsible framing: explicitly scoped as linguistic research, not medical diagnosis',
-        ],
-      },
-    },
-    service: 'consulting',
+    area: 'ai',
   },
 ];

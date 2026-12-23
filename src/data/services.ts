@@ -16,12 +16,12 @@ export const services: Service[] = [
     id: 'talks',
     title: { es: 'Charlas y keynotes', en: 'Talks & keynotes' },
     lead: {
-      es: 'IA sin humo para conferencias, universidades y comunidades: fundamentos, agentes y criterio real.',
-      en: 'Hype-free AI for conferences, universities, and communities: fundamentals, agents, and real judgment.',
+      es: 'Para conferencias, universidades y comunidades que quieren entender la IA, no solo aplaudirla.',
+      en: 'For conferences, universities, and communities that want to understand AI, not just applaud it.',
     },
     body: {
       es: 'Hablo desde la experiencia construyendo herramientas propias, enseñando IA aplicada y trabajando con datos a diario, para que la audiencia salga con criterio propio y no solo con palabras de moda.',
-      en: 'I speak from hands-on experience building tools, teaching applied AI, and working with data every day—so audiences leave with real judgment, not just buzzwords.',
+      en: 'I speak from hands-on experience building tools, teaching applied AI, and working with data every day, so audiences leave with real judgment, not just buzzwords.',
     },
     includes: {
       es: [
@@ -33,7 +33,7 @@ export const services: Service[] = [
       en: [
         'Keynotes on applied AI with sunglasses on (judgment over hype)',
         'How agentic workflows are changing the way we build with data and software',
-        'Using AI in professional environments without fear—or automating mistakes',
+        'Using AI in professional environments without fear, or automating mistakes',
         'Panels, podcasts, live Q&A, and demos of personal builds',
       ],
     },
@@ -44,12 +44,12 @@ export const services: Service[] = [
     id: 'training',
     title: { es: 'Talleres y docencia en IA', en: 'AI workshops & teaching' },
     lead: {
-      es: 'Cómo se usa la IA en ambientes profesionales y cómo es que eso se come, sin miedo.',
-      en: 'How AI actually works in professional environments—learned by doing, without the fear.',
+      es: 'Cómo se usa la IA en ambientes profesionales y cómo es que eso se come.',
+      en: 'How AI actually works in professional environments, learned by doing.',
     },
     body: {
       es: 'Diseño cursos y talleres educativos para universidades, comunidades y espacios de formación donde nadie se queda solo viendo diapositivas: se practica en vivo con herramientas interactivas que construyo yo mismo.',
-      en: 'I design courses and hands-on workshops for universities, communities, and learning programs where nobody just watches slides—everyone practices live with interactive tools I build myself.',
+      en: 'I design courses and hands-on workshops for universities, communities, and learning programs where nobody just watches slides: everyone practices live with interactive tools I build myself.',
     },
     includes: {
       es: [

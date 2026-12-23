@@ -8,18 +8,18 @@ const { lang } = Astro.props;
 const es = lang === 'es';
 const filters = [
   { id: 'all', label: es ? 'Todos' : 'All' },
-  { id: 'product', label: es ? 'Productos' : 'Products' },
-  { id: 'training', label: es ? 'Formación' : 'Training' },
-  { id: 'consulting', label: es ? 'Investigación' : 'Research' },
+  { id: 'data', label: es ? 'Datos y modelos' : 'Data & models' },
+  { id: 'ai', label: es ? 'IA aplicada' : 'Applied AI' },
+  { id: 'product', label: es ? 'Producto' : 'Product' },
 ];
 ---
 <Base lang={lang} page="projects"
   title={es ? 'Proyectos · Francisco Moya' : 'Projects · Francisco Moya'}
-  description={es ? 'Proyectos de Francisco Moya: Museo Vivo del Pacífico, The Network Community, Frank Studio, Escucha, Laboratorio de IA, Kana y Lenguaje y estrés.' : 'Projects by Francisco Moya: Living Museum of the Pacific, The Network Community, Frank Studio, Escucha, AI Practice Lab, Kana, and Language & Stress.'}>
+  description={es ? 'Proyectos de Francisco Moya en datos, IA y producto: evaluación de modelos de lenguaje, analítica del mercado aéreo colombiano, agentes, apps y un museo 3D del Pacífico.' : 'Francisco Moya’s projects in data, AI, and product: language model evaluation, Colombian aviation analytics, agents, apps, and a 3D museum of the Pacific.'}>
   <section class="wrap page-hero">
     <p class="kicker">{es ? `Índice · ${projects.length} proyectos` : `Index · ${projects.length} projects`}</p>
     <h1>{es ? <>Cosas que he <em>construido.</em></> : <>Things I have <em>built.</em></>}</h1>
-    <p class="lede">{es ? 'Productos reales, herramientas para mi flujo de video con IA, hackathons y aplicaciones para mis clases. Entra a cada proyecto para ver el porqué y lo que hay bajo el capó.' : 'Real products, tools built for my AI video workflow, hackathon experiments, and interactive classroom apps. Open any project to see why I built it and what is under the hood.'}</p>
+    <p class="lede">{es ? 'Análisis, modelos, agentes y productos. En cada uno cuento por qué lo hice, cómo funciona por dentro y qué aprendí.' : 'Analyses, models, agents, and products. Each one covers why I built it, how it works inside, and what I learned.'}</p>
     <div class="tabs" role="group" aria-label={es ? 'Filtrar proyectos' : 'Filter projects'}>
       {filters.map((f, i) => <button type="button" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>)}
     </div>

@@ -24,12 +24,12 @@ export const experience: ExperienceItem[] = [
     bullets: {
       es: [
         'Liderazgo de punta a punta en iniciativas de modernización y migración de ecosistemas de BI y analítica en la nube, desde el levantamiento técnico hasta la entrega y habilitación de los equipos internos.',
-        'Racionalización de catálogos heredados de alto volumen —evaluando complejidad, duplicados y prioridades de negocio— para concentrar los esfuerzos en los activos que realmente generan valor.',
+        'Racionalización de catálogos heredados de alto volumen, evaluando complejidad, duplicados y prioridades de negocio, para concentrar los esfuerzos en los activos que realmente generan valor.',
         'Uso de herramientas de IA y flujos agénticos para acelerar la auditoría de lógica heredada, la documentación y las transiciones entre plataformas.',
       ],
       en: [
-        'End-to-end delivery leadership on cloud BI and analytics modernization engagements—from technical discovery through production launch and internal team enablement.',
-        'Rationalization of high-volume legacy reporting catalogs—assessing complexity, duplicates, and business priority—to focus transitions on the assets that truly matter.',
+        'End-to-end delivery leadership on cloud BI and analytics modernization engagements, from technical discovery through production launch and internal team enablement.',
+        'Rationalization of high-volume legacy reporting catalogs, assessing complexity, duplicates, and business priority, to focus transitions on the assets that truly matter.',
         'Application of AI tools and agentic workflows to accelerate legacy code review, documentation, and platform transitions.',
       ],
     },
@@ -77,10 +77,10 @@ export const experience: ExperienceItem[] = [
 export const teaching: { place: string; detail: L; note: L }[] = [
   {
     place: 'PyCon Colombia 2026',
-    detail: { es: 'Workshop Speaker · Jul 2026', en: 'Workshop Speaker · Jul 2026' },
+    detail: { es: 'Speaker de workshop · Jul 2026', en: 'Workshop speaker · Jul 2026' },
     note: {
-      es: 'Taller práctico en la conferencia nacional de Python en Universidad EAFIT, Medellín.',
-      en: 'Hands-on workshop at Colombia’s national Python conference at Universidad EAFIT, Medellín.',
+      es: '«Dashboards That Think: Build Agentic Analytics with Sigma», en la conferencia nacional de Python. Universidad EAFIT, Medellín.',
+      en: '“Dashboards That Think: Build Agentic Analytics with Sigma,” at Colombia’s national Python conference. Universidad EAFIT, Medellín.',
     },
   },
   {
@@ -134,7 +134,7 @@ export const capabilities: { title: L; items: string }[] = [
   { title: { es: 'Desarrollo de Producto', en: 'Product Development' }, items: 'React · TypeScript · Rust · Tauri · Three.js · FastAPI · Firebase · Supabase · Cloudflare Workers' },
 ];
 
-export const credentials: { name: string; issuer: string; date: L; url?: string }[] = [
+export const credentials: { name: string; issuer: string; date?: L; url?: string }[] = [
   {
     name: 'Claude Certified Architect – Foundations',
     issuer: 'Anthropic',
@@ -153,7 +153,11 @@ export const credentials: { name: string; issuer: string; date: L; url?: string 
     url: 'https://credentials.databricks.com/86cc0355-186e-4d00-920b-50d51dc89fd6',
   },
   {
-    name: 'Data Science for All (DS4A) — with honors',
+    name: 'Sigma AI Apps',
+    issuer: 'Sigma',
+  },
+  {
+    name: 'Data Science for All (DS4A), with honors',
     issuer: 'Correlation One',
     date: { es: 'Sep 2021', en: 'Sep 2021' },
   },

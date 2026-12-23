@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectArt from '../components/ProjectArt.astro';
+import FalseAlarms from '../components/FalseAlarms.astro';
+import ModelGrid from '../components/ModelGrid.astro';
 import Arrow from '../components/Arrow.astro';
 import { projectRoute, routes, ui, type Lang } from '../i18n';
 import { projects, type Project } from '../data/projects';
@@ -63,6 +65,14 @@ const tandemProject = p.tandem ? projects.find((x) => x.slug === p.tandem!.slug)
     </div>
   </section>
 
+  {p.evaluation && (
+    <section class="wrap evaluation" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">{es ? '175 publicaciones sin estrés. ¿Cuántas falsas alarmas?' : '175 posts without stress. How many false alarms?'}</h2>
+      <FalseAlarms lang={lang} />
+      <ModelGrid lang={lang} />
+    </section>
+  )}
+
   <section class="wrap showcase" aria-label={es ? 'Vista del proyecto' : 'Project visual'}>
     {p.video ? (
       <figure class="media-frame video-frame" data-reveal>
@@ -77,7 +87,7 @@ const tandemProject = p.tandem ? projects.find((x) => x.slug === p.tandem!.slug)
           preload="metadata"
         />
         <figcaption class="mono">
-          {es ? 'Recorrido real en producción · Reproducción automática en silencio (usa los controles para pausar o ampliar)' : 'Real production walkthrough · Muted autoplay (use controls to pause or fullscreen)'}
+          {es ? 'Recorrido por el proyecto, sin sonido' : 'Project walkthrough, no sound'}
         </figcaption>
       </figure>
     ) : p.image ? (
@@ -88,7 +98,7 @@ const tandemProject = p.tandem ? projects.find((x) => x.slug === p.tandem!.slug)
       <figure class="media-frame fallback" data-reveal>
         <div class="art-wrap"><ProjectArt id={p.id} /></div>
         <figcaption class="mono">
-          {es ? 'Captura / demo en video en preparación · Vista conceptual temporal' : 'Real screenshot / demo clip coming soon · Temporary conceptual preview'}
+          {es ? 'Ilustración conceptual' : 'Conceptual illustration'}
         </figcaption>
       </figure>
     )}
@@ -166,6 +176,9 @@ const tandemProject = p.tandem ? projects.find((x) => x.slug === p.tandem!.slug)
   .media-frame img, .media-frame video { width: 100%; height: auto; max-height: 680px; object-fit: cover; display: block; background: #090b0f; }
   .media-frame.fallback .art-wrap { height: clamp(280px, 38vw, 440px); }
   .media-frame figcaption { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); background: var(--surface); }
+
+  .evaluation { padding-bottom: clamp(56px, 7vw, 92px); }
+  .evaluation h2 { font-size: clamp(28px, 3.6vw, 46px); max-width: 20ch; margin-bottom: 36px; }
 
   .gallery { margin-top: clamp(48px, 6vw, 76px); padding-top: clamp(36px, 5vw, 56px); }
   .gallery-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }

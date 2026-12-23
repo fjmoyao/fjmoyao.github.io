@@ -6,6 +6,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { ui, routes, type Lang, type PageKey } from '../i18n';
+import { credentials } from '../data/profile';
 import { GITHUB, INSTAGRAM, LINKEDIN, MEDIUM, YOUTUBE } from '../config';
 
 interface Props {
@@ -21,11 +22,15 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
 const alt = altPath ?? routes[page][other];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(alt, Astro.site);
-const ogImage = new URL('/images/francisco-hero.jpg', Astro.site);
+const ogImage = new URL(`/images/og-${lang}.jpg`, Astro.site);
+const xDefault = lang === 'es' ? canonical : altUrl;
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: 'Francisco Moya', url: 'https://fjmoyao.github.io/',
-  image: ogImage.toString(),
+  image: new URL('/images/francisco-hero.jpg', Astro.site).toString(),
   jobTitle: 'Lead Analytics Consultant', worksFor: { '@type': 'Organization', name: 'Aimpoint Digital' },
+  alumniOf: ['Universidad de los Andes', 'Universidad EAFIT'].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
+  hasCredential: credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, recognizedBy: { '@type': 'Organization', name: c.issuer } })),
+  knowsAbout: ['Data analytics', 'Business intelligence', 'Machine learning', 'Natural language processing', 'AI agents', 'Agentic analytics'],
   sameAs: [GITHUB, LINKEDIN, INSTAGRAM, YOUTUBE, MEDIUM],
 };
 ---
@@ -41,11 +46,17 @@ const person = {
   <link rel="canonical" href={canonical} />
   <link rel="alternate" hreflang={lang} href={canonical} />
   <link rel="alternate" hreflang={other} href={altUrl} />
+  <link rel="alternate" hreflang="x-default" href={xDefault} />
+  <meta property="og:site_name" content="Francisco Moya" />
+  <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={lang === 'es' ? 'Francisco Moya, barequero de datos e IA' : 'Francisco Moya, a barequero of data and AI'} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />

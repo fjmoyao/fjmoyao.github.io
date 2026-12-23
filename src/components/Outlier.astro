@@ -1,0 +1,209 @@
+---
+// Live version of the outlier experiment in github.com/fjmoyao/beyond-linearity.
+import Arrow from './Arrow.astro';
+import type { Lang } from '../i18n';
+import { articles } from '../data/writing';
+import { cloud, pearson, spearman, line, type Point } from '../lib/stats';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+
+const start: Point = [14, 14];
+const all = [...cloud, start];
+const px = (x: number) => 20 + (x + 4) * 28;
+const py = (y: number) => 580 - (y + 4) * 28;
+const fit = line(all);
+const fmt = (n: number) => n.toFixed(2).replace('.', es ? ',' : '.');
+const article = articles.find((a) => a.id === 'mas-alla-de-la-linealidad')!;
+
+const strings = {
+  decimal: es ? ',' : '.',
+  verdicts: es
+    ? ['no hay relación', 'relación débil', 'relación moderada', 'relación fuerte']
+    : ['no relationship', 'weak relationship', 'moderate relationship', 'strong relationship'],
+  remove: es ? 'Quitar el punto dorado' : 'Remove the gold point',
+  restore: es ? 'Devolver el punto dorado' : 'Bring the gold point back',
+};
+---
+<section class="wrap outlier" aria-labelledby="outlier-title" data-outlier data-strings={JSON.stringify(strings)}>
+  <div class="text">
+    <h2 id="outlier-title">{es ? <>No todo lo que brilla es <em>señal.</em></> : <>Not everything that glitters is <em>signal.</em></>}</h2>
+    <p class="body">
+      {es
+        ? 'Los 40 puntos azules son ruido: no tienen ninguna relación entre sí. Arrastra el dorado y mira cómo un solo dato convence a Pearson de que sí la hay, mientras Spearman casi no se mueve.'
+        : 'The 40 blue points are noise: they have nothing to do with each other. Drag the gold one and watch a single value convince Pearson otherwise, while Spearman barely moves.'}
+    </p>
+
+    <dl class="reads">
+      <div>
+        <dt>Pearson</dt>
+        <dd><span class="num" data-pearson>{fmt(pearson(all))}</span><span class="verdict" data-pearson-verdict>{strings.verdicts[3]}</span></dd>
+      </div>
+      <div>
+        <dt>Spearman</dt>
+        <dd><span class="num" data-spearman>{fmt(spearman(all))}</span><span class="verdict" data-spearman-verdict>{strings.verdicts[0]}</span></dd>
+      </div>
+    </dl>
+    <p class="sr-only" aria-live="polite" data-live></p>
+
+    <p class="body">
+      {es
+        ? 'Con la IA pasa igual. Los avances son enormes, pero si nadie revisa los datos antes de automatizar, solo llegas al error más rápido.'
+        : 'AI works the same way. The breakthroughs are huge, but if nobody checks the data before automating, you just reach the wrong answer faster.'}
+    </p>
+    <div class="acts">
+      <button class="btn toggle" type="button" data-toggle>{strings.remove}</button>
+      <a class="text-link" href={article.url} target="_blank" rel="noopener"><span>{es ? 'Leer el artículo' : 'Read the article (in Spanish)'}</span><Arrow dir="up-right" /></a>
+      <a class="text-link" href="https://github.com/fjmoyao/beyond-linearity" target="_blank" rel="noopener"><span>{es ? 'Ver el notebook' : 'See the notebook'}</span><Arrow dir="up-right" /></a>
+    </div>
+  </div>
+
+  <div class="plot">
+    <svg viewBox="20 20 560 560" role="group" aria-label={es ? 'Diagrama de dispersión con 40 puntos sin relación y un dato atípico que puedes mover' : 'Scatter plot with 40 unrelated points and one outlier you can move'}>
+      <defs><clipPath id="outlier-clip"><rect x="20" y="20" width="560" height="560" rx="14"></rect></clipPath></defs>
+      <rect class="frame" x="20" y="20" width="560" height="560" rx="14"></rect>
+      <g clip-path="url(#outlier-clip)">
+        <path class="axis" d={`M${px(0)} 20V580M20 ${py(0)}H580`}></path>
+        <line class="fit" data-fit x1={px(-4)} y1={py(fit.a - 4 * fit.b)} x2={px(16)} y2={py(fit.a + 16 * fit.b)}></line>
+        {cloud.map(([x, y]) => <circle class="dot" cx={px(x).toFixed(1)} cy={py(y).toFixed(1)} r="5"></circle>)}
+      </g>
+      <g class="gold" data-gold tabindex="0" role="button" transform={`translate(${px(start[0])} ${py(start[1])})`}
+        aria-label={es ? 'Dato atípico. Muévelo con las flechas del teclado.' : 'Outlier. Move it with the arrow keys.'}>
+        <circle class="hit" r="34"></circle>
+        <circle class="halo" r="20"></circle>
+        <circle class="core" r="10"></circle>
+        <text x="-30" y="5" text-anchor="end" data-hint>{es ? 'arrástrame' : 'drag me'}</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .outlier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-top: clamp(72px, 9vw, 120px); padding-bottom: clamp(40px, 5vw, 64px); }
+  h2 { font-size: clamp(36px, 5vw, 66px); }
+  .body { margin-top: 24px; font-size: 17px; max-width: 50ch; color: #c4cad4; }
+  .reads { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0 0; padding: 20px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  dt { font-size: 14px; color: var(--muted); }
+  dd { margin: 4px 0 0; }
+  .num { display: block; font-size: clamp(44px, 5.4vw, 68px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+  .verdict { display: block; margin-top: 8px; font-size: 14px; color: var(--text); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 28px; }
+  :global(.no-js) .toggle, :global(.no-js) .gold text { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .plot svg { display: block; width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+  .frame { fill: var(--surface); stroke: var(--line-strong); }
+  .axis { stroke: var(--line-strong); stroke-width: 1; fill: none; }
+  .fit { stroke: var(--warm); stroke-width: 2; stroke-opacity: 0.75; }
+  .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+  .gold { cursor: grab; touch-action: none; outline: none; }
+  .gold:active { cursor: grabbing; }
+  .hit { fill: transparent; }
+  .halo { fill: var(--warm); fill-opacity: 0.18; }
+  .core { fill: var(--warm); stroke: var(--surface); stroke-width: 2; }
+  .gold:focus-visible .halo { fill-opacity: 0.3; stroke: var(--text); stroke-width: 2; }
+  .gold text { font-size: 17px; fill: var(--text); transition: opacity 0.3s; }
+  .gold.waiting text { opacity: 0; }
+
+  @media (max-width: 900px) {
+    .outlier { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .text { display: contents; }
+    .plot { max-width: 560px; margin-top: 28px; }
+    .reads { border-bottom: 0; padding-bottom: 0; }
+    .reads ~ .body, .acts { order: 1; }
+    .gold text { font-size: 24px; }
+  }
+</style>
+
+<script>
+  import { cloud, pearson, spearman, line, type Point } from '../lib/stats';
+
+  const root = document.querySelector<HTMLElement>('[data-outlier]');
+  if (root) {
+    const t = JSON.parse(root.dataset.strings!);
+    const $ = <T extends Element>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const svg = root.querySelector<SVGSVGElement>('.plot svg')!;
+    const gold = $<SVGGElement>('gold');
+    const fitLine = $<SVGLineElement>('fit');
+    const toggle = $<HTMLButtonElement>('toggle');
+    const px = (x: number) => 20 + (x + 4) * 28;
+    const py = (y: number) => 580 - (y + 4) * 28;
+    const clamp = (v: number) => Math.min(15.3, Math.max(-3.3, v));
+    const end: Point = [14, 14];
+    let point: Point = end;
+    let present = true;
+    let intro = 0;
+
+    const fmt = (n: number) => (Math.abs(n) < 0.005 ? 0 : n).toFixed(2).replace('.', t.decimal);
+    const verdict = (n: number) => t.verdicts[[0.2, 0.5, 0.7].filter((c) => Math.abs(n) >= c).length];
+
+    function draw() {
+      const data = present ? [...cloud, point] : cloud;
+      const r = pearson(data), s = spearman(data), f = line(data);
+      gold.setAttribute('transform', `translate(${px(point[0])} ${py(point[1])})`);
+      gold.style.display = present ? '' : 'none';
+      fitLine.setAttribute('y1', String(py(f.a - 4 * f.b)));
+      fitLine.setAttribute('y2', String(py(f.a + 16 * f.b)));
+      $('pearson').textContent = fmt(r);
+      $('spearman').textContent = fmt(s);
+      $('pearson-verdict').textContent = verdict(r);
+      $('spearman-verdict').textContent = verdict(s);
+    }
+    const announce = () => {
+      $('live').textContent = `Pearson ${$('pearson').textContent}, ${$('pearson-verdict').textContent}. Spearman ${$('spearman').textContent}, ${$('spearman-verdict').textContent}.`;
+    };
+    function moveTo(p: Point) {
+      cancelAnimationFrame(intro);
+      $('hint').textContent = '';
+      point = [clamp(p[0]), clamp(p[1])];
+      draw();
+    }
+
+    const fromEvent = (e: PointerEvent): Point => {
+      const box = svg.getBoundingClientRect();
+      return [((e.clientX - box.left) / box.width) * 20 - 4, 16 - ((e.clientY - box.top) / box.height) * 20];
+    };
+    gold.addEventListener('pointerdown', (e) => { gold.setPointerCapture(e.pointerId); moveTo(fromEvent(e)); });
+    gold.addEventListener('pointermove', (e) => { if (gold.hasPointerCapture(e.pointerId)) moveTo(fromEvent(e)); });
+    gold.addEventListener('pointerup', announce);
+    // Safari may ignore touch-action inside an SVG and scroll the page instead.
+    gold.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    gold.addEventListener('keydown', (e) => {
+      const step = ({ ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] } as Record<string, Point>)[e.key];
+      if (!step) return;
+      e.preventDefault();
+      moveTo([point[0] + step[0], point[1] + step[1]]);
+      announce();
+    });
+    toggle.addEventListener('click', () => {
+      cancelAnimationFrame(intro);
+      present = !present;
+      if (present) point = end;
+      toggle.textContent = present ? t.remove : t.restore;
+      draw();
+      announce();
+    });
+
+    // First view: the point leaves the cloud and Pearson climbs with it.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      point = [0.4, 0.4];
+      gold.classList.add('waiting');
+      draw();
+      new IntersectionObserver((entries, io) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        if (point[0] !== 0.4 || !present) return;
+        const t0 = performance.now() + 350;
+        const tick = (now: number) => {
+          const k = Math.min(1, Math.max(0, (now - t0) / 1700));
+          const eased = 1 - (1 - k) ** 3;
+          point = [0.4 + 13.6 * eased, 0.4 + 13.6 * eased];
+          draw();
+          if (k < 1) intro = requestAnimationFrame(tick);
+          else gold.classList.remove('waiting');
+        };
+        intro = requestAnimationFrame(tick);
+      }, { threshold: 0.45 }).observe(svg);
+    }
+  }
+</script>

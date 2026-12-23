@@ -2,11 +2,11 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Arrow from '../components/Arrow.astro';
+import Outlier from '../components/Outlier.astro';
 import { routes, courseRoute, type Lang } from '../i18n';
 import { projects } from '../data/projects';
 import { services } from '../data/services';
 import { courses } from '../data/courses';
-import { teaching, experience, education, credentials } from '../data/profile';
 import { featuredVideos, stageAppearances } from '../data/speaking';
 import { articles } from '../data/writing';
 import { INSTAGRAM, YOUTUBE } from '../config';
@@ -20,56 +20,57 @@ const roman = ['i.', 'ii.', 'iii.'];
 
 const proofs = [
   {
-    label: es ? 'Rol actual' : 'Day job',
+    label: es ? 'Trabajo' : 'Work',
     title: 'Aimpoint Digital',
-    note: es ? 'Lead Analytics Consultant · Analítica y modernización de plataformas de datos' : 'Lead Analytics Consultant · Analytics & cloud data modernization',
+    note: es ? 'Lead Analytics Consultant. Modernizo plataformas de datos y analítica.' : 'Lead Analytics Consultant. I modernize data and analytics platforms.',
+    href: `${routes.about[lang]}#exp-title`,
   },
   {
-    label: es ? 'Escenario & Aulas' : 'Stage & Teaching',
-    title: 'Uniandes & PyCon 2026',
-    note: es ? 'Docente de IA en Educación Continua · Workshop en PyCon Colombia 2026' : 'Applied AI Lecturer (Continuing Ed.) · PyCon Colombia 2026 Workshop',
+    label: es ? 'Escenario' : 'Stage',
+    title: 'PyCon Colombia 2026',
+    note: es ? 'Workshop «Dashboards That Think»: analítica agéntica con Sigma.' : 'Workshop, “Dashboards That Think”: agentic analytics with Sigma.',
     href: `${routes.services[lang]}#stages`,
   },
   {
-    label: es ? 'Videos de IA' : 'AI Videos',
-    title: '@frankai.lab',
-    note: es ? 'IA aterrizada en español en Instagram y YouTube Shorts' : 'Practical AI short-form videos on Instagram & YouTube Shorts',
-    href: `${routes.services[lang]}#videos`,
+    label: es ? 'Aula' : 'Classroom',
+    title: 'Universidad de los Andes',
+    note: es ? 'Docente de IA aplicada en Educación Continua.' : 'Applied AI lecturer in Continuing Education.',
+    href: routes.classroom[lang],
   },
   {
-    label: es ? 'Formación & Certs' : 'Education & Certs',
-    title: es ? 'MSc Ciencia de Datos' : 'MSc Data Science',
-    note: es ? 'EAFIT · Uniandes (Becario Ecopetrol) · Claude Architect & Databricks GenAI' : 'EAFIT · Uniandes (Ecopetrol Scholar) · Claude Architect & Databricks GenAI',
+    label: es ? 'Certificaciones' : 'Certifications',
+    title: es ? 'Anthropic y Databricks' : 'Anthropic & Databricks',
+    note: es ? 'Claude Certified Architect y Generative AI Engineer.' : 'Claude Certified Architect and Generative AI Engineer.',
+    href: `${routes.about[lang]}#cred-title`,
   },
 ];
 ---
 <Base lang={lang} page="home"
-  title={es ? 'Francisco Moya · Barequero de datos, IA aplicada y enseñanza' : 'Francisco Moya · Data, Applied AI, Teaching & Builder'}
-  description={es ? 'Francisco Moya, barequero de datos e IA desde Quibdó, Chocó. Lead Analytics Consultant en Aimpoint Digital, docente de IA en Universidad de los Andes, creador de @frankai.lab.' : 'Francisco Moya, Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer at Universidad de los Andes, software builder, and creator of @frankai.lab.'}>
+  title={es ? 'Francisco Moya · Datos, analítica e IA' : 'Francisco Moya · Data, analytics & AI'}
+  description={es ? 'Barequero de datos e IA. Lead Analytics Consultant en Aimpoint Digital, docente de IA en la Universidad de los Andes, speaker en PyCon Colombia 2026 y creador de @frankai.lab.' : 'Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer at Universidad de los Andes, PyCon Colombia 2026 speaker, and creator of @frankai.lab.'}>
 
   <section class="wrap hero" aria-labelledby="hero-title">
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
     <div class="copy">
-      <p class="kicker rise" style="--d:.03s"><span class="n">①</span>{es ? 'Lead Analytics Consultant · Quibdó, Chocó' : 'Lead Analytics Consultant · Quibdó, Colombia'}</p>
+      <p class="kicker rise" style="--d:.03s">{es ? 'Datos, analítica e IA · Quibdó, Chocó' : 'Data, analytics & AI · Quibdó, Colombia'}</p>
       <h1 id="hero-title" class="rise" style="--d:.08s">
         {es ? <>Soy un <em>barequero</em> de datos e IA.</> : <>A <em>barequero</em> of data and AI.</>}
       </h1>
       <p class="sub rise" style="--d:.14s">
         {es
-          ? 'En Quibdó el barequeo consiste en lavar arena del río en una batea hasta que aparecen las pepitas de oro. Yo hago lo mismo con datos regados y modelos de IA: separo el ruido, construyo herramientas reales y enseño a usarlas sin miedo.'
-          : 'In Quibdó, Colombia, barequeo is the ancestral craft of panning river sand in a wooden batea until gold nuggets appear. I do the same with scattered data and AI: wash away the hype, build real tools, and teach people to use them without fear.'}
+          ? 'En Quibdó, barequear es lavar arena del río en una batea hasta que aparece el oro. Yo lo hago con datos: encuentro la señal, construyo con ella y enseño a otros a encontrarla.'
+          : 'In Quibdó, Colombia, a barequero washes river sand in a wooden pan until the gold shows up. I do it with data: I find the signal, build with it, and teach others to find it too.'}
       </p>
       <div class="actions rise" style="--d:.2s">
         <a class="btn primary" href={routes.projects[lang]}>{es ? 'Ver lo que construyo' : 'See what I build'}<Arrow /></a>
         <a class="btn" href={`${routes.services[lang]}#videos`}>{es ? 'Videos · @frankai.lab' : 'Videos · @frankai.lab'}<Arrow /></a>
-        <button class="btn mono creds-toggle" type="button" aria-expanded="false" aria-controls="creds" data-open={es ? 'Credenciales [−]' : 'Credentials [−]'} data-closed={es ? 'Credenciales [+]' : 'Credentials [+]'}>{es ? 'Credenciales [+]' : 'Credentials [+]'}</button>
       </div>
     </div>
     <figure class="portrait rise" style="--d:.16s">
       <div class="portrait-frame">
         <img
-          src="/images/francisco-hero.jpg"
+          src="/images/francisco-hero.webp"
           alt={es ? 'Francisco Moya vistiendo traje azul pacífico con detalles dorados' : 'Francisco Moya wearing a Pacific blue suit with gold embroidery'}
           width="682"
           height="1024"
@@ -86,48 +87,23 @@ const proofs = [
     </figure>
   </section>
 
-  <section id="creds" class="wrap creds" aria-label={es ? 'Credenciales' : 'Credentials'}>
-    <div>
-      <p class="label">{es ? 'Experiencia' : 'Experience'}</p>
-      {experience.map((x) => <p>{x.company} · {x.role[lang]} · {x.date[lang].replace(' / ', '–')}</p>)}
-    </div>
-    <div>
-      <p class="label">{es ? 'Formación' : 'Education'}</p>
-      {education.map((x) => <p>{x.title[lang]} · {x.detail}</p>)}
-    </div>
-    <div>
-      <p class="label">{es ? 'Certificaciones' : 'Certifications'}</p>
-      {credentials.map((c) => (
-        <p>
-          {c.url ? (
-            <a class="text-link" href={c.url} target="_blank" rel="noopener"><span>{c.name}</span><Arrow dir="up-right" /></a>
-          ) : (
-            <span>{c.name} · {c.issuer}</span>
-          )}
-        </p>
-      ))}
-    </div>
-  </section>
-
   <section class="wrap" aria-label={es ? 'En breve' : 'At a glance'}>
     <ul class="proofs">
       {proofs.map((p) => (
         <li data-reveal>
           <p class="proof-label">{p.label}</p>
-          {p.href ? (
-            <a class="proof-title link" href={p.href}>{p.title}<Arrow /></a>
-          ) : (
-            <p class="proof-title">{p.title}</p>
-          )}
+          <a class="proof-title" href={p.href}>{p.title}<Arrow /></a>
           <p class="proof-note">{p.note}</p>
         </li>
       ))}
     </ul>
   </section>
 
+  <Outlier lang={lang} />
+
   <section class="wrap work" aria-labelledby="work-title">
     <div class="head">
-      <h2 id="work-title" data-reveal><span class="sn">②</span>{es ? 'Cosas que he construido' : 'Things I have built'}</h2>
+      <h2 id="work-title" data-reveal>{es ? 'Lo que he construido' : 'What I have built'}</h2>
       <a class="text-link mono" href={routes.projects[lang]} data-reveal><span>{es ? `Índice completo, ${projects.length} proyectos` : `Full index, ${projects.length} projects`}</span><Arrow /></a>
     </div>
     <div class="projects">
@@ -135,23 +111,9 @@ const proofs = [
     </div>
   </section>
 
-  <section class="wrap quote" aria-label={es ? 'Mi criterio sobre la IA' : 'My take on AI'}>
-    <p class="quote-tag mono" data-reveal>{es ? 'Con los lentes oscuros puestos' : 'With sunglasses on'}</p>
-    <blockquote data-reveal>
-      {es
-        ? <>“Hay que ponerse lentes oscuros para mirar la IA: los avances son reales, pero sin fundamentos solo llegas al <em>error más rápido.</em>”</>
-        : <>“You need sunglasses to look at AI: the breakthroughs are real, but without fundamentals you only reach the <em>wrong answer faster.</em>”</>}
-    </blockquote>
-    <p class="quote-tail" data-reveal>
-      {es
-        ? 'Basura entra, basura sale. Los agentes son poderosos porque actúan solos con herramientas —pero si no sabemos pensar el problema y hablar con ellos, solo automatizamos el desastre.'
-        : 'Garbage in, garbage out still holds. Agents are powerful because they act on their own with tools—but if we do not frame the problem clearly first, we just automate the mess.'}
-    </p>
-  </section>
-
   <section class="wrap videos-strip" aria-labelledby="videos-home-title">
     <div class="head">
-      <h2 id="videos-home-title" data-reveal><span class="sn">③</span>{es ? 'En cámara · @frankai.lab' : 'On camera · @frankai.lab'}</h2>
+      <h2 id="videos-home-title" data-reveal>{es ? 'En cámara y en escenario' : 'On camera and on stage'}</h2>
       <a class="text-link mono" href={routes.services[lang]} data-reveal><span>{es ? 'Videos, temas de charla y PyCon' : 'Videos, talk topics & PyCon'}</span><Arrow /></a>
     </div>
     <div class="home-videos">
@@ -167,18 +129,18 @@ const proofs = [
             />
           </div>
           <div class="hv-meta">
-            <span class="mono">{v.tag[lang]}</span>
+            <h3>{v.title[lang]}</h3>
             <a class="text-link" href={v.url} target="_blank" rel="noopener"><span>{es ? 'Ver en Instagram' : 'Watch on Instagram'}</span><Arrow dir="up-right" /></a>
           </div>
         </article>
       ))}
       <div class="hv-pitch" data-reveal style="--d:.06s">
         <p class="kicker">{es ? 'Charlas, talleres y comunidad' : 'Talks, workshops & community'}</p>
-        <h3>{es ? <>IA sin humo en tu <em>evento</em> o aula.</> : <>Hype-free AI for your <em>stage</em> or classroom.</>}</h3>
+        <h3>{es ? <>Llévame a tu <em>evento</em> o a tu aula.</> : <>Bring me to your <em>stage</em> or classroom.</>}</h3>
         <p class="hv-body">
           {es
-            ? 'Workshop en PyCon Colombia 2026, docente en Educación Continua de Universidad de los Andes y videos semanales en @frankai.lab. Si buscas una charla con criterio técnico y demos reales, hablemos.'
-            : 'Workshop speaker at PyCon Colombia 2026, applied AI lecturer at Universidad de los Andes, and weekly AI videos on @frankai.lab. Looking for a practical talk with real demos? Let’s talk.'}
+            ? 'Explico cómo funcionan los agentes, los modelos y los datos que los alimentan, con demos en vivo. En español o en inglés, para públicos técnicos y no técnicos.'
+            : 'I explain how agents, models, and the data behind them work, with live demos. In Spanish or English, for technical and non-technical audiences.'}
         </p>
         <ol class="mini-formats">
           {services.map((s, i) => (
@@ -201,7 +163,7 @@ const proofs = [
 
   <section class="wrap classroom" aria-labelledby="aula-title">
     <div>
-      <h2 id="aula-title" data-reveal><span class="sn">④</span>{es ? 'Escenarios y aulas' : 'Stages & classrooms'}</h2>
+      <h2 id="aula-title" data-reveal>{es ? 'Escenarios y aulas' : 'Stages & classrooms'}</h2>
       <ul class="taught">
         {stageAppearances.map((x, i) => (
           <li data-reveal style={`--d:${i * 0.04}s`}>
@@ -231,7 +193,7 @@ const proofs = [
 
   <section class="wrap writing-strip" aria-labelledby="writing-home-title">
     <div class="head">
-      <h2 id="writing-home-title" data-reveal><span class="sn">⑤</span>{es ? 'Escritos' : 'Writing'}</h2>
+      <h2 id="writing-home-title" data-reveal>{es ? 'Escritos' : 'Writing'}</h2>
       <a class="text-link mono" href={routes.writing[lang]} data-reveal><span>{es ? `Todos los artículos (${articles.length})` : `All articles (${articles.length})`}</span><Arrow /></a>
     </div>
     <ul class="home-articles">
@@ -254,10 +216,9 @@ const proofs = [
   .grid-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(rgba(226, 184, 102, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(226, 184, 102, 0.04) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(ellipse at 72% 40%, #000 18%, transparent 72%); mask-image: radial-gradient(ellipse at 72% 40%, #000 18%, transparent 72%); }
   .glow { position: absolute; right: 2%; top: 8%; width: min(480px, 80vw); height: 420px; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(226, 184, 102, 0.16), rgba(91, 141, 239, 0.14) 55%, transparent); filter: blur(28px); }
   .copy { min-width: 0; }
-  h1 { font-size: clamp(44px, 6.8vw, 94px); line-height: 0.96; letter-spacing: -0.05em; margin-top: 18px; max-width: 12.5ch; }
+  h1 { font-size: clamp(44px, 6.8vw, 94px); line-height: 1.02; letter-spacing: -0.05em; margin-top: 18px; max-width: 12.5ch; }
   .sub { font-size: clamp(17px, 1.75vw, 21px); line-height: 1.58; max-width: 46ch; margin-top: 26px; color: #c4cad4; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  :global(.no-js) .creds-toggle { display: none; }
 
   .portrait { margin: 0; min-width: 0; }
   .portrait-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; border: 1px solid rgba(226, 184, 102, 0.28); background: var(--surface); box-shadow: 0 32px 80px -28px rgba(0, 0, 0, 0.75), 0 0 60px -24px rgba(91, 141, 239, 0.35); }
@@ -271,36 +232,21 @@ const proofs = [
   :global(.js) .rise { opacity: 0; animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) forwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  .creds { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-top: 28px; padding-bottom: 36px; border-top: 1px solid var(--line-strong); font-size: 14px; }
-  :global(.js) .creds:not(.open) { display: none; }
-  .creds > div { flex: 1 1 240px; }
-  .creds p { color: var(--text); margin-top: 4px; }
-  .creds .label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warm); margin: 0 0 8px; }
-  .creds .text-link { min-height: 32px; font-size: 14px; }
-
   .proofs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
   .proofs li { padding: 22px 22px; border-right: 1px solid var(--line); }
   .proofs li:first-child { padding-left: 0; }
   .proofs li:last-child { border-right: 0; padding-right: 0; }
   .proof-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--warm); }
-  .proof-title { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; color: var(--text); }
-  .proof-title.link { transition: color 0.2s; }
-  .proof-title.link:hover { color: var(--warm); }
+  .proof-title { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 20px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; color: var(--text); transition: color 0.2s; }
+  .proof-title:hover { color: var(--warm); }
   .proof-title :global(svg) { width: 14px; height: 14px; color: var(--warm); }
   .proof-note { margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
-  .sn { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--warm); vertical-align: top; margin-right: 12px; }
   .work { padding-top: clamp(64px, 8vw, 96px); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 28px; }
   h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.02; }
   .text-link.mono { font-family: var(--mono); font-size: 13px; color: var(--warm); }
   .projects { display: flex; flex-wrap: wrap; gap: 48px 32px; }
-
-  .quote { margin-top: clamp(64px, 8vw, 96px); padding-top: 72px; padding-bottom: 72px; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); text-align: center; }
-  .quote-tag { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--warm); margin-bottom: 20px; }
-  blockquote { margin: 0 auto; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(28px, 3.8vw, 48px); line-height: 1.22; letter-spacing: -0.02em; max-width: 28ch; color: var(--text); }
-  blockquote em { color: var(--warm); }
-  .quote-tail { margin: 24px auto 0; max-width: 60ch; font-size: 15px; line-height: 1.65; color: var(--muted); }
 
   .videos-strip { padding-top: clamp(64px, 8vw, 96px); }
   .home-videos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 28px; align-items: stretch; }
@@ -309,18 +255,19 @@ const proofs = [
   .hv-embed::before { content: '@frankai.lab · Instagram Reel'; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--dim); pointer-events: none; }
   .hv-embed iframe { position: relative; z-index: 1; width: 100%; height: 100%; border: 0; display: block; }
   .hv-meta { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--line); }
-  .hv-meta span.mono { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warm); }
+  .hv-meta h3 { font-size: 17px; letter-spacing: -0.02em; line-height: 1.3; }
   .hv-meta .text-link { min-height: 32px; font-size: 13px; color: var(--muted); }
   .hv-meta .text-link:hover { color: var(--warm); }
 
-  .hv-pitch { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3vw, 34px); background: linear-gradient(160deg, var(--surface-2), var(--surface)); border: 1px solid rgba(226, 184, 102, 0.28); border-radius: 16px; }
+  .hv-pitch { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3vw, 34px); background: #1c3f94; border-radius: 16px; }
+  .hv-pitch .kicker, .hv-pitch em, .hv-pitch .mini-formats .mono { color: #f3dca8; }
   .hv-pitch h3 { font-size: clamp(26px, 2.8vw, 36px); margin-top: 16px; }
-  .hv-body { margin-top: 14px; font-size: 15px; line-height: 1.65; }
-  .mini-formats { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line); }
-  .mini-formats a { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; transition: color 0.2s; }
+  .hv-body { margin-top: 14px; font-size: 16px; line-height: 1.6; color: #e4eaf8; }
+  .mini-formats { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .mini-formats a { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); font-size: 15px; transition: color 0.2s; }
   .mini-formats a span.mono { font-size: 12px; color: var(--warm); width: 24px; }
   .mini-formats a :global(svg) { margin-left: auto; width: 14px; height: 14px; opacity: 0.6; transition: transform 0.2s, opacity 0.2s; }
-  .mini-formats a:hover { color: var(--warm); }
+  .mini-formats a:hover { color: #f3dca8; }
   .mini-formats a:hover :global(svg) { transform: translateX(3px); opacity: 1; }
   .hv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
   .inline-gold { color: var(--warm); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
@@ -375,14 +322,3 @@ const proofs = [
   }
   @media (prefers-reduced-motion: reduce) { :global(.js) .rise { opacity: 1; } }
 </style>
-
-<script>
-  const btn = document.querySelector<HTMLButtonElement>('.creds-toggle');
-  const panel = document.getElementById('creds');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? btn.dataset.open! : btn.dataset.closed!;
-    panel?.classList.toggle('open', open);
-  });
-</script>

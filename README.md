@@ -6,13 +6,14 @@ Barequero de datos e IA · Quibdó, Chocó. Lead Analytics Consultant at Aimpoin
 
 ## Featured work
 
+- **[Language & stress](https://fjmoyao.github.io/en/projects/lenguaje-y-estres/)**: MSc thesis comparing classic models, fine-tuned RoBERTa, and Llama 3 on the same 355 held-out posts ([notebooks](https://github.com/fjmoyao/depression_detection)).
+- **[Air traffic in Colombia](https://fjmoyao.github.io/en/projects/trafico-aereo-colombia/)**: open Aerocivil data, 15 spreadsheet schemas unified into one table with Polars and PostgreSQL ([code](https://github.com/fjmoyao/air.traffic.trends-CO)).
 - **[Museo Vivo del Pacífico](https://fjmoyao.github.io/build-day-museo-pacifico/)**: interactive 3D pocket museum of Afro-Colombian and Indigenous Pacific heritage in Three.js with synthesized Web Audio and phone sensors (mic, touch, accelerometer).
 - **[The Network Community](https://thenetwork.community/)**: Co-founder & CTO — bilingual public directory for discovering real communities by city and interests (React Router, TypeScript, Supabase, Cloudflare Workers).
 - **Frank Studio**: private multitrack desktop video editor built in Tauri, Rust, React, and FFmpeg to visually control AI editing skills for `@frankai.lab` videos (works in tandem with Escucha).
 - **[Escucha](https://github.com/fjmoyao/escucha)**: local-first Whisper transcription and pyannote speaker diarization exporting TXT/SRT subtitles in tandem with Frank Studio.
 - **Laboratorio de IA / AI Practice Lab**: open interactive classroom tools — [Prompt Lab](https://fjmoyao.github.io/prompt-lab/estudiante.html), [Prompt Studio](https://fjmoyao.github.io/prompt-studio/estudiante.html), and [Model Match](https://fjmoyao.github.io/model-match/estudiante.html).
 - **[Kana](https://github.com/fjmoyao/Kana)**: hackathon prototype for PDF utility-bill parsing and agent-generated interactive UI (Next.js, CopilotKit, A2UI).
-- **[Lenguaje y estrés](https://github.com/fjmoyao/stress-detection-streamlit)**: applied NLP research demo with RoBERTa and Streamlit (not a diagnostic tool).
 
 ## Speaking, Teaching & Writing
 
@@ -27,6 +28,8 @@ Built with [Astro](https://astro.build) and deployed to GitHub Pages via `.githu
 
 - `src/data/`: structured bilingual content (`projects.ts`, `speaking.ts`, `writing.ts`, `courses.ts`, `services.ts`, `profile.ts`).
 - `src/views/`: shared views for both languages (`Home`, `Projects`, `ProjectDetail`, `Services` [Videos & Talks], `Writing`, `Classroom`, `Course`, `About`).
+- `src/components/Outlier.astro` & `src/lib/stats.ts`: the interactive correlation piece on the home page (Pearson and Spearman computed live).
+- `src/data/stress-eval.ts`: thesis evaluation counts behind the false-alarm chart and the model grid, with their source notebooks.
 - `src/config.ts`: social profiles and contact configuration.
 - `public/images/` & `public/media/`: web-optimized portraits, project screenshots, and H.264 walkthrough videos.
 

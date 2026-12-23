@@ -25,6 +25,8 @@ export interface StageAppearance {
   event: string;
   kind: L;
   location: L;
+  /** Session title and summary, shown as the featured talk. */
+  session?: { title: string; summary: L };
   links?: { label: L; url: string }[];
 }
 
@@ -34,8 +36,8 @@ export const featuredVideos: VideoHighlight[] = [
     platform: 'instagram',
     url: 'https://www.instagram.com/reel/DaBV9a4OVo4/',
     embedUrl: 'https://www.instagram.com/reel/DaBV9a4OVo4/embed/',
-    tag: { es: 'Video destacado · Instagram Reel', en: 'Featured video · Instagram Reel' },
-    title: { es: 'IA aplicada sin humo en @frankai.lab', en: 'Hype-free applied AI on @frankai.lab' },
+    tag: { es: 'Instagram Reel', en: 'Instagram Reel' },
+    title: { es: 'Tu prompt hace que la IA invente', en: 'Your prompt makes AI hallucinate (in Spanish)' },
     featured: true,
   },
   {
@@ -43,8 +45,8 @@ export const featuredVideos: VideoHighlight[] = [
     platform: 'instagram',
     url: 'https://www.instagram.com/reel/DdE4luaOh_O/',
     embedUrl: 'https://www.instagram.com/reel/DdE4luaOh_O/embed/',
-    tag: { es: 'Instagram Reel · @frankai.lab', en: 'Instagram Reel · @frankai.lab' },
-    title: { es: 'Criterio y práctica con IA', en: 'Judgment & practice with AI' },
+    tag: { es: 'Instagram Reel', en: 'Instagram Reel' },
+    title: { es: 'Redes neuronales: cómo aprende una IA', en: 'Neural networks: how AI learns (in Spanish)' },
   },
 ];
 
@@ -58,8 +60,8 @@ export const talkTopics: TalkTopic[] = [
     },
     audience: { es: 'Líderes, equipos de negocio y tecnología', en: 'Leaders, business & tech teams' },
     takeaway: {
-      es: 'Por qué «basura entra, basura sale» sigue vigente en la era de los LLMs y los agentes —y qué preparar antes de automatizar para no llegar al error más rápido.',
-      en: 'Why garbage in, garbage out still rules in the era of LLMs and agents—and what to get right before automating so you do not reach mistakes faster.',
+      es: 'Por qué «basura entra, basura sale» sigue vigente en la era de los LLMs y los agentes, y qué preparar antes de automatizar para no llegar al error más rápido.',
+      en: 'Why garbage in, garbage out still rules in the era of LLMs and agents, and what to get right before automating so you do not reach mistakes faster.',
     },
   },
   {
@@ -71,8 +73,8 @@ export const talkTopics: TalkTopic[] = [
     },
     audience: { es: 'Comunidades de datos, analítica e ingeniería', en: 'Data, analytics & engineering communities' },
     takeaway: {
-      es: 'Patrones y criterios prácticos sobre dónde los agentes multiplican la productividad al auditar código y sistemas heredados —y dónde el criterio humano sigue siendo irremplazable.',
-      en: 'Practical patterns on where AI agents multiply productivity when auditing legacy code and systems—and where human engineering judgment remains irreplaceable.',
+      es: 'Patrones y criterios prácticos sobre dónde los agentes multiplican la productividad al auditar código y sistemas heredados, y dónde el criterio humano sigue siendo irremplazable.',
+      en: 'Practical patterns on where AI agents multiply productivity when auditing legacy code and systems, and where human engineering judgment remains irreplaceable.',
     },
   },
   {
@@ -97,8 +99,8 @@ export const talkTopics: TalkTopic[] = [
     },
     audience: { es: 'Comunidades tech, builders y hackathons', en: 'Tech communities, builders & hackathons' },
     takeaway: {
-      es: 'Cómo combinar ingeniería, skills de IA y creatividad personal para construir software real —desde pipelines locales de video hasta experiencias culturales en Three.js.',
-      en: 'How to blend engineering, AI skills, and personal heritage to ship real software—from local video pipelines to 3D cultural experiences in Three.js.',
+      es: 'Cómo combinar ingeniería, skills de IA y creatividad personal para construir software que se usa: desde pipelines locales de video hasta experiencias culturales en Three.js.',
+      en: 'How to blend engineering, AI skills, and personal heritage to ship software people use, from local video pipelines to 3D cultural experiences in Three.js.',
     },
   },
 ];
@@ -109,6 +111,13 @@ export const stageAppearances: StageAppearance[] = [
     event: 'PyCon Colombia 2026',
     kind: { es: 'Workshop · Conferencia nacional de Python', en: 'Workshop · National Python Conference' },
     location: { es: 'Universidad EAFIT, Medellín', en: 'Universidad EAFIT, Medellín' },
+    session: {
+      title: 'Dashboards That Think: Build Agentic Analytics with Sigma',
+      summary: {
+        es: 'Un dashboard normal solo responde lo que ya sabías preguntar. En este workshop se construye uno que razona sobre los datos, aplica reglas de negocio y ejecuta acciones: agentes en Sigma, preguntas en lenguaje natural y conexión con otras herramientas por MCP.',
+        en: 'A regular dashboard only answers the questions you already knew to ask. In this workshop you build one that reasons over the data, applies business rules, and takes action: Sigma agents, natural-language questions, and connections to other tools through MCP.',
+      },
+    },
     links: [
       { label: { es: 'Ver workshop', en: 'View workshop' }, url: 'https://2026.pycon.co/talks/55/' },
       { label: { es: 'Perfil de speaker', en: 'Speaker profile' }, url: 'https://2026.pycon.co/speakers/francisco-javier-moya-ortiz/' },
@@ -135,6 +144,6 @@ export const stageAppearances: StageAppearance[] = [
 ];
 
 export const speakerBio: L = {
-  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, docente de IA aplicada en Educación Continua de la Universidad de los Andes (con experiencia previa como docente en EAFIT nodo), co-founder & CTO de The Network Community y creador de @frankai.lab. Originario de Quibdó, Chocó, es ingeniero biomédico de la Universidad de los Andes y magíster en Ciencia de Datos de EAFIT. Se especializa en analítica, modernización de ecosistemas de datos e IA aplicada, y dictó un workshop en PyCon Colombia 2026.',
-  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer in Continuing Education at Universidad de los Andes (and former lecturer at EAFIT nodo), Co-founder & CTO of The Network Community, and creator of @frankai.lab. Originally from Quibdó, Colombia, he holds a Biomedical Engineering degree from Universidad de los Andes and an MSc in Data Science from EAFIT. He focuses on analytics, modern data ecosystems, and applied AI, and taught a workshop at PyCon Colombia 2026.',
+  es: 'Francisco Moya es Lead Analytics Consultant en Aimpoint Digital, donde moderniza plataformas de datos y analítica. Enseña IA aplicada en Educación Continua de la Universidad de los Andes, es co-founder y CTO de The Network Community y explica IA en español en @frankai.lab. En PyCon Colombia 2026 dictó el workshop «Dashboards That Think», sobre analítica agéntica. Es ingeniero biomédico de los Andes, magíster en Ciencia de Datos de EAFIT y Claude Certified Architect. Es de Quibdó, Chocó, y se presenta como barequero de datos.',
+  en: 'Francisco Moya is a Lead Analytics Consultant at Aimpoint Digital, where he modernizes data and analytics platforms. He teaches applied AI in Continuing Education at Universidad de los Andes, is Co-founder & CTO of The Network Community, and explains AI in Spanish on @frankai.lab. At PyCon Colombia 2026 he led “Dashboards That Think,” a workshop on agentic analytics. He holds a BSc in Biomedical Engineering from Universidad de los Andes, an MSc in Data Science from EAFIT, and is a Claude Certified Architect. He is from Quibdó, on Colombia’s Pacific side, and calls himself a barequero, a gold panner, of data.',
 };

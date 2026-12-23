@@ -24,7 +24,7 @@ export const articles: Article[] = [
     title: 'Soaring in Data: Exploring the Airline Market in Colombia',
     summary: {
       es: 'Un recorrido analítico por una década de datos del mercado aéreo colombiano para destapar tendencias, cambios competitivos e insights reales más allá de los titulares.',
-      en: 'An analytical deep dive into a decade of Colombian aviation market data—uncovering demand patterns, competitive shifts, and insights beyond the headlines.',
+      en: 'An analytical deep dive into a decade of Colombian aviation market data, uncovering demand patterns, competitive shifts, and insights beyond the headlines.',
     },
     url: 'https://medium.com/@frankj.mortiz/soaring-in-data-exploring-the-airline-market-in-colombia-7068fd0f255f',
     platform: 'Medium',

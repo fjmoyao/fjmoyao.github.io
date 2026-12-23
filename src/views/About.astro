@@ -12,20 +12,21 @@ const es = lang === 'es';
   description={es ? 'Francisco Moya: Lead Analytics Consultant en Aimpoint Digital, docente de IA en Universidad de los Andes, co-founder & CTO de TNC y creador de @frankai.lab.' : 'Francisco Moya: Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer at Universidad de los Andes, Co-founder & CTO of TNC, and creator of @frankai.lab.'}>
   <section class="wrap page-hero">
     <p class="kicker">{es ? 'Sobre mí · Quibdó, Chocó' : 'About · Quibdó, Colombia'}</p>
-    <h1>{es ? <>Barequeo de datos e <em>IA aplicada.</em></> : <>Panning for gold in <em>data & AI.</em></>}</h1>
+    <h1>{es ? <>De Quibdó, con <em>batea</em> y datos.</> : <>From Quibdó, panning for <em>signal.</em></>}</h1>
   </section>
 
   <section class="wrap intro">
     <div class="copy">
-      <p class="lead" data-reveal>{es ? 'Soy Francisco Moya, barequero de datos desde Quibdó, Chocó. Lead Analytics Consultant en Aimpoint Digital, docente de IA aplicada, co-founder & CTO de The Network Community y creador de @frankai.lab.' : 'I’m Francisco Moya, originally from Quibdó, Colombia. Lead Analytics Consultant at Aimpoint Digital, applied AI lecturer, Co-founder & CTO of The Network Community, and creator of @frankai.lab.'}</p>
-      <p data-reveal>{es ? 'Fui becario Bachilleres Ecopetrol en Ingeniería Biomédica (Universidad de los Andes) y magíster en Ciencia de Datos y Analítica (EAFIT). En mi día a día trabajo en analítica y modernización de plataformas de datos; por fuera, construyo software propio para resolver problemas reales, hago videos sobre IA y enseño a usar estas herramientas con criterio y sin miedo.' : 'I was a Bachilleres Ecopetrol scholar in Biomedical Engineering (Universidad de los Andes) and hold an MSc in Data Science and Analytics (EAFIT). By day I work in analytics and cloud data modernization; outside of work I build my own tools, share AI videos, and teach people how to use these technologies with judgment and without fear.'}</p>
+      <p class="lead" data-reveal>{es ? 'Soy Francisco Moya. Estudié ingeniería biomédica y me quedé en los datos. Hoy soy Lead Analytics Consultant en Aimpoint Digital, enseño IA en la Universidad de los Andes y soy co-founder y CTO de The Network Community.' : 'I’m Francisco Moya. I trained as a biomedical engineer and stayed for the data. Today I’m a Lead Analytics Consultant at Aimpoint Digital, I teach AI at Universidad de los Andes, and I’m Co-founder & CTO of The Network Community.'}</p>
+      <p data-reveal>{es ? 'Empecé segmentando tractos de materia blanca en resonancias magnéticas con deep learning, seguí con lenguaje y estrés en la maestría, y hoy modernizo plataformas de datos y analítica. En el camino cambió la herramienta, no la pregunta: qué parte de todo esto es señal.' : 'I started out segmenting white matter tracts in brain MRI scans with deep learning, moved on to language and stress in my master’s, and now modernize data and analytics platforms. The tools changed along the way. The question did not: which part of all this is signal?'}</p>
+      <p data-reveal>{es ? 'Lejos del teclado soy cinturón negro de taekwondo y me gusta bailar. Cuando algo me sirve o me falla, lo cuento en @frankai.lab.' : 'Away from the keyboard I’m a taekwondo black belt and I love to dance. When something works for me, or fails, I talk about it on @frankai.lab.'}</p>
       <div class="caps">
         {capabilities.map((c, i) => <div data-reveal style={`--d:${i * 0.04}s`}><h3>{c.title[lang]}</h3><p>{c.items}</p></div>)}
       </div>
     </div>
     <figure class="about-photo" data-reveal>
       <img
-        src="/images/francisco-editorial.jpg"
+        src="/images/francisco-editorial.webp"
         alt={es ? 'Retrato editorial de Francisco Moya' : 'Editorial portrait of Francisco Moya'}
         width="682"
         height="1024"
@@ -36,7 +37,7 @@ const es = lang === 'es';
 
   <section class="wrap section" aria-labelledby="exp-title">
     <p class="kicker" data-reveal>{es ? 'Trayectoria' : 'Experience'}</p>
-    <h2 id="exp-title" data-reveal>{es ? 'Consultoría, analítica a escala y docencia.' : 'Consulting, analytics at scale, and teaching.'}</h2>
+    <h2 id="exp-title" data-reveal>{es ? 'Consultoría, operación y aula.' : 'Consulting, operations, and classrooms.'}</h2>
     <div class="rows">
       {experience.map((x) => (
         <div class="row" data-reveal>
@@ -94,7 +95,7 @@ const es = lang === 'es';
           ) : (
             <span class="cred-plain">{c.name}</span>
           )}
-          <p class="mono">{c.issuer} · {c.date[lang]}</p>
+          <p class="mono">{c.issuer}{c.date && ` · ${c.date[lang]}`}</p>
         </li>
       ))}
     </ul>
@@ -104,7 +105,7 @@ const es = lang === 'es';
 <style>
   .intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.85fr); gap: clamp(32px, 6vw, 88px); align-items: start; padding-bottom: 20px; }
   .lead { font-size: clamp(20px, 2.2vw, 27px); line-height: 1.5; color: var(--text); margin-bottom: 22px; letter-spacing: -0.015em; }
-  .copy > p:not(.lead) { font-size: 17px; }
+  .copy > p:not(.lead) { font-size: 17px; margin-bottom: 18px; }
   .caps { margin-top: 32px; }
   .caps > div { padding: 18px 0; border-top: 1px solid var(--line); }
   .caps > div:last-child { border-bottom: 1px solid var(--line); }

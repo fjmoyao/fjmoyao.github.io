@@ -1,0 +1,75 @@
+---
+// One dot per post without stress; gold dots are the ones each model flagged by mistake.
+import type { Lang } from '../i18n';
+import { NEGATIVES, POSITIVES, results, scores } from '../data/stress-eval';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const es = lang === 'es';
+const shown = results.filter((m) => m.id === 'llama' || m.id === 'roberta' || (!compact && m.id === 'svm'));
+const fmt = (n: number) => n.toFixed(2).replace('.', es ? ',' : '.');
+const label = (n: number) => es ? `${n} falsas alarmas de ${NEGATIVES}` : `${n} false alarms out of ${NEGATIVES}`;
+---
+<div class:list={['alarms', { compact }]}>
+  <div class="models">
+    {shown.map((m) => (
+      <figure>
+        <figcaption><strong>{m.name[lang]}</strong><span>{label(m.falseAlarms)}</span></figcaption>
+        <svg viewBox="0 0 300 84" role="img" aria-label={`${m.name[lang]}: ${label(m.falseAlarms)}`}>
+          {Array.from({ length: NEGATIVES }, (_, i) => (
+            <circle class={i < m.falseAlarms ? 'hit' : ''} cx={6 + (i % 25) * 12} cy={6 + Math.floor(i / 25) * 12} r={i < m.falseAlarms ? 4.4 : 2.6}></circle>
+          ))}
+        </svg>
+      </figure>
+    ))}
+  </div>
+  {!compact && (
+    <>
+      <p class="key">
+        <span><i class="hit"></i>{es ? 'Marcada con estrés por error' : 'Flagged as stressed by mistake'}</span>
+        <span><i></i>{es ? 'Clasificada bien' : 'Classified correctly'}</span>
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>{es ? `Resultados sobre ${NEGATIVES + POSITIVES} publicaciones reservadas para la prueba` : `Results on ${NEGATIVES + POSITIVES} posts set aside for testing`}</caption>
+          <thead><tr><th scope="col">{es ? 'Modelo' : 'Model'}</th><th scope="col">F1</th><th scope="col">{es ? 'Precisión' : 'Precision'}</th><th scope="col">Recall</th></tr></thead>
+          <tbody>
+            {results.map((m) => { const s = scores(m); return <tr><th scope="row">{m.name[lang]}</th><td>{fmt(s.f1)}</td><td>{fmt(s.precision)}</td><td>{fmt(s.recall)}</td></tr>; })}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 36px; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  figcaption strong { font-size: 17px; font-weight: 600; color: var(--text); }
+  svg { display: block; width: 100%; height: auto; }
+  circle { fill: #5f6a80; }
+  circle.hit, .key i.hit { fill: var(--warm); background: var(--warm); }
+  .key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 14px; color: var(--muted); }
+  .key span { display: inline-flex; align-items: center; gap: 8px; }
+  .key i { width: 6px; height: 6px; border-radius: 50%; background: #5f6a80; }
+  .key i.hit { width: 10px; height: 10px; }
+  .table-wrap { margin-top: 36px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding-bottom: 12px; font-size: 14px; color: var(--muted); }
+  th, td { padding: 12px 16px 12px 0; text-align: right; border-top: 1px solid var(--line); font-weight: 400; }
+  th:first-child { text-align: left; color: var(--text); }
+  thead th { font-size: 13px; color: var(--muted); border-top: 0; }
+  thead th:first-child { color: var(--muted); }
+
+  .compact { width: 100%; padding: 0 clamp(20px, 4vw, 36px); }
+  .compact .models { grid-template-columns: 1fr; gap: 20px; }
+  .compact figcaption { flex-direction: row; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 13px; }
+  .compact figcaption strong { font-size: 14px; }
+  .compact svg { max-height: 88px; }
+  @media (max-width: 860px) {
+    .models { grid-template-columns: 1fr; }
+    .compact figcaption { flex-wrap: wrap; }
+    th, td { padding-right: 10px; }
+    th:last-child, td:last-child { padding-right: 0; }
+  }
+</style>

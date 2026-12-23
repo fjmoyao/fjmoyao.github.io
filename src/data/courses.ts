@@ -30,7 +30,7 @@ export const courses: Course[] = [
       en: 'Three interactive web apps built for my applied AI classes: practice writing clear prompts and choosing the right model for every task.',
     },
     video: '/media/ai-lab-demo.mp4',
-    poster: '/images/project-ai-lab.jpg',
+    poster: '/images/project-ai-lab.webp',
     modules: [
       {
         id: 'prompt-lab',

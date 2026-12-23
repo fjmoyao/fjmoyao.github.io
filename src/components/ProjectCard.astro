@@ -1,5 +1,6 @@
 ---
 import ProjectArt from './ProjectArt.astro';
+import FalseAlarms from './FalseAlarms.astro';
 import Arrow from './Arrow.astro';
 import type { Project } from '../data/projects';
 import { ui, projectRoute, type Lang } from '../i18n';
@@ -8,15 +9,17 @@ const { project: p, lang, wide = false, half = false, index } = Astro.props;
 const t = ui[lang];
 const detailHref = projectRoute(lang, p.slug);
 ---
-<article class:list={['project', { wide, half }]} data-reveal data-group={p.service} style={`--d:${(index % 2) * 0.05}s`}>
+<article class:list={['project', { wide, half }]} data-reveal data-group={p.area} style={`--d:${(index % 2) * 0.05}s`}>
   <a class="art-link" href={detailHref} aria-label={p.title[lang]}>
     <div class="art">
-      {p.image ? (
+      {p.evaluation ? (
+        <div class="chart-cover"><FalseAlarms lang={lang} compact /></div>
+      ) : p.image ? (
         <img src={p.image} alt={p.imageAlt?.[lang] ?? p.title[lang]} loading={index === 0 ? 'eager' : 'lazy'} />
       ) : (
         <ProjectArt id={p.id} />
       )}
-      {p.video && <span class="demo-pill mono">▶ {lang === 'es' ? 'Demo en video' : 'Video demo'}</span>}
+      {p.video && !p.evaluation && <span class="demo-pill mono">▶ {lang === 'es' ? 'Demo en video' : 'Video demo'}</span>}
     </div>
   </a>
   <p class="meta"><span>Nº {String(index + 1).padStart(2, '0')} · {p.role[lang]}</span><span>{p.kind[lang]}</span></p>
@@ -39,7 +42,8 @@ const detailHref = projectRoute(lang, p.slug);
   .art-link { display: block; }
   .art { position: relative; height: 280px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); transition: border-color 0.25s; }
   .project:hover .art { border-color: rgba(226, 184, 102, 0.42); }
-  .art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .art img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .chart-cover { height: 100%; display: flex; align-items: center; }
   .demo-pill { position: absolute; right: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(9, 11, 15, 0.84); color: var(--warm); border: 1px solid rgba(226, 184, 102, 0.4); backdrop-filter: blur(8px); }
   .project:hover .art img { transform: scale(1.03); }
   .wide .art { height: clamp(300px, 38vw, 460px); }
@@ -50,11 +54,12 @@ const detailHref = projectRoute(lang, p.slug);
   h3 a:hover, .project:hover h3 { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--warm); }
   .desc { margin-top: 10px; font-size: 16px; line-height: 1.65; max-width: 62ch; }
   .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 12px; }
-  .stack { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .stack { flex-basis: 100%; font-family: var(--mono); font-size: 12px; color: var(--dim); }
   .text-link { font-size: 14px; }
   .story-link { color: var(--warm); }
   .private { font-family: var(--mono); font-size: 12px; color: var(--dim); min-height: 44px; display: inline-flex; align-items: center; }
   @media (max-width: 860px) {
     .art, .wide .art { height: 240px; }
+    .art:has(.chart-cover) { height: auto; padding: 24px 0; }
   }
 </style>
