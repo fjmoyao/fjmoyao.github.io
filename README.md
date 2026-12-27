@@ -33,6 +33,15 @@ Built with [Astro](https://astro.build) and deployed to GitHub Pages via `.githu
 - `src/config.ts`: social profiles and contact configuration.
 - `public/images/` & `public/media/`: web-optimized portraits, project screenshots, and H.264 walkthrough videos.
 
+### Design measures
+
+Defined as variables in `src/styles/global.css`; use them instead of new values.
+
+- **Type scale**: 12, 14, 16, 20, 24, 32, 40, 56, 72, 96 px (`--t-xs` to `--t-6xl`). Fluid roles `--h1`, `--h2`, `--h3` and `--lead` start and end on a step. The footer "Hablemos" is the one deliberate exception.
+- **Spacing**: multiples of 8, with 4 and 12 for small gaps and 44 px as the minimum touch target.
+- **Hierarchy**: the 96 px title is only for the home page. Inner pages stop at 72 px so the work shows on the first screen, with one filled button per block.
+- **Glass**: only the sticky nav bar (88% background, 20 px blur). Cards, tables and menus stay solid. The light sits behind the home portrait and nowhere else.
+
 ### Classroom (`Aula`) Roadmap
 
 All three interactive learning apps (`Prompt Lab`, `Prompt Studio`, `Model Match`) are currently open for anyone to launch directly in the browser with local progress tracking. Future cohort-code gating for private university/corporate groups is planned on **Firebase**.

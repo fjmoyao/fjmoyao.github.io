@@ -61,28 +61,28 @@ const es = lang === 'es';
 </Base>
 
 <style>
-  .list { display: grid; gap: 28px; padding-bottom: clamp(56px, 8vw, 100px); }
+  .list { display: grid; gap: 24px; padding-bottom: clamp(56px, 8vw, 96px); }
   .course { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden; transition: border-color 0.25s; }
   .course:hover { border-color: rgba(226, 184, 102, 0.45); }
   .cover { position: relative; display: block; min-height: 320px; background: #0c0f15; overflow: hidden; }
   .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .course:hover .cover img { transform: scale(1.03); }
-  .cover-fallback { height: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; font-size: clamp(100px, 12vw, 160px); font-weight: 200; color: var(--warm); }
-  .open-pill { position: absolute; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(9, 11, 15, 0.85); color: var(--warm); border: 1px solid rgba(226, 184, 102, 0.45); }
-  .info { padding: clamp(26px, 4vw, 48px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
-  .meta { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); }
-  .info h2 { font-size: clamp(30px, 3.6vw, 46px); margin: 14px 0 16px; }
+  .cover-fallback { height: 100%; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: clamp(100px, 12vw, 160px); font-weight: 200; color: var(--warm); }
+  .open-pill { position: absolute; left: 16px; top: 16px; padding: 8px 12px; border-radius: 999px; font-size: var(--t-xs); letter-spacing: 0.06em; text-transform: uppercase; background: rgba(9, 11, 15, 0.85); color: var(--warm); border: 1px solid rgba(226, 184, 102, 0.45); }
+  .info { padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .meta { font-size: var(--t-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm); }
+  .info h2 { font-size: clamp(var(--t-2xl), 3.6vw, var(--t-3xl)); margin: 16px 0 16px; }
   .info h2 a:hover { color: var(--warm); }
-  .sum { font-size: 16px; max-width: 52ch; }
-  .info ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 28px; }
-  .info li a { display: inline-flex; align-items: center; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: 12px; color: var(--text); transition: border-color 0.2s, color 0.2s; }
+  .sum { font-size: var(--t-md); max-width: 52ch; }
+  .info ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 24px; }
+  .info li a { display: inline-flex; align-items: center; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; font-family: var(--mono); font-size: var(--t-xs); color: var(--text); transition: border-color 0.2s, color 0.2s; }
   .info li a:hover { border-color: var(--warm); color: var(--warm); }
   .how { display: grid; grid-template-columns: 1fr 3fr; gap: 32px; }
   .how ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .how li span { font-family: var(--serif); font-style: italic; font-size: 34px; color: var(--warm); }
-  .how h3 { font-size: 22px; margin: 10px 0 8px; }
-  .how li p { font-size: 15px; }
-  .org { grid-column: 2; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+  .how li span { font-family: var(--serif); font-style: italic; font-size: var(--t-2xl); color: var(--warm); }
+  .how h3 { font-size: var(--t-lg); margin: 8px 0 8px; }
+  .how li p { font-size: var(--t-md); }
+  .org { grid-column: 2; font-size: var(--t-md); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
   @media (max-width: 860px) {
     .course { grid-template-columns: 1fr; }
     .cover { min-height: 220px; }
